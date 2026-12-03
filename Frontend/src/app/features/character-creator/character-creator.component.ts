@@ -72,7 +72,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
         <div class="space-y-1">
           <h2 class="text-xl font-serif font-bold text-pergamino tracking-widest uppercase">Invocando la Forja</h2>
           <p class="text-xs text-neutral-500">Cargando clases, trasfondos y orígenes ancestrales...</p>
-          <p class="text-[10px] text-pergamino font-mono mt-2 bg-yunque border border-neutral-850 px-3 py-1 rounded inline-block">{{ debugStatus }}</p>
+          <p class="text-[15px] text-pergamino font-mono mt-2 bg-yunque border border-neutral-850 px-3 py-1 rounded inline-block">{{ debugStatus }}</p>
         </div>
       </div>
 
@@ -185,14 +185,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <button 
                 *ngIf="currentStep === 1"
                 (click)="showGuide = true"
-                class="text-[11px] bg-yunque hover:bg-neutral-800 border border-pergamino/30 hover:border-pergamino text-pergamino px-3 py-1.5 rounded-lg transition duration-200 cursor-pointer flex items-center gap-1.5 h-fit"
+                class="text-base bg-yunque hover:bg-neutral-800 border border-pergamino/30 hover:border-pergamino text-pergamino px-3 py-1.5 rounded-lg transition duration-200 cursor-pointer flex items-center gap-1.5 h-fit"
               >
                 📖 Manual de Guía
               </button>
               
               <button 
                 (click)="showPreview = true"
-                class="text-[11px] bg-gradient-to-r from-amber-600 to-red-800 hover:from-amber-500 hover:to-red-700 border border-pergamino/40 hover:border-pergamino text-white px-3 py-1.5 rounded-lg font-serif transition duration-200 cursor-pointer flex items-center gap-1.5 h-fit shadow-md hover:shadow-[0_0_10px_rgba(234,220,194,0.25)] select-none"
+                class="text-base bg-gradient-to-r from-amber-600 to-red-800 hover:from-amber-500 hover:to-red-700 border border-pergamino/40 hover:border-pergamino text-white px-3 py-1.5 rounded-lg font-serif transition duration-200 cursor-pointer flex items-center gap-1.5 h-fit shadow-md hover:shadow-[0_0_10px_rgba(234,220,194,0.25)] select-none"
               >
                 🔍 Vista Previa Ficha
               </button>
@@ -304,7 +304,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <h2 class="text-2xl font-serif font-extrabold text-pergamino tracking-wider uppercase">
                   {{ activeClass.name }}
                 </h2>
-                <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-red-950/40 border border-red-800/40 text-red-400 rounded-md">
+                <span class="text-[15px] uppercase font-bold tracking-widest px-2.5 py-1 bg-red-950/40 border border-red-800/40 text-red-400 rounded-md">
                   {{ activeClass.preference }}
                 </span>
               </div>
@@ -342,7 +342,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <div class="flex-1 overflow-y-auto custom-scrollbar space-y-6 pr-1 pb-4 text-left">
               <div class="border-b border-neutral-900 pb-3">
                 <h3 class="text-pergamino font-serif font-bold text-base tracking-wider uppercase">Características de Clase</h3>
-                <p class="text-[10px] text-neutral-500">Mecánicas base y requisitos de rol.</p>
+                <p class="text-[15px] text-neutral-500">Mecánicas base y requisitos de rol.</p>
               </div>
 
               <!-- Atributo Requerido/Principal -->
@@ -350,12 +350,12 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <div class="flex items-center gap-1.5">
                   <h4 class="text-xs font-semibold text-neutral-300 uppercase tracking-wider">Atributo Primario Requerido</h4>
                   <div class="relative group inline-block">
-                    <button type="button" class="w-4 h-4 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-pergamino text-[10px] font-bold flex items-center justify-center cursor-pointer transition select-none focus:outline-none">
+                    <button type="button" class="w-4 h-4 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-pergamino text-[15px] font-bold flex items-center justify-center cursor-pointer transition select-none focus:outline-none">
                       ?
                     </button>
                     <div class="absolute right-0 top-6 w-64 bg-yunque border border-pergamino/35 text-neutral-300 text-xs rounded-lg p-3 shadow-2xl opacity-0 pointer-events-none group-hover:opacity-100 transition duration-200 z-50 text-left whitespace-normal backdrop-blur-sm">
-                      <p class="font-serif font-bold text-pergamino border-b border-neutral-800 pb-1 mb-2 text-[10px] uppercase tracking-widest">¿Qué miden los Atributos?</p>
-                      <div class="space-y-1.5 text-[11px] leading-relaxed">
+                      <p class="font-serif font-bold text-pergamino border-b border-neutral-800 pb-1 mb-2 text-[15px] uppercase tracking-widest">¿Qué miden los Atributos?</p>
+                      <div class="space-y-1.5 text-base leading-relaxed">
                         <div><strong class="text-neutral-200">Fuerza:</strong> Poderío físico.</div>
                         <div><strong class="text-neutral-200">Destreza:</strong> Agilidad, reflejos y equilibrio.</div>
                         <div><strong class="text-neutral-200">Constitución:</strong> Salud y aguante.</div>
@@ -371,7 +371,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <span class="text-xl">🌟</span>
                   <div>
                     <p class="text-sm font-bold text-neutral-200">{{ activeClass.primaryStat }}</p>
-                    <p class="text-[10px] text-neutral-500 leading-tight">Preferencia estadística para lanzar conjuros y ataques base.</p>
+                    <p class="text-[15px] text-neutral-500 leading-tight">Preferencia estadística para lanzar conjuros y ataques base.</p>
                   </div>
                 </div>
               </div>
@@ -383,7 +383,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <span class="text-xs font-semibold text-neutral-200">Nivel de Dificultad</span>
                   <div class="flex items-center gap-2">
                     <span 
-                      class="text-[9px] uppercase font-bold px-2 py-0.5 rounded border"
+                      class="text-sm uppercase font-bold px-2 py-0.5 rounded border"
                       [ngClass]="{
                         'bg-emerald-950/40 border-emerald-800/50 text-emerald-400': activeClass.complexity === 'Baja',
                         'bg-amber-950/40 border-amber-800/50 text-amber-400': activeClass.complexity === 'Media',
@@ -412,14 +412,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- Competencias Iniciales de la Clase (Basado en la Tabla del Manual) -->
               <div class="space-y-2.5 bg-yunque/60 border border-neutral-800 p-4 rounded-lg text-xs leading-relaxed text-neutral-300">
-                <h4 class="text-[10px] font-bold text-pergamino uppercase tracking-wider mb-1.5 border-b border-neutral-800 pb-1">Competencias Iniciales</h4>
+                <h4 class="text-[15px] font-bold text-pergamino uppercase tracking-wider mb-1.5 border-b border-neutral-800 pb-1">Competencias Iniciales</h4>
                 <div><strong>Salvaciones:</strong> {{ getClassDetailsByClassName(activeClass.name).savingThrows }}</div>
                 
                 <!-- Habilidades a elegir -->
                 <div class="mt-1.5 border-t border-neutral-900/60 pt-2 space-y-2">
                   <div class="flex justify-between items-center">
-                    <span class="text-[10px] uppercase font-bold text-neutral-450 tracking-wider">Habilidades a elegir:</span>
-                    <span class="text-[9px] bg-red-950/80 border border-red-800/80 px-2 py-0.5 rounded text-red-400 font-mono font-bold select-none">
+                    <span class="text-[15px] uppercase font-bold text-neutral-450 tracking-wider">Habilidades a elegir:</span>
+                    <span class="text-sm bg-red-950/80 border border-red-800/80 px-2 py-0.5 rounded text-red-400 font-mono font-bold select-none">
                       Elige {{ getClassSkillLimit(activeClass.name) }}
                     </span>
                   </div>
@@ -441,7 +441,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40"
                       />
                       <span 
-                        class="text-[10px] font-medium truncate"
+                        class="text-[15px] font-medium truncate"
                         (click)="toggleClassSkill(skill)"
                       >
                         {{ skill }}
@@ -453,19 +453,19 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <div class="mt-2 bg-fragua border border-neutral-850 rounded-lg p-3.5 min-h-[85px] flex flex-col justify-center transition-all duration-200">
                     <div *ngIf="hoveredSkill" class="space-y-1 animate-fade-in text-left">
                       <div class="flex justify-between items-center border-b border-neutral-800 pb-1">
-                        <strong class="text-pergamino text-[10px] font-serif uppercase tracking-wider font-extrabold">
+                        <strong class="text-pergamino text-[15px] font-serif uppercase tracking-wider font-extrabold">
                           {{ hoveredSkill }}
                         </strong>
-                        <span class="text-[8px] bg-neutral-900 text-neutral-450 border border-neutral-800 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                        <span class="text-[13px] bg-neutral-900 text-neutral-450 border border-neutral-800 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
                           {{ getSkillAttribute(hoveredSkill) }}
                         </span>
                       </div>
-                      <p class="text-[9px] text-neutral-350 leading-relaxed font-light font-sans mt-1">
+                      <p class="text-sm text-neutral-350 leading-relaxed font-light font-sans mt-1">
                         {{ getSkillDescription(hoveredSkill) }}
                       </p>
                     </div>
                     
-                    <div *ngIf="!hoveredSkill" class="text-center text-[9px] text-neutral-500 italic select-none">
+                    <div *ngIf="!hoveredSkill" class="text-center text-sm text-neutral-500 italic select-none">
                       Pasa el cursor sobre una habilidad para ver su uso y atributo.
                     </div>
                   </div>
@@ -479,15 +479,15 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- SECCIÓN DE SELECCIÓN DE HECHIZOS PARA BARDO (Dinámico por Nivel) -->
               <div *ngIf="isBard()" class="bg-fragua/80 border border-pergamino/25 p-4 rounded-xl space-y-4 text-left animate-fade-in">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5">
-                  <span class="text-[10px] text-pergamino uppercase font-bold tracking-wider font-fantasy">📜 Hechizos de Bardo (D&D 2024)</span>
-                  <span class="text-[8px] bg-amber-955/20 border border-amber-600/30 px-2 py-0.5 rounded text-amber-500 font-mono font-bold select-none">
+                  <span class="text-[15px] text-pergamino uppercase font-bold tracking-wider font-fantasy">📜 Hechizos de Bardo (D&D 2024)</span>
+                  <span class="text-[13px] bg-amber-955/20 border border-amber-600/30 px-2 py-0.5 rounded text-amber-500 font-mono font-bold select-none">
                     Nivel {{ characterLevel }}
                   </span>
                 </div>
                 
                 <!-- Selector de Nivel Inicial (Mover o duplicar aquí para que sea interactivo con hechizos) -->
                 <div class="space-y-1 bg-amber-955/10 border border-amber-500/20 p-2.5 rounded-lg text-left">
-                  <label class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Establecer Nivel Inicial:</label>
+                  <label class="text-sm text-pergamino uppercase font-bold tracking-wider block">Establecer Nivel Inicial:</label>
                   <select
                     [(ngModel)]="characterLevel"
                     (change)="onLevelChange()"
@@ -497,20 +497,20 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       Nivel {{ lvl }}
                     </option>
                   </select>
-                  <span class="text-[8px] text-neutral-500 italic block mt-0.5">
+                  <span class="text-[13px] text-neutral-500 italic block mt-0.5">
                     * Modificar el nivel ajustará el límite de trucos y hechizos preparados según la tabla.
                   </span>
                 </div>
 
-                <p class="text-[9px] text-neutral-400 leading-normal font-light font-sans">
+                <p class="text-sm text-neutral-400 leading-normal font-light font-sans">
                   De acuerdo con las reglas de D&D 2024, a nivel {{ characterLevel }} preparas exactamente **{{ getBardCantripsLimit() }} trucos** y **{{ getBardSpellsLimit() }} conjuros** de nivel inferior o igual a **{{ getBardMaxSpellLevel() }}**:
                 </p>
 
                 <!-- Selección de Trucos (Cantrips) -->
                 <div class="space-y-2">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Trucos de Bardo (Elige exactamente {{ getBardCantripsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedBardCantrips.length }} / {{ getBardCantripsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Trucos de Bardo (Elige exactamente {{ getBardCantripsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedBardCantrips.length }} / {{ getBardCantripsLimit() }}</span>
                   </div>
                   <div class="grid grid-cols-1 gap-1.5 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
                     <div 
@@ -525,9 +525,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         [disabled]="!selectedBardCantrips.includes(cantrip.name) && selectedBardCantrips.length >= getBardCantripsLimit()"
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                       />
-                      <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleBardCantrip(cantrip.name)">
-                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ cantrip.name }}</strong>
-                        <span class="text-neutral-400 text-[8px] font-light">{{ cantrip.desc }}</span>
+                      <div class="text-[13px] leading-snug w-full h-full" (click)="toggleBardCantrip(cantrip.name)">
+                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ cantrip.name }}</strong>
+                        <span class="text-neutral-400 text-[13px] font-light">{{ cantrip.desc }}</span>
                       </div>
                     </div>
                   </div>
@@ -536,14 +536,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Selección de Conjuros -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getBardSpellsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedBardSpells.length }} / {{ getBardSpellsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getBardSpellsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedBardSpells.length }} / {{ getBardSpellsLimit() }}</span>
                   </div>
                   
                   <div class="grid grid-cols-1 gap-3 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
                     <!-- Iteramos sobre los niveles de conjuro válidos -->
                     <div *ngFor="let lvl of getAvailableSpellLevels()" class="space-y-1.5">
-                      <span class="text-[8px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                      <span class="text-[13px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                       
                       <div class="grid grid-cols-1 gap-1">
                         <div 
@@ -558,9 +558,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                             [disabled]="!selectedBardSpells.includes(spell.name) && selectedBardSpells.length >= getBardSpellsLimit()"
                             class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                           />
-                          <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleBardSpell(spell.name)">
-                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                            <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                          <div class="text-[13px] leading-snug w-full h-full" (click)="toggleBardSpell(spell.name)">
+                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                            <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                           </div>
                         </div>
                       </div>
@@ -572,21 +572,21 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración de Hechizos e Invocaciones del Brujo (D&D 2024) -->
               <div *ngIf="isWarlock()" class="space-y-4 md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5 shrink-0">
-                  <span class="text-[10px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🔮 Grimorio e Invocaciones del Brujo</span>
-                  <span class="text-[8px] text-neutral-500 italic block mt-0.5">
+                  <span class="text-[15px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🔮 Grimorio e Invocaciones del Brujo</span>
+                  <span class="text-[13px] text-neutral-500 italic block mt-0.5">
                     * Modificar el nivel ajustará el límite de trucos, hechizos e invocaciones.
                   </span>
                 </div>
 
-                <p class="text-[9px] text-neutral-400 leading-normal font-light font-sans">
+                <p class="text-sm text-neutral-400 leading-normal font-light font-sans">
                   De acuerdo con las reglas de D&D 2024, a nivel {{ characterLevel }} preparas exactamente **{{ getWarlockCantripsLimit() }} trucos**, **{{ getWarlockSpellsLimit() }} conjuros** de nivel inferior o igual a **{{ getWarlockMaxSpellLevel() }}**, y seleccionas **{{ getWarlockInvocationsLimit() }} invocación(es) sobrenatural(es)**:
                 </p>
 
                 <!-- Selección de Invocaciones Sobrenaturales -->
                 <div class="space-y-2">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Invocaciones Sobrenaturales (Elige exactamente {{ getWarlockInvocationsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedWarlockInvocations.length }} / {{ getWarlockInvocationsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Invocaciones Sobrenaturales (Elige exactamente {{ getWarlockInvocationsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedWarlockInvocations.length }} / {{ getWarlockInvocationsLimit() }}</span>
                   </div>
                   <div class="grid grid-cols-1 gap-1.5 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
                     <div 
@@ -601,9 +601,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         [disabled]="!selectedWarlockInvocations.includes(invocation.name) && selectedWarlockInvocations.length >= getWarlockInvocationsLimit()"
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                       />
-                      <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleWarlockInvocation(invocation.name)">
-                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ invocation.name }}</strong>
-                        <span class="text-neutral-400 text-[8px] font-light">{{ invocation.desc }} <span class="text-pergamino font-mono">({{ invocation.req }})</span></span>
+                      <div class="text-[13px] leading-snug w-full h-full" (click)="toggleWarlockInvocation(invocation.name)">
+                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ invocation.name }}</strong>
+                        <span class="text-neutral-400 text-[13px] font-light">{{ invocation.desc }} <span class="text-pergamino font-mono">({{ invocation.req }})</span></span>
                       </div>
                     </div>
                   </div>
@@ -612,8 +612,8 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Selección de Trucos (Cantrips) -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Trucos de Brujo (Elige exactamente {{ getWarlockCantripsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedWarlockCantrips.length }} / {{ getWarlockCantripsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Trucos de Brujo (Elige exactamente {{ getWarlockCantripsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedWarlockCantrips.length }} / {{ getWarlockCantripsLimit() }}</span>
                   </div>
                   <div class="grid grid-cols-1 gap-1.5 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
                     <div 
@@ -628,9 +628,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         [disabled]="!selectedWarlockCantrips.includes(cantrip.name) && selectedWarlockCantrips.length >= getWarlockCantripsLimit()"
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                       />
-                      <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleWarlockCantrip(cantrip.name)">
-                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ cantrip.name }}</strong>
-                        <span class="text-neutral-400 text-[8px] font-light">{{ cantrip.desc }}</span>
+                      <div class="text-[13px] leading-snug w-full h-full" (click)="toggleWarlockCantrip(cantrip.name)">
+                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ cantrip.name }}</strong>
+                        <span class="text-neutral-400 text-[13px] font-light">{{ cantrip.desc }}</span>
                       </div>
                     </div>
                   </div>
@@ -639,13 +639,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Selección de Conjuros -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getWarlockSpellsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedWarlockSpells.length }} / {{ getWarlockSpellsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getWarlockSpellsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedWarlockSpells.length }} / {{ getWarlockSpellsLimit() }}</span>
                   </div>
                   
                   <div class="grid grid-cols-1 gap-3 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
                     <div *ngFor="let lvl of getWarlockAvailableSpellLevels()" class="space-y-1.5">
-                      <span class="text-[8px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                      <span class="text-[13px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                       
                       <div class="grid grid-cols-1 gap-1">
                         <div 
@@ -660,9 +660,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                             [disabled]="!selectedWarlockSpells.includes(spell.name) && selectedWarlockSpells.length >= getWarlockSpellsLimit()"
                             class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                           />
-                          <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleWarlockSpell(spell.name)">
-                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                            <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                          <div class="text-[13px] leading-snug w-full h-full" (click)="toggleWarlockSpell(spell.name)">
+                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                            <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                           </div>
                         </div>
                       </div>
@@ -674,15 +674,15 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración de Orden Divina y Hechizos del Clérigo (D&D 2024) -->
               <div *ngIf="isCleric()" class="space-y-4 md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5 shrink-0">
-                  <span class="text-[10px] text-pergamino uppercase font-bold tracking-wider font-fantasy">☀️ Orden Divina y Hechizos de Clérigo</span>
-                  <span class="text-[8px] text-neutral-500 italic block mt-0.5">
+                  <span class="text-[15px] text-pergamino uppercase font-bold tracking-wider font-fantasy">☀️ Orden Divina y Hechizos de Clérigo</span>
+                  <span class="text-[13px] text-neutral-500 italic block mt-0.5">
                     * Modificar el nivel ajustará el límite de trucos y conjuros preparados.
                   </span>
                 </div>
 
                 <!-- Selección de Orden Divina (Nivel 1) -->
                 <div class="space-y-2">
-                  <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Elige tu Orden Divina (Nivel 1):</span>
+                  <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Elige tu Orden Divina (Nivel 1):</span>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <!-- Protector -->
                     <div 
@@ -692,9 +692,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     >
                       <div class="flex items-center gap-2 mb-1">
                         <span class="text-sm">🛡️</span>
-                        <strong class="text-[10px] font-fantasy uppercase tracking-wider" [ngClass]="selectedClericDivineOrder === 'Protector' ? 'text-pergamino' : 'text-neutral-300'">Protector</strong>
+                        <strong class="text-[15px] font-fantasy uppercase tracking-wider" [ngClass]="selectedClericDivineOrder === 'Protector' ? 'text-pergamino' : 'text-neutral-300'">Protector</strong>
                       </div>
-                      <p class="text-[8px] text-neutral-400 leading-normal font-light">
+                      <p class="text-[13px] text-neutral-400 leading-normal font-light">
                         Te has entrenado para el combate. Ganas competencia con armas marciales y entrenamiento con armaduras pesadas.
                       </p>
                     </div>
@@ -707,24 +707,24 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     >
                       <div class="flex items-center gap-2 mb-1">
                         <span class="text-sm">📖</span>
-                        <strong class="text-[10px] font-fantasy uppercase tracking-wider" [ngClass]="selectedClericDivineOrder === 'Taumaturgo' ? 'text-pergamino' : 'text-neutral-300'">Taumaturgo</strong>
+                        <strong class="text-[15px] font-fantasy uppercase tracking-wider" [ngClass]="selectedClericDivineOrder === 'Taumaturgo' ? 'text-pergamino' : 'text-neutral-300'">Taumaturgo</strong>
                       </div>
-                      <p class="text-[8px] text-neutral-400 leading-normal font-light">
+                      <p class="text-[13px] text-neutral-400 leading-normal font-light">
                         Ganas un truco adicional del clérigo y sumas tu modificador de Sabiduría a tus tiradas de Inteligencia (Conocimiento arcano y Religión).
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <p class="text-[9px] text-neutral-455 leading-normal font-light font-sans pt-2 border-t border-neutral-900">
+                <p class="text-sm text-neutral-455 leading-normal font-light font-sans pt-2 border-t border-neutral-900">
                   De acuerdo con las reglas de D&D 2024, a nivel {{ characterLevel }} preparas exactamente **{{ getClericCantripsLimit() }} trucos** y **{{ getClericSpellsLimit() }} conjuros** de nivel inferior o igual a **{{ getClericMaxSpellLevel() }}**:
                 </p>
 
                 <!-- Selección de Trucos (Cantrips) -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Trucos de Clérigo (Elige exactamente {{ getClericCantripsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedClericCantrips.length }} / {{ getClericCantripsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Trucos de Clérigo (Elige exactamente {{ getClericCantripsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedClericCantrips.length }} / {{ getClericCantripsLimit() }}</span>
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
                     <div 
@@ -739,9 +739,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         [disabled]="!selectedClericCantrips.includes(cantrip.name) && selectedClericCantrips.length >= getClericCantripsLimit()"
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                       />
-                      <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleClericCantrip(cantrip.name)">
-                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ cantrip.name }}</strong>
-                        <span class="text-neutral-400 text-[8px] font-light">{{ cantrip.desc }}</span>
+                      <div class="text-[13px] leading-snug w-full h-full" (click)="toggleClericCantrip(cantrip.name)">
+                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ cantrip.name }}</strong>
+                        <span class="text-neutral-400 text-[13px] font-light">{{ cantrip.desc }}</span>
                       </div>
                     </div>
                   </div>
@@ -750,13 +750,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Selección de Conjuros -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getClericSpellsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedClericSpells.length }} / {{ getClericSpellsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getClericSpellsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedClericSpells.length }} / {{ getClericSpellsLimit() }}</span>
                   </div>
                   
                   <div class="grid grid-cols-1 gap-3 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
                     <div *ngFor="let lvl of getClericAvailableSpellLevels()" class="space-y-1.5">
-                      <span class="text-[8px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                      <span class="text-[13px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                       
                       <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                         <div 
@@ -771,9 +771,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                             [disabled]="!selectedClericSpells.includes(spell.name) && selectedClericSpells.length >= getClericSpellsLimit()"
                             class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                           />
-                          <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleClericSpell(spell.name)">
-                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                            <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                          <div class="text-[13px] leading-snug w-full h-full" (click)="toggleClericSpell(spell.name)">
+                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                            <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                           </div>
                         </div>
                       </div>
@@ -785,15 +785,15 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración de Orden Primigenia y Hechizos del Druida (D&D 2024) -->
               <div *ngIf="isDruid()" class="space-y-4 md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5 shrink-0">
-                  <span class="text-[10px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🍃 Orden Primigenia y Hechizos de Druida</span>
-                  <span class="text-[8px] text-neutral-500 italic block mt-0.5">
+                  <span class="text-[15px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🍃 Orden Primigenia y Hechizos de Druida</span>
+                  <span class="text-[13px] text-neutral-500 italic block mt-0.5">
                     * Modificar el nivel ajustará el límite de trucos y preparados.
                   </span>
                 </div>
  
                 <!-- Selección de Orden Primigenia (Nivel 1) -->
                 <div class="space-y-2">
-                  <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Elige tu Orden Primigenia (Nivel 1):</span>
+                  <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Elige tu Orden Primigenia (Nivel 1):</span>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <!-- Guardián -->
                     <div 
@@ -803,9 +803,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     >
                       <div class="flex items-center gap-2 mb-1">
                         <span class="text-sm">🛡️</span>
-                        <strong class="text-[10px] font-fantasy uppercase tracking-wider" [ngClass]="selectedDruidPrimalOrder === 'Guardián' ? 'text-pergamino' : 'text-neutral-300'">Guardián</strong>
+                        <strong class="text-[15px] font-fantasy uppercase tracking-wider" [ngClass]="selectedDruidPrimalOrder === 'Guardián' ? 'text-pergamino' : 'text-neutral-300'">Guardián</strong>
                       </div>
-                      <p class="text-[8px] text-neutral-400 leading-normal font-light">
+                      <p class="text-[13px] text-neutral-400 leading-normal font-light">
                         Te has entrenado para el combate. Ganas competencia con armas marciales y entrenamiento con armaduras medias.
                       </p>
                     </div>
@@ -818,24 +818,24 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     >
                       <div class="flex items-center gap-2 mb-1">
                         <span class="text-sm">🌱</span>
-                        <strong class="text-[10px] font-fantasy uppercase tracking-wider" [ngClass]="selectedDruidPrimalOrder === 'Naturalista' ? 'text-pergamino' : 'text-neutral-300'">Naturalista</strong>
+                        <strong class="text-[15px] font-fantasy uppercase tracking-wider" [ngClass]="selectedDruidPrimalOrder === 'Naturalista' ? 'text-pergamino' : 'text-neutral-300'">Naturalista</strong>
                       </div>
-                      <p class="text-[8px] text-neutral-400 leading-normal font-light">
+                      <p class="text-[13px] text-neutral-400 leading-normal font-light">
                         Conoces un truco adicional. Además, sumas tu modificador de Sabiduría a tus tiradas de Inteligencia (Conocimiento arcano y Naturaleza).
                       </p>
                     </div>
                   </div>
                 </div>
  
-                <p class="text-[9px] text-neutral-455 leading-normal font-light font-sans pt-2 border-t border-neutral-900">
+                <p class="text-sm text-neutral-455 leading-normal font-light font-sans pt-2 border-t border-neutral-900">
                   De acuerdo con las reglas de D&D 2024, a nivel {{ characterLevel }} preparas exactamente **{{ getDruidCantripsLimit() }} trucos** y **{{ getDruidSpellsLimit() }} conjuros** de nivel inferior o igual a **{{ getClericMaxSpellLevel() }}**:
                 </p>
  
                 <!-- Selección de Trucos (Cantrips) -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Trucos de Druida (Elige exactamente {{ getDruidCantripsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedDruidCantrips.length }} / {{ getDruidCantripsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Trucos de Druida (Elige exactamente {{ getDruidCantripsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedDruidCantrips.length }} / {{ getDruidCantripsLimit() }}</span>
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
                     <div 
@@ -850,9 +850,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         [disabled]="!selectedDruidCantrips.includes(cantrip.name) && selectedDruidCantrips.length >= getDruidCantripsLimit()"
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                       />
-                      <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleDruidCantrip(cantrip.name)">
-                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ cantrip.name }}</strong>
-                        <span class="text-neutral-400 text-[8px] font-light">{{ cantrip.desc }}</span>
+                      <div class="text-[13px] leading-snug w-full h-full" (click)="toggleDruidCantrip(cantrip.name)">
+                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ cantrip.name }}</strong>
+                        <span class="text-neutral-400 text-[13px] font-light">{{ cantrip.desc }}</span>
                       </div>
                     </div>
                   </div>
@@ -861,13 +861,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Selección de Conjuros -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getDruidSpellsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedDruidSpells.length }} / {{ getDruidSpellsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getDruidSpellsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedDruidSpells.length }} / {{ getDruidSpellsLimit() }}</span>
                   </div>
                   
                   <div class="grid grid-cols-1 gap-3 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
                     <div *ngFor="let lvl of getClericAvailableSpellLevels()" class="space-y-1.5">
-                      <span class="text-[8px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                      <span class="text-[13px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                       
                       <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                         <div 
@@ -882,9 +882,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                             [disabled]="!selectedDruidSpells.includes(spell.name) && selectedDruidSpells.length >= getDruidSpellsLimit()"
                             class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                           />
-                          <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleDruidSpell(spell.name)">
-                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                            <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                          <div class="text-[13px] leading-snug w-full h-full" (click)="toggleDruidSpell(spell.name)">
+                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                            <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                           </div>
                         </div>
                       </div>
@@ -896,26 +896,26 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración de Hechizos del Explorador (D&D 2024) -->
               <div *ngIf="isRanger()" class="space-y-4 md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5 shrink-0">
-                  <span class="text-[10px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🏹 Hechizos de Explorador</span>
-                  <span class="text-[8px] text-neutral-500 italic block mt-0.5">
+                  <span class="text-[15px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🏹 Hechizos de Explorador</span>
+                  <span class="text-[13px] text-neutral-500 italic block mt-0.5">
                     * Modificar el nivel ajustará el límite de conjuros preparados.
                   </span>
                 </div>
 
-                <p class="text-[9px] text-neutral-455 leading-normal font-light font-sans pt-2">
+                <p class="text-sm text-neutral-455 leading-normal font-light font-sans pt-2">
                   De acuerdo con las reglas de D&D 2024, a nivel {{ characterLevel }} preparas exactamente **{{ getRangerSpellsLimit() }} conjuros** de nivel inferior o igual a **{{ getRangerMaxSpellLevel() }}**:
                 </p>
 
                 <!-- Selección de Conjuros -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getRangerSpellsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedRangerSpells.length }} / {{ getRangerSpellsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getRangerSpellsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedRangerSpells.length }} / {{ getRangerSpellsLimit() }}</span>
                   </div>
                   
                   <div class="grid grid-cols-1 gap-3 max-h-[250px] overflow-y-auto pr-1 custom-scrollbar">
                     <div *ngFor="let lvl of getRangerAvailableSpellLevels()" class="space-y-1.5">
-                      <span class="text-[8px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                      <span class="text-[13px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                       
                       <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                         <div 
@@ -930,9 +930,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                             [disabled]="!selectedRangerSpells.includes(spell.name) && selectedRangerSpells.length >= getRangerSpellsLimit()"
                             class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                           />
-                          <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleRangerSpell(spell.name)">
-                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                            <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                          <div class="text-[13px] leading-snug w-full h-full" (click)="toggleRangerSpell(spell.name)">
+                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                            <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                           </div>
                         </div>
                       </div>
@@ -944,26 +944,26 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración de Hechizos del Paladín (D&D 2024) -->
               <div *ngIf="isPaladin()" class="space-y-4 md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl animate-fade-in text-left">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5 shrink-0">
-                  <span class="text-[10px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🛡️ Hechizos de Paladín</span>
-                  <span class="text-[8px] text-neutral-500 italic block mt-0.5">
+                  <span class="text-[15px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🛡️ Hechizos de Paladín</span>
+                  <span class="text-[13px] text-neutral-500 italic block mt-0.5">
                     * Modificar el nivel ajustará el límite de conjuros preparados.
                   </span>
                 </div>
 
-                <p class="text-[9px] text-neutral-455 leading-normal font-light font-sans pt-2">
+                <p class="text-sm text-neutral-455 leading-normal font-light font-sans pt-2">
                   De acuerdo con las reglas de D&D 2024, a nivel {{ characterLevel }} preparas exactamente **{{ getPaladinSpellsLimit() }} conjuros** de nivel inferior o igual a **{{ getPaladinMaxSpellLevel() }}**:
                 </p>
 
                 <!-- Selección de Conjuros -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getPaladinSpellsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedPaladinSpells.length }} / {{ getPaladinSpellsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getPaladinSpellsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedPaladinSpells.length }} / {{ getPaladinSpellsLimit() }}</span>
                   </div>
                   
                   <div class="grid grid-cols-1 gap-3 max-h-[250px] overflow-y-auto pr-1 custom-scrollbar">
                     <div *ngFor="let lvl of getPaladinAvailableSpellLevels()" class="space-y-1.5">
-                      <span class="text-[8px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                      <span class="text-[13px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                       
                       <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                         <div 
@@ -978,9 +978,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                             [disabled]="!selectedPaladinSpells.includes(spell.name) && selectedPaladinSpells.length >= getPaladinSpellsLimit()"
                             class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                           />
-                          <div class="text-[8.5px] leading-snug w-full h-full" (click)="togglePaladinSpell(spell.name)">
-                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                            <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                          <div class="text-[13px] leading-snug w-full h-full" (click)="togglePaladinSpell(spell.name)">
+                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                            <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                           </div>
                         </div>
                       </div>
@@ -992,15 +992,15 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración de Hechizos y Metamagia del Hechicero (D&D 2024) -->
               <div *ngIf="isSorcerer()" class="space-y-4 md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl text-left animate-fade-in">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5 shrink-0">
-                  <span class="text-[10px] text-pergamino uppercase font-bold tracking-wider font-fantasy">✨ Hechizos y Metamagia del Hechicero</span>
-                  <span class="text-[8px] bg-amber-955/20 border border-amber-600/30 px-2 py-0.5 rounded text-amber-500 font-mono font-bold select-none">
+                  <span class="text-[15px] text-pergamino uppercase font-bold tracking-wider font-fantasy">✨ Hechizos y Metamagia del Hechicero</span>
+                  <span class="text-[13px] bg-amber-955/20 border border-amber-600/30 px-2 py-0.5 rounded text-amber-500 font-mono font-bold select-none">
                     Nivel {{ characterLevel }}
                   </span>
                 </div>
 
                 <!-- Selector de Nivel Inicial -->
                 <div class="space-y-1 bg-amber-955/10 border border-amber-500/20 p-2.5 rounded-lg">
-                  <label class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Establecer Nivel de Hechicero:</label>
+                  <label class="text-sm text-pergamino uppercase font-bold tracking-wider block">Establecer Nivel de Hechicero:</label>
                   <select
                     [(ngModel)]="characterLevel"
                     (change)="onLevelChange()"
@@ -1010,20 +1010,20 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       Nivel {{ lvl }}
                     </option>
                   </select>
-                  <span class="text-[8px] text-neutral-500 italic block mt-0.5">
+                  <span class="text-[13px] text-neutral-500 italic block mt-0.5">
                     * Modificar el nivel ajustará el límite de trucos, conjuros preparados y opciones de metamagia.
                   </span>
                 </div>
 
-                <p class="text-[9px] text-neutral-400 leading-normal font-light font-sans">
+                <p class="text-sm text-neutral-400 leading-normal font-light font-sans">
                   A nivel {{ characterLevel }} preparas exactamente **{{ getSorcererCantripsLimit() }} trucos**, **{{ getSorcererSpellsLimit() }} conjuros** de nivel inferior o igual a **{{ getSorcererMaxSpellLevel() }}**, y seleccionas **{{ getSorcererMetamagicLimit() }} opción(es) de Metamagia**:
                 </p>
 
                 <!-- Selección de Trucos (Cantrips) -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Trucos de Hechicero (Elige exactamente {{ getSorcererCantripsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedSorcererCantrips.length }} / {{ getSorcererCantripsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Trucos de Hechicero (Elige exactamente {{ getSorcererCantripsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedSorcererCantrips.length }} / {{ getSorcererCantripsLimit() }}</span>
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
                     <div 
@@ -1038,9 +1038,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         [disabled]="!selectedSorcererCantrips.includes(cantrip.name) && selectedSorcererCantrips.length >= getSorcererCantripsLimit()"
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                       />
-                      <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleSorcererCantrip(cantrip.name)">
-                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ cantrip.name }}</strong>
-                        <span class="text-neutral-400 text-[8px] font-light">{{ cantrip.desc }}</span>
+                      <div class="text-[13px] leading-snug w-full h-full" (click)="toggleSorcererCantrip(cantrip.name)">
+                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ cantrip.name }}</strong>
+                        <span class="text-neutral-400 text-[13px] font-light">{{ cantrip.desc }}</span>
                       </div>
                     </div>
                   </div>
@@ -1049,13 +1049,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Selección de Conjuros -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getSorcererSpellsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedSorcererSpells.length }} / {{ getSorcererSpellsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getSorcererSpellsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedSorcererSpells.length }} / {{ getSorcererSpellsLimit() }}</span>
                   </div>
                   
                   <div class="grid grid-cols-1 gap-3 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
                     <div *ngFor="let lvl of getAvailableSpellLevelsForSorcerer()" class="space-y-1.5">
-                      <span class="text-[8px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                      <span class="text-[13px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                       
                       <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                         <div 
@@ -1070,9 +1070,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                             [disabled]="!selectedSorcererSpells.includes(spell.name) && selectedSorcererSpells.length >= getSorcererSpellsLimit()"
                             class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                           />
-                          <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleSorcererSpell(spell.name)">
-                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                            <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                          <div class="text-[13px] leading-snug w-full h-full" (click)="toggleSorcererSpell(spell.name)">
+                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                            <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                           </div>
                         </div>
                       </div>
@@ -1083,8 +1083,8 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Selección de Metamagia (Nivel 2+) -->
                 <div *ngIf="characterLevel >= 2" class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-pergamino tracking-wider">Metamagia (Elige exactamente {{ getSorcererMetamagicLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedSorcererMetamagic.length }} / {{ getSorcererMetamagicLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-pergamino tracking-wider">Metamagia (Elige exactamente {{ getSorcererMetamagicLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedSorcererMetamagic.length }} / {{ getSorcererMetamagicLimit() }}</span>
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 max-h-[180px] overflow-y-auto pr-1 custom-scrollbar">
                     <div 
@@ -1099,9 +1099,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         [disabled]="!selectedSorcererMetamagic.includes(meta.name) && selectedSorcererMetamagic.length >= getSorcererMetamagicLimit()"
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                       />
-                      <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleSorcererMetamagic(meta.name)">
-                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ meta.name }} (Coste: {{ meta.cost }} po)</strong>
-                        <span class="text-neutral-400 text-[8px] font-light">{{ meta.desc }}</span>
+                      <div class="text-[13px] leading-snug w-full h-full" (click)="toggleSorcererMetamagic(meta.name)">
+                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ meta.name }} (Coste: {{ meta.cost }} po)</strong>
+                        <span class="text-neutral-400 text-[13px] font-light">{{ meta.desc }}</span>
                       </div>
                     </div>
                   </div>
@@ -1111,15 +1111,15 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración de Hechizos del Mago (D&D 2024) -->
               <div *ngIf="isMago()" class="space-y-4 md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl text-left animate-fade-in">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5 shrink-0">
-                  <span class="text-[10px] text-pergamino uppercase font-bold tracking-wider font-fantasy">📖 Libro de Conjuros del Mago (D&D 2024)</span>
-                  <span class="text-[8px] bg-amber-955/20 border border-amber-600/30 px-2 py-0.5 rounded text-amber-500 font-mono font-bold select-none">
+                  <span class="text-[15px] text-pergamino uppercase font-bold tracking-wider font-fantasy">📖 Libro de Conjuros del Mago (D&D 2024)</span>
+                  <span class="text-[13px] bg-amber-955/20 border border-amber-600/30 px-2 py-0.5 rounded text-amber-500 font-mono font-bold select-none">
                     Nivel {{ characterLevel }}
                   </span>
                 </div>
 
                 <!-- Selector de Nivel Inicial -->
                 <div class="space-y-1 bg-amber-955/10 border border-amber-500/20 p-2.5 rounded-lg">
-                  <label class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Establecer Nivel de Mago:</label>
+                  <label class="text-sm text-pergamino uppercase font-bold tracking-wider block">Establecer Nivel de Mago:</label>
                   <select
                     [(ngModel)]="characterLevel"
                     (change)="onLevelChange()"
@@ -1129,20 +1129,20 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       Nivel {{ lvl }}
                     </option>
                   </select>
-                  <span class="text-[8px] text-neutral-500 italic block mt-0.5">
+                  <span class="text-[13px] text-neutral-500 italic block mt-0.5">
                     * Modificar el nivel ajustará el límite de trucos y conjuros en tu Libro de Conjuros.
                   </span>
                 </div>
 
-                <p class="text-[9px] text-neutral-400 leading-normal font-light font-sans">
+                <p class="text-sm text-neutral-400 leading-normal font-light font-sans">
                   A nivel {{ characterLevel }} tu Libro de Conjuros contiene **{{ getMagoCantripsLimit() }} trucos** y **{{ getMagoSpellsLimit() }} conjuros** de nivel inferior o igual a **{{ getMagoMaxSpellLevel() }}**:
                 </p>
 
                 <!-- Selección de Trucos (Cantrips) -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-350 tracking-wider">Trucos de Mago (Elige exactamente {{ getMagoCantripsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedMagoCantrips.length }} / {{ getMagoCantripsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-350 tracking-wider">Trucos de Mago (Elige exactamente {{ getMagoCantripsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedMagoCantrips.length }} / {{ getMagoCantripsLimit() }}</span>
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
                     <div 
@@ -1157,9 +1157,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         [disabled]="!selectedMagoCantrips.includes(cantrip.name) && selectedMagoCantrips.length >= getMagoCantripsLimit()"
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                       />
-                      <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleMagoCantrip(cantrip.name)">
-                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ cantrip.name }}</strong>
-                        <span class="text-neutral-400 text-[8px] font-light">{{ cantrip.desc }}</span>
+                      <div class="text-[13px] leading-snug w-full h-full" (click)="toggleMagoCantrip(cantrip.name)">
+                        <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ cantrip.name }}</strong>
+                        <span class="text-neutral-400 text-[13px] font-light">{{ cantrip.desc }}</span>
                       </div>
                     </div>
                   </div>
@@ -1168,13 +1168,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Selección de Conjuros para el Libro de Conjuros -->
                 <div class="space-y-2 pt-2 border-t border-neutral-900">
                   <div class="flex justify-between items-center">
-                    <span class="text-[9px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros del Libro (Elige exactamente {{ getMagoSpellsLimit() }}):</span>
-                    <span class="text-[8.5px] font-mono text-pergamino font-bold">{{ selectedMagoSpells.length }} / {{ getMagoSpellsLimit() }}</span>
+                    <span class="text-sm uppercase font-bold text-neutral-355 tracking-wider">Conjuros del Libro (Elige exactamente {{ getMagoSpellsLimit() }}):</span>
+                    <span class="text-[13px] font-mono text-pergamino font-bold">{{ selectedMagoSpells.length }} / {{ getMagoSpellsLimit() }}</span>
                   </div>
                   
                   <div class="grid grid-cols-1 gap-3 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
                     <div *ngFor="let lvl of getMagoAvailableSpellLevels()" class="space-y-1.5">
-                      <span class="text-[8px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                      <span class="text-[13px] text-pergamino font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                       
                       <div class="grid grid-cols-1 md:grid-cols-2 gap-1">
                         <div 
@@ -1189,9 +1189,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                             [disabled]="!selectedMagoSpells.includes(spell.name) && selectedMagoSpells.length >= getMagoSpellsLimit()"
                             class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                           />
-                          <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleMagoSpell(spell.name)">
-                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                            <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                          <div class="text-[13px] leading-snug w-full h-full" (click)="toggleMagoSpell(spell.name)">
+                            <strong class="font-fantasy text-pergamino tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                            <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                           </div>
                         </div>
                       </div>
@@ -1260,7 +1260,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <h2 class="text-2xl font-serif font-extrabold text-pergamino tracking-wider uppercase">
                   {{ activeBackground.name }}
                 </h2>
-                <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-amber-950/40 border border-amber-800/40 text-amber-400 rounded-md">
+                <span class="text-[15px] uppercase font-bold tracking-widest px-2.5 py-1 bg-amber-950/40 border border-amber-800/40 text-amber-400 rounded-md">
                   Vida Pasada
                 </span>
               </div>
@@ -1312,17 +1312,17 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <div class="flex-1 overflow-y-auto custom-scrollbar space-y-6 pr-1 pb-4 text-left">
               <div class="border-b border-neutral-900 pb-3">
                 <h3 class="text-pergamino font-serif font-bold text-base tracking-wider uppercase">Dotes y Habilidades</h3>
-                <p class="text-[10px] text-neutral-500">Beneficios mecánicos de tu historia personal.</p>
+                <p class="text-[15px] text-neutral-500">Beneficios mecánicos de tu historia personal.</p>
               </div>
 
               <!-- Habilidades de Clase Ya Seleccionadas -->
               <div class="bg-neutral-900/50 border border-neutral-850/60 p-4 rounded-xl space-y-2">
-                <h4 class="text-[10px] font-bold text-pergamino uppercase tracking-wider">Habilidades ya elegidas (Clase)</h4>
+                <h4 class="text-[15px] font-bold text-pergamino uppercase tracking-wider">Habilidades ya elegidas (Clase)</h4>
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                  <span *ngIf="selectedClassSkills.length === 0" class="text-[10px] text-neutral-500 italic">Ninguna seleccionada</span>
+                  <span *ngIf="selectedClassSkills.length === 0" class="text-[15px] text-neutral-500 italic">Ninguna seleccionada</span>
                   <span 
                     *ngFor="let s of selectedClassSkills" 
-                    class="text-[9px] bg-neutral-900/80 text-neutral-300 border border-neutral-800 px-2 py-0.5 rounded font-medium"
+                    class="text-sm bg-neutral-900/80 text-neutral-300 border border-neutral-800 px-2 py-0.5 rounded font-medium"
                   >
                     {{ s }}
                   </span>
@@ -1333,15 +1333,15 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <div class="space-y-3">
                 <h4 class="text-xs font-semibold text-neutral-300 uppercase tracking-wider flex justify-between items-center">
                   <span>Atributos que potencia</span>
-                  <span class="text-[10px] text-amber-500 font-bold bg-amber-950/30 border border-amber-900/40 px-2 py-0.5 rounded">
+                  <span class="text-[15px] text-amber-500 font-bold bg-amber-950/30 border border-amber-900/40 px-2 py-0.5 rounded">
                     Reserva: {{ 3 - getUsedBackgroundStatsPoints() }} pts
                   </span>
                 </h4>
                 <div class="space-y-2 bg-yunque border border-neutral-800 p-4 rounded-lg">
-                  <p class="text-[10px] text-pergamino font-bold font-serif uppercase tracking-wider mb-1">
+                  <p class="text-[15px] text-pergamino font-bold font-serif uppercase tracking-wider mb-1">
                     {{ activeBackground.statImprovement }}
                   </p>
-                  <p class="text-[9px] text-neutral-400 leading-tight mb-2">
+                  <p class="text-sm text-neutral-400 leading-tight mb-2">
                     Distribuye +2/+1 o +1/+1/+1 entre estos atributos (máx +2 por atributo):
                   </p>
                   
@@ -1370,7 +1370,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       </div>
                     </div>
                   </div>
-                  <span *ngIf="getUsedBackgroundStatsPoints() < 3" class="text-[9px] text-red-400 font-bold block mt-1 animate-pulse">
+                  <span *ngIf="getUsedBackgroundStatsPoints() < 3" class="text-sm text-red-400 font-bold block mt-1 animate-pulse">
                     ⚠️ Debes asignar los 3 puntos antes de continuar.
                   </span>
                 </div>
@@ -1391,14 +1391,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       ▼
                     </span>
                   </div>
-                  <span class="text-[11px] text-neutral-400 mt-1 select-none leading-normal">{{ activeBackground.keyFeat }}</span>
+                  <span class="text-base text-neutral-400 mt-1 select-none leading-normal">{{ activeBackground.keyFeat }}</span>
                   
                   <!-- Dropdown descriptivo -->
                   <div 
                     *ngIf="featExpanded" 
-                    class="mt-3 pt-3 border-t border-neutral-800/80 text-[11px] text-neutral-355 leading-relaxed animate-fade-in bg-fragua p-3.5 rounded-lg border border-amber-900/15 space-y-2 text-left"
+                    class="mt-3 pt-3 border-t border-neutral-800/80 text-base text-neutral-355 leading-relaxed animate-fade-in bg-fragua p-3.5 rounded-lg border border-amber-900/15 space-y-2 text-left"
                   >
-                    <p class="font-bold text-amber-400 font-serif uppercase tracking-wider text-[9px] mb-1">Beneficios de la Dote:</p>
+                    <p class="font-bold text-amber-400 font-serif uppercase tracking-wider text-sm mb-1">Beneficios de la Dote:</p>
                     <ul class="space-y-1.5 list-none pl-0">
                       <li 
                         *ngFor="let benefit of getFeatInfo(activeBackground.keyFeat).benefits" 
@@ -1419,7 +1419,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <span class="text-xl">🎓</span>
                   <div>
                     <p class="text-xs font-bold text-neutral-200">{{ activeBackground.skills }}</p>
-                    <p class="text-[9px] text-neutral-500 leading-tight">Obtienes entrenamiento y bonificaciones permanentes en estas destrezas.</p>
+                    <p class="text-sm text-neutral-500 leading-tight">Obtienes entrenamiento y bonificaciones permanentes en estas destrezas.</p>
                   </div>
                 </div>
               </div>
@@ -1431,7 +1431,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <span class="text-xl">🎲</span>
                   <div>
                     <p class="text-xs font-bold text-neutral-200">{{ activeBackground.tools }}</p>
-                    <p class="text-[9px] text-neutral-500 leading-tight">Instrumental, juegos o útiles específicos con los que tienes maestría.</p>
+                    <p class="text-sm text-neutral-500 leading-tight">Instrumental, juegos o útiles específicos con los que tienes maestría.</p>
                   </div>
                 </div>
               </div>
@@ -1495,7 +1495,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <h2 class="text-2xl font-serif font-extrabold text-pergamino tracking-wider uppercase">
                   {{ activeOrigin.name }}
                 </h2>
-                <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-amber-950/40 border border-amber-800/40 text-amber-400 rounded-md">
+                <span class="text-[15px] uppercase font-bold tracking-widest px-2.5 py-1 bg-amber-950/40 border border-amber-800/40 text-amber-400 rounded-md">
                   Origen
                 </span>
               </div>
@@ -1533,7 +1533,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <div class="space-y-6">
               <div class="border-b border-neutral-900 pb-3">
                 <h3 class="text-pergamino font-serif font-bold text-base tracking-wider uppercase">Atributos de Origen</h3>
-                <p class="text-[10px] text-neutral-500">Beneficios raciales de tu linaje ancestral.</p>
+                <p class="text-[15px] text-neutral-500">Beneficios raciales de tu linaje ancestral.</p>
               </div>
 
               <!-- Velocidad de Movimiento -->
@@ -1556,7 +1556,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- Selección de Linaje o Ancestro Dracónico (Si aplica) -->
               <div *ngIf="isOriginLineageRequired()" class="space-y-3 bg-yunque border border-pergamino/30 p-4 rounded-xl text-left">
-                <span class="text-[10px] uppercase font-bold text-pergamino tracking-wider block">
+                <span class="text-[15px] uppercase font-bold text-pergamino tracking-wider block">
                   <span *ngIf="activeOrigin.name.toLowerCase().includes('elfo')">Selecciona tu Linaje Élfico</span>
                   <span *ngIf="activeOrigin.name.toLowerCase().includes('dracónido') || activeOrigin.name.toLowerCase().includes('draconido')">Selecciona tu Ancestro Dracónico</span>
                   <span *ngIf="activeOrigin.name.toLowerCase().includes('gnomo')">Selecciona tu Linaje Gnomo</span>
@@ -1564,7 +1564,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <span *ngIf="activeOrigin.name.toLowerCase().includes('tiflin') || activeOrigin.name.toLowerCase().includes('tiefling')">Selecciona tu Legado Infernal</span>
                   <span *ngIf="activeOrigin.name.toLowerCase().includes('aasimar')">Selecciona tu Revelación Celestial</span>
                 </span>
-                <p class="text-[10px] text-neutral-400 leading-tight">
+                <p class="text-[15px] text-neutral-400 leading-tight">
                   Este origen define tus dotes adicionales, conjuros iniciales o resistencias elementales.
                 </p>
 
@@ -1582,7 +1582,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       </span>
                       {{ el.name }}
                     </span>
-                    <span class="text-[10px] text-neutral-450 leading-relaxed font-light pl-4">{{ el.desc }}</span>
+                    <span class="text-[15px] text-neutral-450 leading-relaxed font-light pl-4">{{ el.desc }}</span>
                   </div>
                 </div>
 
@@ -1596,12 +1596,12 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     [ngClass]="selectedOriginLineage.startsWith(drag.name) ? 'bg-amber-955/15 border-pergamino text-neutral-200' : 'bg-neutral-900/40 border-neutral-850 hover:border-neutral-700 text-neutral-400'"
                   >
                     <span class="text-xs font-bold text-neutral-250 flex items-center gap-1">
-                      <span class="text-[10px]" [class.text-pergamino]="selectedOriginLineage.startsWith(drag.name)">
+                      <span class="text-[15px]" [class.text-pergamino]="selectedOriginLineage.startsWith(drag.name)">
                         {{ selectedOriginLineage.startsWith(drag.name) ? '✦' : '◇' }}
                       </span>
                       {{ drag.name }}
                     </span>
-                    <span class="text-[9px] text-neutral-550 font-mono pl-3">Daño: {{ drag.element }}</span>
+                    <span class="text-sm text-neutral-550 font-mono pl-3">Daño: {{ drag.element }}</span>
                   </button>
                 </div>
 
@@ -1619,7 +1619,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       </span>
                       {{ gn.name }}
                     </span>
-                    <span class="text-[10px] text-neutral-450 leading-relaxed font-light pl-4">{{ gn.desc }}</span>
+                    <span class="text-[15px] text-neutral-450 leading-relaxed font-light pl-4">{{ gn.desc }}</span>
                   </div>
                 </div>
 
@@ -1637,7 +1637,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       </span>
                       {{ gol.name }}
                     </span>
-                    <span class="text-[10px] text-neutral-450 leading-relaxed font-light pl-4">{{ gol.desc }}</span>
+                    <span class="text-[15px] text-neutral-450 leading-relaxed font-light pl-4">{{ gol.desc }}</span>
                   </div>
                 </div>
 
@@ -1655,7 +1655,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       </span>
                       {{ tf.name }}
                     </span>
-                    <span class="text-[10px] text-neutral-450 leading-relaxed font-light pl-4">{{ tf.desc }}</span>
+                    <span class="text-[15px] text-neutral-450 leading-relaxed font-light pl-4">{{ tf.desc }}</span>
                   </div>
                 </div>
 
@@ -1673,11 +1673,11 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       </span>
                       {{ aa.name }}
                     </span>
-                    <span class="text-[10px] text-neutral-450 leading-relaxed font-light pl-4">{{ aa.desc }}</span>
+                    <span class="text-[15px] text-neutral-450 leading-relaxed font-light pl-4">{{ aa.desc }}</span>
                   </div>
                 </div>
                 
-                <span *ngIf="!selectedOriginLineage" class="text-[9px] text-red-400 font-bold block mt-1 animate-pulse">
+                <span *ngIf="!selectedOriginLineage" class="text-sm text-red-400 font-bold block mt-1 animate-pulse">
                   ⚠️ Debes seleccionar un linaje antes de continuar.
                 </span>
               </div>
@@ -1687,7 +1687,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <h4 class="text-xs font-semibold text-neutral-300 uppercase tracking-wider">Rasgo de Linaje Especial</h4>
                 <div class="flex flex-col bg-yunque border border-neutral-850 p-4 rounded-lg space-y-1">
                   <span class="text-xs font-bold text-pergamino">{{ activeOrigin.trait.split('(')[0] }}</span>
-                  <span class="text-[11px] text-neutral-400 leading-normal">{{ activeOrigin.trait }}</span>
+                  <span class="text-base text-neutral-400 leading-normal">{{ activeOrigin.trait }}</span>
                 </div>
               </div>
 
@@ -1696,8 +1696,8 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <h4 class="text-xs font-semibold text-neutral-300 uppercase tracking-wider">Atributos del Manual (D&D 2024)</h4>
                 <div class="space-y-3 bg-yunque border border-neutral-850 p-4 rounded-lg text-left">
                   <div *ngFor="let attr of getOriginManualAttributes(activeOrigin.name)" class="border-b border-neutral-900 pb-2.5 last:border-0 last:pb-0 space-y-0.5">
-                    <span class="text-[10px] font-bold text-pergamino uppercase tracking-wider block">{{ attr.title }}</span>
-                    <p class="text-[11px] text-neutral-350 leading-relaxed font-light">{{ attr.desc }}</p>
+                    <span class="text-[15px] font-bold text-pergamino uppercase tracking-wider block">{{ attr.title }}</span>
+                    <p class="text-base text-neutral-350 leading-relaxed font-light">{{ attr.desc }}</p>
                   </div>
                 </div>
               </div>
@@ -1765,8 +1765,8 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               
               <!-- Tabla de costos oficial -->
               <div class="bg-yunque border border-neutral-800 rounded-lg p-3">
-                <span class="text-[9px] uppercase font-bold text-pergamino block mb-2 text-center tracking-wider">Tabla de Costos de D&D 5e</span>
-                <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[10px] font-mono">
+                <span class="text-sm uppercase font-bold text-pergamino block mb-2 text-center tracking-wider">Tabla de Costos de D&D 5e</span>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[15px] font-mono">
                   <div class="flex justify-between border-b border-neutral-900/50 pb-0.5">
                     <span class="text-neutral-400">Punt. 8:</span>
                     <span class="text-amber-400 font-bold">Coste 0</span>
@@ -1822,7 +1822,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <div class="flex bg-neutral-950/60 p-1 border border-neutral-850 rounded-lg max-w-md mx-auto relative z-10">
               <button 
                 (click)="changeAttributeMethod('array')"
-                class="flex-1 text-center py-1.5 rounded text-[10px] font-serif uppercase tracking-wider transition cursor-pointer select-none"
+                class="flex-1 text-center py-1.5 rounded text-[15px] font-serif uppercase tracking-wider transition cursor-pointer select-none"
                 [class.bg-amber-600]="attributeMethod === 'array'"
                 [class.text-white]="attributeMethod === 'array'"
                 [class.text-neutral-455]="attributeMethod !== 'array'"
@@ -1831,7 +1831,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               </button>
               <button 
                 (click)="changeAttributeMethod('random')"
-                class="flex-1 text-center py-1.5 rounded text-[10px] font-serif uppercase tracking-wider transition cursor-pointer select-none"
+                class="flex-1 text-center py-1.5 rounded text-[15px] font-serif uppercase tracking-wider transition cursor-pointer select-none"
                 [class.bg-amber-600]="attributeMethod === 'random'"
                 [class.text-white]="attributeMethod === 'random'"
                 [class.text-neutral-455]="attributeMethod !== 'random'"
@@ -1840,7 +1840,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               </button>
               <button 
                 (click)="changeAttributeMethod('buy')"
-                class="flex-1 text-center py-1.5 rounded text-[10px] font-serif uppercase tracking-wider transition cursor-pointer select-none"
+                class="flex-1 text-center py-1.5 rounded text-[15px] font-serif uppercase tracking-wider transition cursor-pointer select-none"
                 [class.bg-amber-600]="attributeMethod === 'buy'"
                 [class.text-white]="attributeMethod === 'buy'"
                 [class.text-neutral-455]="attributeMethod !== 'buy'"
@@ -1863,11 +1863,11 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               
               <!-- Puntos Restantes o Asignados -->
               <div *ngIf="attributeMethod === 'buy'" class="bg-red-950/40 border border-red-800/50 rounded-lg px-4 py-2 text-center shadow-inner">
-                <div class="text-[9px] uppercase font-bold text-red-400 tracking-widest">Puntos Restantes</div>
+                <div class="text-sm uppercase font-bold text-red-400 tracking-widest">Puntos Restantes</div>
                 <div class="text-2xl font-serif font-bold text-pergamino">{{ attributePointsPool }}</div>
               </div>
               <div *ngIf="attributeMethod === 'array' || attributeMethod === 'random'" class="bg-amber-950/40 border border-amber-800/50 rounded-lg px-4 py-2 text-center shadow-inner">
-                <div class="text-[9px] uppercase font-bold text-amber-400 tracking-widest">Asignadas</div>
+                <div class="text-sm uppercase font-bold text-amber-400 tracking-widest">Asignadas</div>
                 <div class="text-2xl font-serif font-bold text-neutral-200">
                   {{ attributePool.filter(item => item.assignedTo !== null).length }} / 6
                 </div>
@@ -1876,7 +1876,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
             <!-- Reservorio de Puntos (Standard Array & Random Roll) -->
             <div *ngIf="attributeMethod === 'array' || (attributeMethod === 'random' && attributePool.length > 0)" class="bg-neutral-900/35 border border-neutral-855 p-4 rounded-xl">
-              <span class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider block mb-3 text-center">Reserva de Puntuaciones Disponibles</span>
+              <span class="text-sm text-neutral-450 uppercase font-bold tracking-wider block mb-3 text-center">Reserva de Puntuaciones Disponibles</span>
               <div class="flex gap-3 justify-center">
                 <div 
                   *ngFor="let item of attributePool; let i = index" 
@@ -1887,7 +1887,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   }"
                 >
                   <span class="text-sm font-mono font-bold">{{ item.value }}</span>
-                  <span *ngIf="item.assignedTo" class="text-[7px] uppercase font-bold text-neutral-500 absolute bottom-1 leading-none">
+                  <span *ngIf="item.assignedTo" class="text-xs uppercase font-bold text-neutral-500 absolute bottom-1 leading-none">
                     {{ item.assignedTo }}
                   </span>
                 </div>
@@ -1897,7 +1897,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <!-- Tablero de Tirada Aleatoria (4d6) -->
             <div *ngIf="attributeMethod === 'random' && activeRollIndex < 6" class="bg-yunque border border-neutral-800/80 p-6 rounded-xl space-y-6 text-center">
               <div class="space-y-1">
-                <span class="text-[10px] text-neutral-450 uppercase font-bold tracking-wider block">Sistema 4d6 Drop Lowest</span>
+                <span class="text-[15px] text-neutral-450 uppercase font-bold tracking-wider block">Sistema 4d6 Drop Lowest</span>
                 <h4 class="text-base font-serif font-extrabold text-pergamino">TIRADA {{ activeRollIndex + 1 }} DE 6</h4>
               </div>
 
@@ -1919,11 +1919,11 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- Resultados de Tirada -->
               <div *ngIf="rolledStats[activeRollIndex]?.completed" class="bg-neutral-950/60 border border-neutral-900 p-4 rounded-lg inline-block text-center mx-auto space-y-1">
-                <span class="text-[9px] uppercase font-bold text-neutral-500 tracking-wider">Puntuación Obtenida</span>
+                <span class="text-sm uppercase font-bold text-neutral-500 tracking-wider">Puntuación Obtenida</span>
                 <div class="text-3xl font-serif font-bold text-pergamino font-mono leading-none">
                   {{ rolledStats[activeRollIndex]?.sum }}
                 </div>
-                <span class="text-[9px] text-neutral-500 block leading-tight pt-1">
+                <span class="text-sm text-neutral-500 block leading-tight pt-1">
                   Suma de los 3 mayores (Descartado el {{ getDiscardedDieValue(activeRollIndex) }})
                 </span>
               </div>
@@ -1945,12 +1945,12 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <span class="text-lg">🎲</span>
                 <div class="text-left">
                   <span class="text-xs font-bold text-neutral-200 block">Tiradas de dados completadas</span>
-                  <span class="text-[10px] text-neutral-500">Asigna estos 6 valores a tus características abajo</span>
+                  <span class="text-[15px] text-neutral-500">Asigna estos 6 valores a tus características abajo</span>
                 </div>
               </div>
               <button 
                 (click)="changeAttributeMethod('random')"
-                class="px-4 py-2 rounded bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700 text-[10px] font-bold uppercase transition cursor-pointer select-none"
+                class="px-4 py-2 rounded bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700 text-[15px] font-bold uppercase transition cursor-pointer select-none"
               >
                 Volver a Tirar
               </button>
@@ -1966,7 +1966,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <h4 class="text-sm font-bold text-neutral-200 uppercase tracking-wide">
                     {{ attr.name }}
                   </h4>
-                  <p class="text-[10px] text-neutral-500 leading-snug">
+                  <p class="text-[15px] text-neutral-500 leading-snug">
                     {{ attr.description }}
                   </p>
                 </div>
@@ -1984,7 +1984,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     <div class="text-2xl font-serif font-bold text-pergamino">
                       {{ getFinalAttributeScore(attr.key) }}
                     </div>
-                    <div class="text-[9px] text-neutral-500 uppercase tracking-widest leading-none mt-0.5 space-y-0.5">
+                    <div class="text-sm text-neutral-500 uppercase tracking-widest leading-none mt-0.5 space-y-0.5">
                       <div>Base: {{ attr.value }}</div>
                       <div class="flex flex-col gap-0.5">
                         <span *ngIf="(backgroundStatsAllocation[attr.key] || 0) > 0" class="text-amber-500 font-bold">+{{ backgroundStatsAllocation[attr.key] }} Tras.</span>
@@ -2013,7 +2013,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <h4 class="text-sm font-bold text-neutral-200 uppercase tracking-wide">
                     {{ attr.name }}
                   </h4>
-                  <p class="text-[10px] text-neutral-500 leading-snug">
+                  <p class="text-[15px] text-neutral-500 leading-snug">
                     {{ attr.description }}
                   </p>
                 </div>
@@ -2021,7 +2021,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <div class="flex items-center gap-4 shrink-0">
                   <!-- Asignador de Puntuación Dropdown -->
                   <div class="space-y-1 text-right">
-                    <label class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block">Asignar</label>
+                    <label class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block">Asignar</label>
                     <select 
                       [ngModel]="getAttributePoolIndexFor(attr.key)"
                       (ngModelChange)="assignPoolValue(attr.key, $event)"
@@ -2043,7 +2043,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     <div class="text-2xl font-serif font-bold text-pergamino">
                       {{ getFinalAttributeScore(attr.key) }}
                     </div>
-                    <div class="text-[9px] text-neutral-500 uppercase tracking-widest leading-none mt-0.5">
+                    <div class="text-sm text-neutral-500 uppercase tracking-widest leading-none mt-0.5">
                       <div>Base: {{ attr.value }}</div>
                       <div *ngIf="(backgroundStatsAllocation[attr.key] || 0) > 0" class="text-amber-500 font-bold mt-0.5">+{{ backgroundStatsAllocation[attr.key] }} Tras.</div>
                     </div>
@@ -2100,18 +2100,18 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     <div class="flex justify-between items-center border-b border-neutral-900 pb-2">
                       <div>
                         <h4 class="text-sm font-serif font-bold text-neutral-200">Opción A: Equipo Predefinido</h4>
-                        <p class="text-[9px] text-neutral-500">Mochila equipada de clase.</p>
+                        <p class="text-sm text-neutral-500">Mochila equipada de clase.</p>
                       </div>
                       <span class="text-xl select-none" [class.text-pergamino]="selectedEquipmentOption === 'A'">
                         {{ selectedEquipmentOption === 'A' ? '✦' : '◇' }}
                       </span>
                     </div>
-                    <p class="text-[11px] text-neutral-350 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[80px] flex items-center">
+                    <p class="text-base text-neutral-350 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[80px] flex items-center">
                       {{ getClassEquipmentOptions(activeClass.name).optionA }}
                     </p>
                   </div>
                   <button 
-                    class="w-full mt-4 py-2 rounded-lg text-[10px] font-serif uppercase tracking-widest transition duration-200"
+                    class="w-full mt-4 py-2 rounded-lg text-[15px] font-serif uppercase tracking-widest transition duration-200"
                     [ngClass]="selectedEquipmentOption === 'A' ? 'bg-pergamino text-black font-bold' : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-450 border border-neutral-800'"
                   >
                     {{ selectedEquipmentOption === 'A' ? 'Seleccionado' : 'Elegir Paquete' }}
@@ -2128,18 +2128,18 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     <div class="flex justify-between items-center border-b border-neutral-900 pb-2">
                       <div>
                         <h4 class="text-sm font-serif font-bold text-neutral-200">Opción B: Oro Inicial</h4>
-                        <p class="text-[9px] text-neutral-500">Monedas de oro de inicio.</p>
+                        <p class="text-sm text-neutral-500">Monedas de oro de inicio.</p>
                       </div>
                       <span class="text-xl select-none" [class.text-pergamino]="selectedEquipmentOption === 'B'">
                         {{ selectedEquipmentOption === 'B' ? '✦' : '◇' }}
                       </span>
                     </div>
-                    <p class="text-[11px] text-neutral-350 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[80px] flex items-center justify-center text-center">
+                    <p class="text-base text-neutral-350 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[80px] flex items-center justify-center text-center">
                       Recibes <strong class="text-pergamino text-sm mx-1.5 font-mono">{{ getClassEquipmentOptions(activeClass.name).optionB }}</strong> para comprar inventario inicial.
                     </p>
                   </div>
                   <button 
-                    class="w-full mt-4 py-2 rounded-lg text-[10px] font-serif uppercase tracking-widest transition duration-200"
+                    class="w-full mt-4 py-2 rounded-lg text-[15px] font-serif uppercase tracking-widest transition duration-200"
                     [ngClass]="selectedEquipmentOption === 'B' ? 'bg-pergamino text-black font-bold' : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-450 border border-neutral-800'"
                   >
                     {{ selectedEquipmentOption === 'B' ? 'Seleccionado' : 'Elegir Oro' }}
@@ -2164,18 +2164,18 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     <div class="flex justify-between items-center border-b border-neutral-900 pb-2">
                       <div>
                         <h4 class="text-sm font-serif font-bold text-neutral-200">Opción A: Equipo Temático</h4>
-                        <p class="text-[9px] text-neutral-500">Pertenencias asociadas a tu vida pasada.</p>
+                        <p class="text-sm text-neutral-500">Pertenencias asociadas a tu vida pasada.</p>
                       </div>
                       <span class="text-xl select-none" [class.text-pergamino]="selectedBgEquipmentOption === 'A'">
                         {{ selectedBgEquipmentOption === 'A' ? '✦' : '◇' }}
                       </span>
                     </div>
-                    <p class="text-[11px] text-neutral-350 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[80px] flex items-center text-left">
+                    <p class="text-base text-neutral-350 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[80px] flex items-center text-left">
                       {{ getBgEquipmentOptions(activeBackground.name).optionA }}
                     </p>
                   </div>
                   <button 
-                    class="w-full mt-4 py-2 rounded-lg text-[10px] font-serif uppercase tracking-widest transition duration-200"
+                    class="w-full mt-4 py-2 rounded-lg text-[15px] font-serif uppercase tracking-widest transition duration-200"
                     [ngClass]="selectedBgEquipmentOption === 'A' ? 'bg-pergamino text-black font-bold' : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-450 border border-neutral-800'"
                   >
                     {{ selectedBgEquipmentOption === 'A' ? 'Seleccionado' : 'Elegir Temático' }}
@@ -2192,18 +2192,18 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     <div class="flex justify-between items-center border-b border-neutral-900 pb-2">
                       <div>
                         <h4 class="text-sm font-serif font-bold text-neutral-200">Opción B: Oro de Trasfondo</h4>
-                        <p class="text-[9px] text-neutral-500">Riquezas acumuladas de tu trasfondo.</p>
+                        <p class="text-sm text-neutral-500">Riquezas acumuladas de tu trasfondo.</p>
                       </div>
                       <span class="text-xl select-none" [class.text-pergamino]="selectedBgEquipmentOption === 'B'">
                         {{ selectedBgEquipmentOption === 'B' ? '✦' : '◇' }}
                       </span>
                     </div>
-                    <p class="text-[11px] text-neutral-350 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[80px] flex items-center justify-center text-center">
+                    <p class="text-base text-neutral-350 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[80px] flex items-center justify-center text-center">
                       Recibes <strong class="text-pergamino text-sm mx-1.5 font-mono">{{ getBgEquipmentOptions(activeBackground.name).optionB }}</strong> adicionales de inicio.
                     </p>
                   </div>
                   <button 
-                    class="w-full mt-4 py-2 rounded-lg text-[10px] font-serif uppercase tracking-widest transition duration-200"
+                    class="w-full mt-4 py-2 rounded-lg text-[15px] font-serif uppercase tracking-widest transition duration-200"
                     [ngClass]="selectedBgEquipmentOption === 'B' ? 'bg-pergamino text-black font-bold' : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-450 border border-neutral-800'"
                   >
                     {{ selectedBgEquipmentOption === 'B' ? 'Seleccionado' : 'Elegir Oro' }}
@@ -2219,7 +2219,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <h3 class="text-sm font-serif font-bold text-pergamino uppercase tracking-wider">
                     3. Beneficio de Dote: Habilidoso (Skilled)
                   </h3>
-                  <p class="text-[10px] text-neutral-450 leading-relaxed">
+                  <p class="text-[15px] text-neutral-450 leading-relaxed">
                     Tu dote de trasfondo te otorga entrenamiento en cualquier combinación de <strong class="text-amber-500">3 Habilidades o Herramientas</strong> a tu elección.
                   </p>
                 </div>
@@ -2232,7 +2232,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Columna Habilidades -->
                 <div class="space-y-3 bg-yunque border border-neutral-800 p-4 rounded-xl">
-                  <h4 class="text-[11px] font-bold text-pergamino uppercase tracking-wider border-b border-neutral-850 pb-1.5">
+                  <h4 class="text-base font-bold text-pergamino uppercase tracking-wider border-b border-neutral-850 pb-1.5">
                     Habilidades Disponibles
                   </h4>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
@@ -2253,7 +2253,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40"
                       />
                       <span 
-                        class="text-[10px] font-medium truncate cursor-pointer"
+                        class="text-[15px] font-medium truncate cursor-pointer"
                         (click)="!hasProficiency(skill) && toggleSkilledFeatSelection(skill)"
                       >
                         {{ skill }}
@@ -2264,7 +2264,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                 <!-- Columna Herramientas -->
                 <div class="space-y-3 bg-yunque border border-neutral-800 p-4 rounded-xl">
-                  <h4 class="text-[11px] font-bold text-pergamino uppercase tracking-wider border-b border-neutral-850 pb-1.5">
+                  <h4 class="text-base font-bold text-pergamino uppercase tracking-wider border-b border-neutral-850 pb-1.5">
                     Herramientas / Juegos Disponibles
                   </h4>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
@@ -2285,7 +2285,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40"
                       />
                       <span 
-                        class="text-[10px] font-medium truncate cursor-pointer"
+                        class="text-[15px] font-medium truncate cursor-pointer"
                         (click)="!hasProficiency(tool) && toggleSkilledFeatSelection(tool)"
                       >
                         {{ tool }}
@@ -2297,23 +2297,23 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- Habilidades/Herramientas ya elegidas (Clase + Trasfondo) para recordarle al usuario -->
               <div class="bg-neutral-900/40 border border-neutral-850 p-4 rounded-xl space-y-2">
-                <span class="text-[9px] text-neutral-500 uppercase font-bold tracking-wider">Tus Competencias actuales (No elegibles):</span>
+                <span class="text-sm text-neutral-500 uppercase font-bold tracking-wider">Tus Competencias actuales (No elegibles):</span>
                 <div class="flex flex-wrap gap-1.5 pt-1">
                   <span 
                     *ngFor="let s of getAlreadySelectedSkills()" 
-                    class="text-[9px] bg-neutral-900 text-neutral-400 border border-neutral-850 px-2 py-0.5 rounded"
+                    class="text-sm bg-neutral-900 text-neutral-400 border border-neutral-850 px-2 py-0.5 rounded"
                   >
                     {{ s }}
                   </span>
                   <span 
                     *ngIf="activeBackground.tools"
-                    class="text-[9px] bg-neutral-900 text-neutral-400 border border-neutral-850 px-2 py-0.5 rounded italic font-medium"
+                    class="text-sm bg-neutral-900 text-neutral-400 border border-neutral-850 px-2 py-0.5 rounded italic font-medium"
                   >
                     🛠️ {{ activeBackground.tools }}
                   </span>
                   <span 
                     *ngIf="getClassDetailsByClassName(activeClass.name).tools"
-                    class="text-[9px] bg-neutral-900 text-neutral-400 border border-neutral-850 px-2 py-0.5 rounded italic font-medium"
+                    class="text-sm bg-neutral-900 text-neutral-400 border border-neutral-850 px-2 py-0.5 rounded italic font-medium"
                   >
                     🛠️ {{ getClassDetailsByClassName(activeClass.name).tools }}
                   </span>
@@ -2374,7 +2374,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   </div>
                 </div>
               </div>
-              <div class="text-[10px] text-neutral-500">
+              <div class="text-[15px] text-neutral-500">
                 Velocidad: {{ activeOrigin.speed }}<br/>
                 Dado de Golpe: {{ activeClass.hitDie }}
               </div>
@@ -2417,13 +2417,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       <span class="group-hover/featSummary:text-amber-300">
                         {{ getFeatInfo(activeBackground.keyFeat).title }}
                       </span>
-                      <span class="text-[9px] text-neutral-500 transition duration-200" [class.rotate-180]="featExpanded">▼</span>
+                      <span class="text-sm text-neutral-500 transition duration-200" [class.rotate-180]="featExpanded">▼</span>
                     </div>
-                    <div class="text-[10px] text-neutral-450 mt-0.5 leading-snug">{{ activeBackground.keyFeat }}</div>
+                    <div class="text-[15px] text-neutral-450 mt-0.5 leading-snug">{{ activeBackground.keyFeat }}</div>
                     
                     <div 
                       *ngIf="featExpanded" 
-                      class="mt-2 pt-2 border-t border-neutral-850 text-[10px] text-neutral-350 leading-relaxed animate-fade-in bg-amber-950/15 p-2.5 rounded space-y-1.5 text-left"
+                      class="mt-2 pt-2 border-t border-neutral-850 text-[15px] text-neutral-350 leading-relaxed animate-fade-in bg-amber-950/15 p-2.5 rounded space-y-1.5 text-left"
                     >
                       <ul class="space-y-1.5 list-none pl-0">
                         <li 
@@ -2438,13 +2438,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   </div>
                 </div>
               </div>
-              <div class="text-[10px] text-neutral-500 space-y-1">
+              <div class="text-[15px] text-neutral-500 space-y-1">
                 <div><strong>Habilidades:</strong> {{ activeBackground.skills }} <span *ngIf="hasSkilledFeat() && getSkilledSkillsOnly().length > 0" class="text-amber-500 font-bold">(+{{ getSkilledSkillsOnly().join(', ') }})</span></div>
                 <div><strong>Herramientas:</strong> {{ activeBackground.tools }} <span *ngIf="hasSkilledFeat() && getSkilledToolsOnly().length > 0" class="text-amber-500 font-bold">(+{{ getSkilledToolsOnly().join(', ') }})</span></div>
                 
                 <button 
                   (click)="showPreview = true"
-                  class="w-full mt-3 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-400 py-2 rounded text-[10px] uppercase tracking-widest font-bold transition"
+                  class="w-full mt-3 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-400 py-2 rounded text-[15px] uppercase tracking-widest font-bold transition"
                 >
                   Ver Ficha Preliminar
                 </button>
@@ -2458,13 +2458,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <h4 class="text-xs font-bold text-neutral-500 uppercase tracking-widest border-b border-neutral-900 pb-2">Equipo Inicial Seleccionado</h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="space-y-1">
-                <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Equipo de Clase ({{ activeClass.name }}):</span>
+                <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Equipo de Clase ({{ activeClass.name }}):</span>
                 <p class="text-xs text-neutral-300 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[60px] flex items-center">
                   {{ selectedEquipmentOption === 'A' ? getClassEquipmentOptions(activeClass.name).optionA : 'Oro Inicial (' + getClassEquipmentOptions(activeClass.name).optionB + ')' }}
                 </p>
               </div>
               <div class="space-y-1">
-                <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Equipo de Trasfondo ({{ activeBackground.name }}):</span>
+                <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Equipo de Trasfondo ({{ activeBackground.name }}):</span>
                 <p class="text-xs text-neutral-300 leading-relaxed font-light bg-fragua border border-neutral-900 p-3 rounded-lg min-h-[60px] flex items-center">
                   {{ selectedBgEquipmentOption === 'A' ? getBgEquipmentOptions(activeBackground.name).optionA : 'Oro Inicial (' + getBgEquipmentOptions(activeBackground.name).optionB + ')' }}
                 </p>
@@ -2484,7 +2484,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr class="border-b border-neutral-800 text-[10px] uppercase font-bold text-neutral-500 tracking-wider">
+                    <tr class="border-b border-neutral-800 text-[15px] uppercase font-bold text-neutral-500 tracking-wider">
                       <th class="py-2 pr-4">Nombre / Cant</th>
                       <th class="py-2 pr-4 text-center">Bono de Ataque</th>
                       <th class="py-2 pr-4 text-center">Daño / Tipo</th>
@@ -2497,33 +2497,33 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <tbody>
                     <tr *ngFor="let weapon of getEquippedWeaponsDetails()" class="border-b border-neutral-900/60 hover:bg-neutral-900/20 transition">
                       <td class="py-3 pr-4 font-bold text-neutral-200 flex items-center gap-2">
-                        <span class="bg-fragua border border-neutral-800 text-neutral-400 font-mono text-[9px] px-1.5 py-0.5 rounded font-bold">
+                        <span class="bg-fragua border border-neutral-800 text-neutral-400 font-mono text-sm px-1.5 py-0.5 rounded font-bold">
                           {{ weapon.quantity }}x
                         </span>
                         <span>{{ weapon.name }}</span>
                       </td>
-                      <td class="py-3 pr-4 text-center font-bold text-amber-500 font-mono text-[12px]">
+                      <td class="py-3 pr-4 text-center font-bold text-amber-500 font-mono text-base">
                         {{ weapon.attackBonus }}
-                        <span class="text-[8px] text-neutral-500 block font-sans font-light mt-0.5 whitespace-nowrap">
+                        <span class="text-[13px] text-neutral-500 block font-sans font-light mt-0.5 whitespace-nowrap">
                           1d20 + {{ weapon.abilityModValue }} ({{ weapon.abilityModKey }}) + {{ weapon.profBonus }} (Comp)
                         </span>
                       </td>
                       <td class="py-3 pr-4 text-center">
-                        <span class="font-semibold text-red-400 font-mono text-[12px] block">
+                        <span class="font-semibold text-red-400 font-mono text-base block">
                           {{ weapon.fullDamage }}
                         </span>
-                        <span class="text-[9px] text-neutral-450 block font-sans font-light mt-0.5">
+                        <span class="text-sm text-neutral-450 block font-sans font-light mt-0.5">
                           {{ weapon.damageType }}
                         </span>
                       </td>
-                      <td class="py-3 pr-4 text-neutral-400 leading-snug font-light text-[11px]">{{ weapon.properties }}</td>
+                      <td class="py-3 pr-4 text-neutral-400 leading-snug font-light text-base">{{ weapon.properties }}</td>
                       <td *ngIf="hasWeaponMastery()" class="py-3 pr-4 text-center">
-                        <span class="bg-amber-955/20 border border-amber-600/30 text-amber-500 px-2 py-0.5 rounded text-[10px] font-bold cursor-help" [title]="weapon.description">
+                        <span class="bg-amber-955/20 border border-amber-600/30 text-amber-500 px-2 py-0.5 rounded text-[15px] font-bold cursor-help" [title]="weapon.description">
                           {{ weapon.mastery }}
                         </span>
                       </td>
-                      <td class="py-3 pr-4 text-center font-mono text-[11px] text-neutral-400">{{ weapon.weight }}</td>
-                      <td class="py-3 text-right font-mono text-[11px] text-amber-450">{{ weapon.price }}</td>
+                      <td class="py-3 pr-4 text-center font-mono text-base text-neutral-400">{{ weapon.weight }}</td>
+                      <td class="py-3 text-right font-mono text-base text-amber-450">{{ weapon.price }}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2531,15 +2531,15 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               
               <!-- Glosario de Maestría con Armas (Solo si tiene Maestría) -->
               <div *ngIf="hasWeaponMastery()" class="mt-4 bg-fragua border border-amber-600/15 p-4 rounded-xl space-y-2">
-                <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Propiedades de Maestría con Armas (Especialización)</span>
-                <p class="text-[10px] text-neutral-450 leading-relaxed font-light">
+                <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Propiedades de Maestría con Armas (Especialización)</span>
+                <p class="text-[15px] text-neutral-450 leading-relaxed font-light">
                   Como tu clase posee <strong>Maestría con Armas</strong> al nivel 1, puedes aprovechar estas propiedades de maestría adicionales cuando atacas con ellas:
                 </p>
                 <div class="space-y-2 pt-1">
-                  <div *ngFor="let weapon of getEquippedWeaponsDetails()" class="text-[10px] bg-yunque p-2.5 rounded-lg border border-neutral-900 flex flex-col gap-0.5">
+                  <div *ngFor="let weapon of getEquippedWeaponsDetails()" class="text-[15px] bg-yunque p-2.5 rounded-lg border border-neutral-900 flex flex-col gap-0.5">
                     <div class="flex justify-between items-center">
                       <span class="font-bold text-neutral-350">{{ weapon.name }}</span>
-                      <span class="text-amber-500 font-bold uppercase text-[9px]">{{ weapon.mastery }}</span>
+                      <span class="text-amber-500 font-bold uppercase text-sm">{{ weapon.mastery }}</span>
                     </div>
                     <p class="text-neutral-450 font-light leading-snug mt-1">{{ weapon.description }}</p>
                   </div>
@@ -2553,7 +2553,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr class="border-b border-neutral-800 text-[10px] uppercase font-bold text-neutral-500 tracking-wider">
+                    <tr class="border-b border-neutral-800 text-[15px] uppercase font-bold text-neutral-500 tracking-wider">
                       <th class="py-2 pr-4">Armadura</th>
                       <th class="py-2 pr-4">Categoría / Tipo</th>
                       <th class="py-2 pr-4 text-center">CA (Clase Armadura)</th>
@@ -2566,17 +2566,17 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <tbody>
                     <tr *ngFor="let armor of getEquippedArmorsDetails()" class="border-b border-neutral-900/60 hover:bg-neutral-900/20 transition">
                       <td class="py-2.5 pr-4 font-bold text-neutral-200">{{ armor.name }}</td>
-                      <td class="py-2.5 pr-4 text-neutral-400 font-light text-[11px]">{{ armor.type }}</td>
+                      <td class="py-2.5 pr-4 text-neutral-400 font-light text-base">{{ armor.type }}</td>
                       <td class="py-2.5 pr-4 text-center font-bold text-amber-400 font-mono text-[13px]">{{ armor.ca }}</td>
-                      <td class="py-2.5 pr-4 text-center font-mono text-[11px] text-neutral-400">{{ armor.strength }}</td>
+                      <td class="py-2.5 pr-4 text-center font-mono text-base text-neutral-400">{{ armor.strength }}</td>
                       <td class="py-2.5 pr-4 text-center">
-                        <span *ngIf="armor.stealth === 'Desventaja'" class="bg-red-955/20 border border-red-800/40 text-red-500 px-2 py-0.5 rounded text-[10px] font-bold">
+                        <span *ngIf="armor.stealth === 'Desventaja'" class="bg-red-955/20 border border-red-800/40 text-red-500 px-2 py-0.5 rounded text-[15px] font-bold">
                           Desventaja
                         </span>
                         <span *ngIf="armor.stealth !== 'Desventaja'" class="text-neutral-500">—</span>
                       </td>
-                      <td class="py-2.5 pr-4 text-center font-mono text-[11px] text-neutral-400">{{ armor.weight }}</td>
-                      <td class="py-2.5 text-right font-mono text-[11px] text-amber-450">{{ armor.price }}</td>
+                      <td class="py-2.5 pr-4 text-center font-mono text-base text-neutral-400">{{ armor.weight }}</td>
+                      <td class="py-2.5 text-right font-mono text-base text-amber-450">{{ armor.price }}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2586,10 +2586,10 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
           <!-- Sugerencias de Adjetivos Narrativos por Atributos -->
           <div class="bg-yunque/55 border border-pergamino/20 p-6 rounded-xl space-y-3 text-left relative z-10">
-            <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block border-b border-neutral-900 pb-1.5">
+            <span class="text-sm text-pergamino uppercase font-bold tracking-wider block border-b border-neutral-900 pb-1.5">
               💡 Sugerencias para tu Descripción e Historia (basado en tus atributos)
             </span>
-            <p class="text-[10px] text-neutral-450 leading-relaxed font-light">
+            <p class="text-[15px] text-neutral-450 leading-relaxed font-light">
               Tus características físicas y mentales sugieren ciertos adjetivos que puedes elegir y combinar si lo deseas para describir físicamente a tu personaje o guiar su historia (no es obligatorio usarlos, son solo una orientación):
             </p>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pt-1">
@@ -2598,7 +2598,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 class="bg-fragua border border-neutral-800 p-2.5 rounded-lg text-center flex flex-col justify-between hover:border-pergamino/15 transition duration-200"
               >
                 <div>
-                  <span class="text-[9px] text-neutral-500 uppercase font-bold block">{{ suggestion.attribute }}</span>
+                  <span class="text-sm text-neutral-500 uppercase font-bold block">{{ suggestion.attribute }}</span>
                   <span class="text-xs font-bold block font-mono mt-0.5" [ngClass]="suggestion.type === 'Alta' ? 'text-amber-400' : 'text-neutral-400'">
                     {{ suggestion.score }} ({{ suggestion.type }})
                   </span>
@@ -2606,7 +2606,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <div class="mt-2 space-y-1">
                   <span 
                     *ngFor="let adj of suggestion.adjectives" 
-                    class="block text-[9px] text-neutral-300 bg-yunque border border-neutral-900 px-1 py-0.5 rounded font-light"
+                    class="block text-sm text-neutral-300 bg-yunque border border-neutral-900 px-1 py-0.5 rounded font-light"
                   >
                     {{ adj }}
                   </span>
@@ -2624,20 +2624,20 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <!-- Nombre del Aventurero y Nivel Inicial -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-4 border-b border-neutral-900/60">
               <div class="space-y-2">
-                <label class="text-[10px] text-neutral-455 uppercase font-bold tracking-wider block">Nombre del Aventurero <span class="text-red-500">*</span></label>
+                <label class="text-[15px] text-neutral-455 uppercase font-bold tracking-wider block">Nombre del Aventurero <span class="text-red-500">*</span></label>
                 <input
                   type="text"
                   [(ngModel)]="characterName"
                   placeholder="Escribe el nombre de tu aventurero..."
                   class="w-full bg-fragua border border-neutral-850 hover:border-neutral-750 focus:border-pergamino/50 focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold"
                 />
-                <span *ngIf="!characterName.trim()" class="text-[9px] text-amber-500/80 italic block">
+                <span *ngIf="!characterName.trim()" class="text-sm text-amber-500/80 italic block">
                   * El nombre es obligatorio para registrar al aventurero.
                 </span>
               </div>
               
               <div class="space-y-2">
-                <label class="text-[10px] text-neutral-455 uppercase font-bold tracking-wider block">Nivel Inicial de Aventura (1 - 20)</label>
+                <label class="text-[15px] text-neutral-455 uppercase font-bold tracking-wider block">Nivel Inicial de Aventura (1 - 20)</label>
                 <select
                   [(ngModel)]="characterLevel"
                   class="w-full bg-fragua border border-neutral-850 hover:border-neutral-750 focus:border-pergamino/50 focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2646,14 +2646,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     Nivel {{ lvl }}
                   </option>
                 </select>
-                <span class="text-[9px] text-neutral-500 italic block">
+                <span class="text-sm text-neutral-500 italic block">
                   Elige un nivel superior si la campaña comienza en un rango más alto.
                 </span>
               </div>
 
               <!-- Selector de Subclase Bárbaro para Nivel >= 3 -->
               <div *ngIf="isBarbarianLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Senda de Subclase (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Senda de Subclase (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2664,14 +2664,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Senda del Corazón Salvaje">Senda del Corazón Salvaje</option>
                   <option value="Senda del Fanático">Senda del Fanático</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Bárbaro de nivel 3 o superior. Elige tu senda de subclase para desbloquear tus poderes.
                 </span>
               </div>
 
               <!-- Selector de Subclase Bardo para Nivel >= 3 -->
               <div *ngIf="isBardLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Colegio de Subclase (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Colegio de Subclase (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2682,14 +2682,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Colegio del Glamour">Colegio del Glamour</option>
                   <option value="Colegio del Valor">Colegio del Valor</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Bardo de nivel 3 o superior. Elige tu colegio de subclase para desbloquear tus poderes.
                 </span>
               </div>
 
               <!-- Selector de Subclase Brujo para Nivel >= 3 -->
               <div *ngIf="isWarlockLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Patrón de Subclase (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Patrón de Subclase (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2700,14 +2700,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Patrón Infernal">Patrón Infernal</option>
                   <option value="Patrón Primigenio">Patrón Primigenio</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Brujo de nivel 3 o superior. Elige tu patrón de subclase para desbloquear tus poderes.
                 </span>
               </div>
 
               <!-- Selector de Subclase Clérigo para Nivel >= 3 -->
               <div *ngIf="isClericLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Dominio Divino de Subclase (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Dominio Divino de Subclase (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2718,14 +2718,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Dominio de la Vida">Dominio de la Vida</option>
                   <option value="Dominio del Engaño">Dominio del Engaño</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Clérigo de nivel 3 o superior. Elige tu dominio de subclase para desbloquear tus poderes.
                 </span>
               </div>
 
               <!-- Selector de Subclase Hechicero para Nivel >= 3 -->
               <div *ngIf="isSorcererLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Origen de Subclase (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Origen de Subclase (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2736,14 +2736,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Hechicería dracónica">Hechicería dracónica</option>
                   <option value="Hechicería mecánica">Hechicería mecánica</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Hechicero de nivel 3 o superior. Elige tu origen de subclase para desbloquear tus poderes.
                 </span>
               </div>
 
               <!-- Selector de Subclase Druida para Nivel >= 3 -->
               <div *ngIf="isDruidLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Círculo Druídico de Subclase (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Círculo Druídico de Subclase (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2757,14 +2757,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Círculo de las Estrellas">Círculo de las Estrellas</option>
                   <option value="Círculo del Mar">Círculo del Mar</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Druida de nivel 3 o superior. Elige tu círculo de subclase para desbloquear tus poderes.
                 </span>
               </div>
 
               <!-- Selector de Subclase Explorador para Nivel >= 3 -->
               <div *ngIf="isRangerLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Subclase de Explorador (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Subclase de Explorador (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2775,16 +2775,16 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Errante feérico">Errante feérico</option>
                   <option value="Señor de las bestias">Señor de las bestias</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Explorador de nivel 3 o superior. Elige tu subclase para desbloquear tus rasgos.
                 </span>
 
                 <!-- Dádiva de los Parajes Feéricos (Errante Feérico) -->
                 <div *ngIf="selectedSubclass === 'Errante feérico'" class="space-y-2 mt-3 animate-fade-in bg-purple-950/10 border border-purple-500/20 p-3 rounded-lg text-left">
-                  <label class="text-[9px] text-purple-400 uppercase font-bold tracking-wider block font-fantasy">Dádiva de los Parajes Feéricos (Bendición)</label>
+                  <label class="text-sm text-purple-400 uppercase font-bold tracking-wider block font-fantasy">Dádiva de los Parajes Feéricos (Bendición)</label>
                   <select
                     [(ngModel)]="selectedRangerFeyGift"
-                    class="w-full bg-fragua border border-purple-500/30 focus:border-purple-400 focus:outline-none px-3 py-2 rounded text-[11px] text-neutral-200 cursor-pointer"
+                    class="w-full bg-fragua border border-purple-500/30 focus:border-purple-400 focus:outline-none px-3 py-2 rounded text-base text-neutral-200 cursor-pointer"
                   >
                     <option value="">-- Selecciona una Dádiva (Bendición) --</option>
                     <option value="Unas mariposas ilusorias revolotean a tu alrededor mientras haces un descanso corto o largo.">1. Mariposas ilusorias en descansos</option>
@@ -2798,10 +2798,10 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                 <!-- Compañero Primigenio (Señor de las bestias) -->
                 <div *ngIf="selectedSubclass === 'Señor de las bestias'" class="space-y-2 mt-3 animate-fade-in bg-emerald-950/10 border border-emerald-500/20 p-3 rounded-lg text-left">
-                  <label class="text-[9px] text-emerald-400 uppercase font-bold tracking-wider block font-fantasy">Compañero Primigenio (Bestia)</label>
+                  <label class="text-sm text-emerald-400 uppercase font-bold tracking-wider block font-fantasy">Compañero Primigenio (Bestia)</label>
                   <select
                     [(ngModel)]="selectedRangerPrimalCompanion"
-                    class="w-full bg-fragua border border-emerald-500/30 focus:border-emerald-450 focus:outline-none px-3 py-2 rounded text-[11px] text-neutral-200 cursor-pointer"
+                    class="w-full bg-fragua border border-emerald-500/30 focus:border-emerald-450 focus:outline-none px-3 py-2 rounded text-base text-neutral-200 cursor-pointer"
                   >
                     <option value="">-- Selecciona un Perfil de Bestia --</option>
                     <option value="Bestia de los mares">Bestia de los mares (Nadar, Agarre)</option>
@@ -2813,7 +2813,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- Selector de Subclase Guerrero para Nivel >= 3 -->
               <div *ngIf="isFighterLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Subclase de Guerrero (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Subclase de Guerrero (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2824,15 +2824,15 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Guerrero Psiónico">Guerrero Psiónico (Poderes telequinéticos)</option>
                   <option value="Maestro del Combate">Maestro del Combate (Tácticas y maniobras)</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Guerrero de nivel 3 o superior. Elige tu subclase para desbloquear tus rasgos.
                 </span>
 
                 <!-- Conjuros del Caballero Arcano (Fighter Nivel >= 3 + Caballero Arcano) -->
                 <div *ngIf="selectedSubclass === 'Caballero Arcano'" class="space-y-4 mt-3 animate-fade-in bg-blue-950/10 border border-blue-500/20 p-4 rounded-xl text-left">
                   <div class="border-b border-blue-500/20 pb-2">
-                    <label class="text-[10px] text-blue-400 uppercase font-bold tracking-wider block font-fantasy">🛡️ Magia de Caballero Arcano (Nivel {{ characterLevel }})</label>
-                    <span class="text-[8px] text-neutral-450 block mt-0.5 leading-normal">
+                    <label class="text-[15px] text-blue-400 uppercase font-bold tracking-wider block font-fantasy">🛡️ Magia de Caballero Arcano (Nivel {{ characterLevel }})</label>
+                    <span class="text-[13px] text-neutral-450 block mt-0.5 leading-normal">
                       Preparas **{{ getEldritchKnightCantripsLimit() }} Trucos** y **{{ getEldritchKnightSpellsLimit() }} Conjuros** de nivel inferior o igual a **{{ getEldritchKnightMaxSpellLevel() }}**.
                     </span>
                   </div>
@@ -2840,8 +2840,8 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <!-- Selección de Trucos -->
                   <div class="space-y-2 pt-1">
                     <div class="flex justify-between items-center">
-                      <span class="text-[8.5px] uppercase font-bold text-neutral-355 tracking-wider">Trucos de Mago (Elige exactamente {{ getEldritchKnightCantripsLimit() }}):</span>
-                      <span class="text-[8.5px] font-mono text-blue-400 font-bold">{{ selectedEldritchKnightCantrips.length }} / {{ getEldritchKnightCantripsLimit() }}</span>
+                      <span class="text-[13px] uppercase font-bold text-neutral-355 tracking-wider">Trucos de Mago (Elige exactamente {{ getEldritchKnightCantripsLimit() }}):</span>
+                      <span class="text-[13px] font-mono text-blue-400 font-bold">{{ selectedEldritchKnightCantrips.length }} / {{ getEldritchKnightCantripsLimit() }}</span>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                       <div 
@@ -2856,9 +2856,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                           [disabled]="!selectedEldritchKnightCantrips.includes(cantrip.name) && selectedEldritchKnightCantrips.length >= getEldritchKnightCantripsLimit()"
                           class="w-3.5 h-3.5 accent-blue-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                         />
-                        <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleEldritchKnightCantrip(cantrip.name)">
-                          <strong class="font-fantasy text-blue-400 tracking-wide block uppercase text-[8.5px]">{{ cantrip.name }}</strong>
-                          <span class="text-neutral-400 text-[8px] font-light">{{ cantrip.desc }}</span>
+                        <div class="text-[13px] leading-snug w-full h-full" (click)="toggleEldritchKnightCantrip(cantrip.name)">
+                          <strong class="font-fantasy text-blue-400 tracking-wide block uppercase text-[13px]">{{ cantrip.name }}</strong>
+                          <span class="text-neutral-400 text-[13px] font-light">{{ cantrip.desc }}</span>
                         </div>
                       </div>
                     </div>
@@ -2867,12 +2867,12 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <!-- Selección de Hechizos Preparados -->
                   <div class="space-y-2 pt-2 border-t border-neutral-900">
                     <div class="flex justify-between items-center">
-                      <span class="text-[8.5px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getEldritchKnightSpellsLimit() }}):</span>
-                      <span class="text-[8.5px] font-mono text-blue-400 font-bold">{{ selectedEldritchKnightSpells.length }} / {{ getEldritchKnightSpellsLimit() }}</span>
+                      <span class="text-[13px] uppercase font-bold text-neutral-355 tracking-wider">Conjuros Preparados (Elige exactamente {{ getEldritchKnightSpellsLimit() }}):</span>
+                      <span class="text-[13px] font-mono text-blue-400 font-bold">{{ selectedEldritchKnightSpells.length }} / {{ getEldritchKnightSpellsLimit() }}</span>
                     </div>
                     <div class="grid grid-cols-1 gap-3 max-h-[250px] overflow-y-auto pr-1 custom-scrollbar">
                       <div *ngFor="let lvl of getEldritchKnightAvailableSpellLevels()" class="space-y-1.5">
-                        <span class="text-[8px] text-blue-400 font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
+                        <span class="text-[13px] text-blue-400 font-bold uppercase tracking-widest block font-fantasy">Conjuros Nivel {{ lvl }}</span>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                           <div 
                             *ngFor="let spell of getEldritchKnightSpellsForLevel(lvl)"
@@ -2886,9 +2886,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                               [disabled]="!selectedEldritchKnightSpells.includes(spell.name) && selectedEldritchKnightSpells.length >= getEldritchKnightSpellsLimit()"
                               class="w-3.5 h-3.5 accent-blue-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                             />
-                            <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleEldritchKnightSpell(spell.name)">
-                              <strong class="font-fantasy text-blue-400 tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                              <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                            <div class="text-[13px] leading-snug w-full h-full" (click)="toggleEldritchKnightSpell(spell.name)">
+                              <strong class="font-fantasy text-blue-400 tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                              <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                             </div>
                           </div>
                         </div>
@@ -2900,7 +2900,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- Selector de Subclase Mago para Nivel >= 3 -->
               <div *ngIf="isMagoLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Escuela de Magia (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Escuela de Magia (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2911,14 +2911,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Evocador">Evocador</option>
                   <option value="Ilusionista">Ilusionista</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Mago de nivel 3 o superior. Elige tu escuela de magia para especializarte.
                 </span>
               </div>
 
               <!-- Selector de Subclase Paladín para Nivel >= 3 -->
               <div *ngIf="isPaladinLvl3()" class="space-y-2 mt-4 animate-fade-in md:col-span-2 bg-fragua/80 border border-pergamino/25 p-4 rounded-xl">
-                <label class="text-[10px] text-pergamino uppercase font-bold tracking-wider block">Juramento Sagrado (Nivel 3+)</label>
+                <label class="text-[15px] text-pergamino uppercase font-bold tracking-wider block">Juramento Sagrado (Nivel 3+)</label>
                 <select
                   [(ngModel)]="selectedSubclass"
                   class="w-full bg-fragua border border-pergamino/35 focus:border-pergamino focus:outline-none px-4 py-2.5 rounded-lg text-xs text-neutral-200 font-semibold cursor-pointer"
@@ -2929,7 +2929,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <option value="Juramento de la Venganza">Juramento de la Venganza</option>
                   <option value="Juramento de la Gloria">Juramento de la Gloria</option>
                 </select>
-                <span class="text-[9px] text-pergamino/80 italic block">
+                <span class="text-sm text-pergamino/80 italic block">
                   * Has seleccionado un Paladín de nivel 3 o superior. Elige tu juramento de subclase para desbloquear tus rasgos.
                 </span>
               </div>
@@ -2938,28 +2938,28 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <!-- Historia de Origen -->
               <div class="space-y-2">
-                <label class="text-[10px] text-neutral-455 uppercase font-bold tracking-wider block">Historia de Origen</label>
+                <label class="text-[15px] text-neutral-455 uppercase font-bold tracking-wider block">Historia de Origen</label>
                 <textarea
                   [(ngModel)]="characterHistory"
                   rows="4"
                   placeholder="Escribe aquí cómo comenzó tu viaje, tus motivaciones, o los secretos de tu pasado..."
                   class="w-full bg-fragua border border-neutral-800 hover:border-neutral-750 focus:border-pergamino/50 focus:outline-none p-3 rounded-lg text-xs text-neutral-350 leading-relaxed resize-none custom-scrollbar"
                 ></textarea>
-                <span *ngIf="!characterHistory.trim()" class="text-[9px] text-amber-500/80 italic block">
+                <span *ngIf="!characterHistory.trim()" class="text-sm text-amber-500/80 italic block">
                   * Cuéntanos qué motiva a tu aventurero a arriesgar su vida.
                 </span>
               </div>
               
               <!-- Descripción Física -->
               <div class="space-y-2">
-                <label class="text-[10px] text-neutral-455 uppercase font-bold tracking-wider block">Apariencia y Descripción Física</label>
+                <label class="text-[15px] text-neutral-455 uppercase font-bold tracking-wider block">Apariencia y Descripción Física</label>
                 <textarea
                   [(ngModel)]="characterPhysicalDesc"
                   rows="4"
                   placeholder="Describe los rasgos físicos más llamativos: cicatrices, color de ojos, vestimenta, complexión..."
                   class="w-full bg-fragua border border-neutral-800 hover:border-neutral-750 focus:border-pergamino/50 focus:outline-none p-3 rounded-lg text-xs text-neutral-350 leading-relaxed resize-none custom-scrollbar"
                 ></textarea>
-                <span *ngIf="!characterPhysicalDesc.trim()" class="text-[9px] text-amber-500/80 italic block">
+                <span *ngIf="!characterPhysicalDesc.trim()" class="text-sm text-amber-500/80 italic block">
                   * Describe rasgos particulares, marcas de nacimiento o apariencia singular.
                 </span>
               </div>
@@ -2971,7 +2971,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 
                 <!-- Categoría de Tamaño -->
                 <div class="space-y-1.5 min-w-[200px]">
-                  <span class="text-[10px] text-neutral-455 uppercase font-bold tracking-wider block">Categoría de Tamaño</span>
+                  <span class="text-[15px] text-neutral-455 uppercase font-bold tracking-wider block">Categoría de Tamaño</span>
                   
                   <!-- Si la raza tiene elección de tamaño (Humano, Aasimar, Tiefling) -->
                   <div *ngIf="activeSizeInfo?.hasChoice" class="flex gap-2">
@@ -3001,14 +3001,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Slider de Altura -->
                 <div class="flex-1 w-full space-y-2">
                   <div class="flex justify-between items-center text-xs">
-                    <span class="text-neutral-455 uppercase font-bold tracking-wider text-[10px]">Altura del Personaje</span>
+                    <span class="text-neutral-455 uppercase font-bold tracking-wider text-[15px]">Altura del Personaje</span>
                     <span class="text-sm font-bold text-amber-400 font-mono bg-fragua px-3 py-0.5 border border-neutral-800 rounded">
                       {{ characterHeight }} m
                     </span>
                   </div>
                   
                   <div class="flex items-center gap-4">
-                    <span class="text-[10px] text-neutral-500 font-mono shrink-0">
+                    <span class="text-[15px] text-neutral-500 font-mono shrink-0">
                       {{ getMinHeight() }} m
                     </span>
                     
@@ -3021,13 +3021,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       class="flex-1 h-1.5 bg-fragua border border-neutral-800 rounded-lg appearance-none cursor-pointer accent-amber-600"
                     />
                     
-                    <span class="text-[10px] text-neutral-500 font-mono shrink-0">
+                    <span class="text-[15px] text-neutral-500 font-mono shrink-0">
                       {{ getMaxHeight() }} m
                     </span>
                   </div>
                   
                   <!-- Texto descriptivo del rango -->
-                  <div class="text-[9px] text-neutral-500 italic">
+                  <div class="text-sm text-neutral-500 italic">
                     Rango para un {{ activeOrigin.name }} ({{ selectedSizeClass }}): {{ getSizeDescription() }}
                   </div>
                 </div>
@@ -3038,7 +3038,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-fragua/80 border border-neutral-850 p-4 rounded-xl items-center mt-4">
                 <!-- Identificador de Tamaño -->
                 <div class="flex items-center gap-3">
-                  <span class="text-[10px] text-neutral-450 uppercase font-bold tracking-wider block">Identificador:</span>
+                  <span class="text-[15px] text-neutral-450 uppercase font-bold tracking-wider block">Identificador:</span>
                   <div class="relative group">
                     <span 
                       class="w-10 h-10 rounded-full border-2 border-amber-600/70 text-pergamino bg-hollin flex items-center justify-center font-serif font-bold text-sm cursor-help hover:bg-amber-600/20 hover:border-amber-500 transition shadow-md select-none"
@@ -3047,19 +3047,19 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       {{ getSizeLetter(selectedSizeClass) }}
                     </span>
                     <!-- Custom tooltip visual -->
-                    <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 bg-yunque border border-pergamino/45 text-neutral-355 text-[10px] rounded px-3 py-1.5 shadow-2xl opacity-0 pointer-events-none group-hover:opacity-100 transition duration-200 z-50 whitespace-nowrap">
+                    <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 bg-yunque border border-pergamino/45 text-neutral-355 text-[15px] rounded px-3 py-1.5 shadow-2xl opacity-0 pointer-events-none group-hover:opacity-100 transition duration-200 z-50 whitespace-nowrap">
                       Tamaño: <strong class="text-amber-400 font-semibold">{{ selectedSizeClass }}</strong>
                     </div>
                   </div>
                   <div>
-                    <span class="text-[9px] text-neutral-500 block leading-tight">Pasa el cursor para ver el tamaño completo</span>
+                    <span class="text-sm text-neutral-500 block leading-tight">Pasa el cursor para ver el tamaño completo</span>
                   </div>
                 </div>
 
                 <!-- Capacidad de Carga Máxima -->
                 <div class="bg-neutral-900/40 border border-neutral-850 p-3 rounded-lg flex items-center justify-between">
                   <div>
-                    <span class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider block">Capacidad de Carga</span>
+                    <span class="text-sm text-neutral-455 uppercase font-bold tracking-wider block">Capacidad de Carga</span>
                     <span class="text-xs font-mono font-bold text-neutral-200 mt-0.5 block">
                       {{ carryingCapacity.maxKg }} kg / {{ carryingCapacity.maxLb }} lb
                     </span>
@@ -3070,7 +3070,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Arrastrar, levantar o empujar -->
                 <div class="bg-neutral-900/40 border border-neutral-850 p-3 rounded-lg flex items-center justify-between">
                   <div>
-                    <span class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider block">Arrastrar / Levantar / Empujar</span>
+                    <span class="text-sm text-neutral-455 uppercase font-bold tracking-wider block">Arrastrar / Levantar / Empujar</span>
                     <span class="text-xs font-mono font-bold text-neutral-200 mt-0.5 block">
                       {{ carryingCapacity.dragKg }} kg / {{ carryingCapacity.dragLb }} lb
                     </span>
@@ -3089,7 +3089,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                   <h3 class="text-sm font-serif font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
                     <span>✨</span> Dote Clave: Iniciado en la Magia
                   </h3>
-                  <p class="text-[10px] text-neutral-400 mt-0.5">
+                  <p class="text-[15px] text-neutral-400 mt-0.5">
                     Has obtenido la dote <strong>Iniciado en la Magia</strong> por tu trasfondo. Debes elegir la lista de clase, tu aptitud mágica, 2 trucos y 1 conjuro de nivel 1.
                   </p>
                 </div>
@@ -3101,7 +3101,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración 1: Lista de Clase y Aptitud Mágica -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-fragua border border-neutral-850 p-3.5 rounded-lg">
                 <div class="space-y-1.5">
-                  <label class="text-[9.5px] text-amber-300 font-bold uppercase tracking-wider block">1. Lista de Clase de Hechizos</label>
+                  <label class="text-sm text-amber-300 font-bold uppercase tracking-wider block">1. Lista de Clase de Hechizos</label>
                   <select
                     [(ngModel)]="magicInitiateClass"
                     (change)="onMagicInitiateClassChange()"
@@ -3114,7 +3114,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 </div>
 
                 <div class="space-y-1.5">
-                  <label class="text-[9.5px] text-amber-300 font-bold uppercase tracking-wider block">2. Aptitud Mágica (Atributo de Lanzamiento)</label>
+                  <label class="text-sm text-amber-300 font-bold uppercase tracking-wider block">2. Aptitud Mágica (Atributo de Lanzamiento)</label>
                   <select
                     [(ngModel)]="magicInitiateAbility"
                     class="w-full bg-yunque border border-amber-600/30 focus:border-amber-400 focus:outline-none px-3 py-2 rounded text-xs text-neutral-200 cursor-pointer font-semibold"
@@ -3130,10 +3130,10 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración 2: Selección de 2 Trucos -->
               <div class="space-y-2 pt-2 border-t border-neutral-900">
                 <div class="flex justify-between items-center">
-                  <span class="text-[9px] uppercase font-bold text-neutral-300 tracking-wider">
+                  <span class="text-sm uppercase font-bold text-neutral-300 tracking-wider">
                     3. Trucos de {{ getEffectiveMagicInitiateClass() }} (Elige exactamente 2):
                   </span>
-                  <span class="text-[9px] font-mono text-amber-400 font-bold">
+                  <span class="text-sm font-mono text-amber-400 font-bold">
                     {{ magicInitiateCantrips.length }} / 2
                   </span>
                 </div>
@@ -3150,9 +3150,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       [disabled]="!magicInitiateCantrips.includes(cantrip.name) && magicInitiateCantrips.length >= 2"
                       class="w-3.5 h-3.5 accent-amber-600 cursor-pointer disabled:opacity-40 mt-0.5 shrink-0"
                     />
-                    <div class="text-[8.5px] leading-snug w-full h-full" (click)="toggleMagicInitiateCantrip(cantrip.name)">
-                      <strong class="font-fantasy text-amber-400 tracking-wide block uppercase text-[8.5px]">{{ cantrip.name }}</strong>
-                      <span class="text-neutral-400 text-[8px] font-light">{{ cantrip.desc }}</span>
+                    <div class="text-[13px] leading-snug w-full h-full" (click)="toggleMagicInitiateCantrip(cantrip.name)">
+                      <strong class="font-fantasy text-amber-400 tracking-wide block uppercase text-[13px]">{{ cantrip.name }}</strong>
+                      <span class="text-neutral-400 text-[13px] font-light">{{ cantrip.desc }}</span>
                     </div>
                   </div>
                 </div>
@@ -3161,10 +3161,10 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <!-- Configuración 3: Selección de 1 Conjuro de Nivel 1 -->
               <div class="space-y-2 pt-2 border-t border-neutral-900">
                 <div class="flex justify-between items-center">
-                  <span class="text-[9px] uppercase font-bold text-neutral-300 tracking-wider">
+                  <span class="text-sm uppercase font-bold text-neutral-300 tracking-wider">
                     4. Conjuro Nivel 1 de {{ getEffectiveMagicInitiateClass() }} (Elige exactamente 1):
                   </span>
-                  <span class="text-[9px] font-mono text-amber-400 font-bold">
+                  <span class="text-sm font-mono text-amber-400 font-bold">
                     {{ magicInitiateSpell ? '1 / 1 (' + magicInitiateSpell + ')' : '0 / 1' }}
                   </span>
                 </div>
@@ -3181,9 +3181,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                       (change)="selectMagicInitiateSpell(spell.name)"
                       class="w-3.5 h-3.5 accent-amber-600 cursor-pointer mt-0.5 shrink-0"
                     />
-                    <div class="text-[8.5px] leading-snug w-full h-full" (click)="selectMagicInitiateSpell(spell.name)">
-                      <strong class="font-fantasy text-amber-400 tracking-wide block uppercase text-[8.5px]">{{ spell.name }}</strong>
-                      <span class="text-neutral-400 text-[8px] font-light">{{ spell.desc }}</span>
+                    <div class="text-[13px] leading-snug w-full h-full" (click)="selectMagicInitiateSpell(spell.name)">
+                      <strong class="font-fantasy text-amber-400 tracking-wide block uppercase text-[13px]">{{ spell.name }}</strong>
+                      <span class="text-neutral-400 text-[13px] font-light">{{ spell.desc }}</span>
                     </div>
                   </div>
                 </div>
@@ -3252,9 +3252,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               <div>
                 <h2 class="font-serif text-pergamino text-sm uppercase tracking-widest font-extrabold flex items-center gap-2">
                   FORJA & LEYENDA
-                  <span class="text-[9px] bg-red-950/80 border border-red-800 text-red-400 px-2 py-0.5 rounded uppercase tracking-normal font-sans">Vista Previa</span>
+                  <span class="text-sm bg-red-950/80 border border-red-800 text-red-400 px-2 py-0.5 rounded uppercase tracking-normal font-sans">Vista Previa</span>
                 </h2>
-                <p class="text-[9px] text-neutral-450 uppercase tracking-wide">Tu Hoja de Personaje en Tiempo Real</p>
+                <p class="text-sm text-neutral-450 uppercase tracking-wide">Tu Hoja de Personaje en Tiempo Real</p>
               </div>
             </div>
             
@@ -3262,7 +3262,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <div class="flex bg-neutral-900/60 p-1 border border-neutral-800 rounded-lg shrink-0">
               <button 
                 (click)="previewTab = 1"
-                class="px-4 py-1.5 rounded text-[10px] font-serif uppercase tracking-wider cursor-pointer transition select-none"
+                class="px-4 py-1.5 rounded text-[15px] font-serif uppercase tracking-wider cursor-pointer transition select-none"
                 [class.bg-amber-600]="previewTab === 1"
                 [class.text-white]="previewTab === 1"
                 [class.text-neutral-450]="previewTab !== 1"
@@ -3271,7 +3271,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               </button>
               <button 
                 (click)="previewTab = 2"
-                class="px-4 py-1.5 rounded text-[10px] font-serif uppercase tracking-wider cursor-pointer transition select-none"
+                class="px-4 py-1.5 rounded text-[15px] font-serif uppercase tracking-wider cursor-pointer transition select-none"
                 [class.bg-amber-600]="previewTab === 2"
                 [class.text-white]="previewTab === 2"
                 [class.text-neutral-455]="previewTab !== 2"
@@ -3280,7 +3280,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               </button>
               <button 
                 (click)="previewTab = 3"
-                class="px-4 py-1.5 rounded text-[10px] font-serif uppercase tracking-wider cursor-pointer transition select-none"
+                class="px-4 py-1.5 rounded text-[15px] font-serif uppercase tracking-wider cursor-pointer transition select-none"
                 [class.bg-amber-600]="previewTab === 3"
                 [class.text-white]="previewTab === 3"
                 [class.text-neutral-455]="previewTab !== 3"
@@ -3303,7 +3303,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
             <!-- FILA SUPERIOR: INFORMACIÓN GENERAL -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-fragua border border-neutral-850 p-4 rounded-xl">
               <div class="space-y-1">
-                <label class="text-[9px] text-pergamino uppercase font-bold tracking-wider">Nombre del Aventurero</label>
+                <label class="text-sm text-pergamino uppercase font-bold tracking-wider">Nombre del Aventurero</label>
                 <input 
                   [(ngModel)]="characterName" 
                   placeholder="Nombre del héroe..."
@@ -3312,13 +3312,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div class="space-y-1">
-                  <label class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider">Clase</label>
+                  <label class="text-sm text-neutral-455 uppercase font-bold tracking-wider">Clase</label>
                   <div class="text-xs text-neutral-200 font-bold bg-neutral-900/80 border border-neutral-850 px-3 py-1.5 rounded truncate min-h-[30px] flex items-center">
                     {{ activeClass.name || 'Ninguna' }}
                   </div>
                 </div>
                 <div class="space-y-1">
-                  <label class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider">Subclase</label>
+                  <label class="text-sm text-neutral-455 uppercase font-bold tracking-wider">Subclase</label>
                   <input 
                     [(ngModel)]="characterSubclass" 
                     placeholder="Ej: Campeón"
@@ -3328,13 +3328,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div class="space-y-1">
-                  <label class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider">Origen / Raza</label>
+                  <label class="text-sm text-neutral-455 uppercase font-bold tracking-wider">Origen / Raza</label>
                   <div class="text-xs text-neutral-200 font-bold bg-neutral-900/80 border border-neutral-850 px-3 py-1.5 rounded truncate min-h-[30px] flex items-center">
                     {{ selectedOriginLineage ? activeOrigin.name + ' (' + selectedOriginLineage + ')' : (activeOrigin.name || 'Ninguno') }}
                   </div>
                 </div>
                 <div class="space-y-1">
-                  <label class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider">Trasfondo</label>
+                  <label class="text-sm text-neutral-455 uppercase font-bold tracking-wider">Trasfondo</label>
                   <div class="text-xs text-neutral-200 font-bold bg-neutral-900/80 border border-neutral-850 px-3 py-1.5 rounded truncate min-h-[30px] flex items-center">
                     {{ activeBackground.name || 'Ninguno' }}
                   </div>
@@ -3342,13 +3342,13 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               </div>
               <div class="grid grid-cols-3 gap-2">
                 <div class="space-y-1 text-center">
-                  <label class="text-[8px] text-neutral-455 uppercase font-bold tracking-wider">Nivel</label>
+                  <label class="text-[13px] text-neutral-455 uppercase font-bold tracking-wider">Nivel</label>
                   <div class="text-xs text-amber-400 font-bold bg-neutral-900/80 border border-pergamino/15 py-1 rounded min-h-[30px] flex items-center justify-center">
                     1
                   </div>
                 </div>
                 <div class="space-y-1 text-center col-span-2">
-                  <label class="text-[8px] text-neutral-455 uppercase font-bold tracking-wider">Experiencia</label>
+                  <label class="text-[13px] text-neutral-455 uppercase font-bold tracking-wider">Experiencia</label>
                   <div class="text-xs text-neutral-350 font-mono bg-neutral-900/80 border border-neutral-850 py-1 rounded min-h-[30px] flex items-center justify-center">
                     0 / 300
                   </div>
@@ -3361,17 +3361,17 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               
               <!-- COLUMNA 1: ATRIBUTOS (md:col-span-3) -->
               <div class="md:col-span-3 space-y-4">
-                <h3 class="text-[9px] font-bold text-neutral-450 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Atributos</h3>
+                <h3 class="text-sm font-bold text-neutral-450 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Atributos</h3>
                 <div class="space-y-2.5">
                   <div 
                     *ngFor="let attr of attributes" 
                     class="bg-fragua border border-neutral-850 hover:border-neutral-800 rounded-xl p-3 flex items-center justify-between transition"
                   >
                     <div class="space-y-0.5">
-                      <span class="text-[10px] font-bold text-neutral-455 uppercase">{{ attr.name }}</span>
+                      <span class="text-[15px] font-bold text-neutral-455 uppercase">{{ attr.name }}</span>
                       <div class="text-base font-bold text-neutral-200 flex items-baseline gap-1.5">
                         <span>{{ getFinalAttributeScore(attr.key) }}</span>
-                        <span class="text-[9px] text-neutral-500 font-normal">({{ attr.value }}+{{ backgroundStatsAllocation[attr.key] || 0 }})</span>
+                        <span class="text-sm text-neutral-500 font-normal">({{ attr.value }}+{{ backgroundStatsAllocation[attr.key] || 0 }})</span>
                       </div>
                     </div>
                     <div class="bg-yunque border border-neutral-800 text-amber-400 font-mono font-bold text-xs w-10 h-10 flex items-center justify-center rounded-lg shadow-inner select-none">
@@ -3383,11 +3383,11 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Inspiración Heroica y Bonificador -->
                 <div class="grid grid-cols-2 gap-3 mt-4">
                   <div class="bg-neutral-900/50 border border-neutral-850 p-2 rounded-xl text-center">
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block">Inspiración</span>
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block">Inspiración</span>
                     <span class="text-xs font-bold text-neutral-200 mt-1 block">🎲 Sí</span>
                   </div>
                   <div class="bg-neutral-900/50 border border-neutral-855 p-2 rounded-xl text-center">
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block">Competencia</span>
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block">Competencia</span>
                     <span class="text-xs font-mono font-bold text-pergamino mt-1 block">+2</span>
                   </div>
                 </div>
@@ -3395,23 +3395,23 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- COLUMNA 2: SALVACIONES Y HABILIDADES (md:col-span-4) -->
               <div class="md:col-span-4 space-y-4">
-                <h3 class="text-[9px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Salvaciones & Habilidades</h3>
+                <h3 class="text-sm font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Salvaciones & Habilidades</h3>
                 
                 <!-- Salvaciones -->
                 <div class="bg-neutral-900/30 border border-neutral-850 p-4 rounded-xl space-y-2">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider">Tiradas de Salvación</span>
-                  <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-1 text-[11px]">
+                  <span class="text-sm text-pergamino uppercase font-bold tracking-wider">Tiradas de Salvación</span>
+                  <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-1 text-base">
                     <div 
                       *ngFor="let attr of attributes" 
                       class="flex items-center justify-between py-0.5 border-b border-neutral-900/30"
                     >
                       <div class="flex items-center gap-1.5">
-                        <span class="text-[9px]" [class.text-pergamino]="hasClassSavingThrowProficiency(attr.key)">
+                        <span class="text-sm" [class.text-pergamino]="hasClassSavingThrowProficiency(attr.key)">
                           {{ hasClassSavingThrowProficiency(attr.key) ? '●' : '○' }}
                         </span>
                         <span class="text-neutral-350">{{ attr.name }}</span>
                       </div>
-                      <span class="font-mono text-[10px] font-bold text-neutral-300">
+                      <span class="font-mono text-[15px] font-bold text-neutral-300">
                         {{ getSavingThrowModifier(attr.key) }}
                       </span>
                     </div>
@@ -3420,16 +3420,16 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                 <!-- Habilidades -->
                 <div class="bg-neutral-900/30 border border-neutral-850 p-4 rounded-xl space-y-1.5">
-                  <span class="text-[9px] text-neutral-400 uppercase font-bold tracking-wider">Competencias de Habilidad</span>
-                  <div class="space-y-1 pt-1 text-[11px] max-h-[280px] overflow-y-auto pr-1 custom-scrollbar">
+                  <span class="text-sm text-neutral-400 uppercase font-bold tracking-wider">Competencias de Habilidad</span>
+                  <div class="space-y-1 pt-1 text-base max-h-[280px] overflow-y-auto pr-1 custom-scrollbar">
                     
                     <!-- Atletismo -->
                     <div class="flex justify-between items-center py-0.5 border-b border-neutral-900/20">
                       <div class="flex items-center gap-1.5">
                         <span [class.text-pergamino]="hasSkillProficiency('Atletismo')">{{ hasSkillProficiency('Atletismo') ? '●' : '○' }}</span>
-                        <span class="text-neutral-355">Atletismo <span class="text-[8px] text-neutral-600">(Fue)</span></span>
+                        <span class="text-neutral-355">Atletismo <span class="text-[13px] text-neutral-600">(Fue)</span></span>
                       </div>
-                      <span class="font-mono text-neutral-300 text-[10px]">{{ getSkillModifier('FUE', 'Atletismo') }}</span>
+                      <span class="font-mono text-neutral-300 text-[15px]">{{ getSkillModifier('FUE', 'Atletismo') }}</span>
                     </div>
 
                     <!-- DES -->
@@ -3443,9 +3443,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     >
                       <div class="flex items-center gap-1.5">
                         <span [class.text-pergamino]="hasSkillProficiency(skill.name)">{{ hasSkillProficiency(skill.name) ? '●' : '○' }}</span>
-                        <span class="text-neutral-355">{{ skill.name }} <span class="text-[8px] text-neutral-600">(Des)</span></span>
+                        <span class="text-neutral-355">{{ skill.name }} <span class="text-[13px] text-neutral-600">(Des)</span></span>
                       </div>
-                      <span class="font-mono text-neutral-300 text-[10px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
+                      <span class="font-mono text-neutral-300 text-[15px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
                     </div>
 
                     <!-- INT -->
@@ -3461,9 +3461,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     >
                       <div class="flex items-center gap-1.5">
                         <span [class.text-pergamino]="hasSkillProficiency(skill.name)">{{ hasSkillProficiency(skill.name) ? '●' : '○' }}</span>
-                        <span class="text-neutral-355">{{ skill.name }} <span class="text-[8px] text-neutral-600">(Int)</span></span>
+                        <span class="text-neutral-355">{{ skill.name }} <span class="text-[13px] text-neutral-600">(Int)</span></span>
                       </div>
-                      <span class="font-mono text-neutral-300 text-[10px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
+                      <span class="font-mono text-neutral-300 text-[15px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
                     </div>
 
                     <!-- SAB -->
@@ -3479,9 +3479,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     >
                       <div class="flex items-center gap-1.5">
                         <span [class.text-pergamino]="hasSkillProficiency(skill.name)">{{ hasSkillProficiency(skill.name) ? '●' : '○' }}</span>
-                        <span class="text-neutral-355">{{ skill.name }} <span class="text-[8px] text-neutral-600">(Sab)</span></span>
+                        <span class="text-neutral-355">{{ skill.name }} <span class="text-[13px] text-neutral-600">(Sab)</span></span>
                       </div>
-                      <span class="font-mono text-neutral-300 text-[10px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
+                      <span class="font-mono text-neutral-300 text-[15px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
                     </div>
 
                     <!-- CAR -->
@@ -3496,9 +3496,9 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     >
                       <div class="flex items-center gap-1.5">
                         <span [class.text-pergamino]="hasSkillProficiency(skill.name)">{{ hasSkillProficiency(skill.name) ? '●' : '○' }}</span>
-                        <span class="text-neutral-355">{{ skill.name }} <span class="text-[8px] text-neutral-600">(Car)</span></span>
+                        <span class="text-neutral-355">{{ skill.name }} <span class="text-[13px] text-neutral-600">(Car)</span></span>
                       </div>
-                      <span class="font-mono text-neutral-300 text-[10px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
+                      <span class="font-mono text-neutral-300 text-[15px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
                     </div>
 
                   </div>
@@ -3507,45 +3507,45 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- COLUMNA 3: COMBATE, TRAITS Y EQUIPO (md:col-span-5) -->
               <div class="md:col-span-5 space-y-4">
-                <h3 class="text-[10px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Combate & Habilidades</h3>
+                <h3 class="text-[15px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Combate & Habilidades</h3>
                 
                 <!-- Tarjetas de Combate -->
                 <div class="grid grid-cols-3 gap-3">
                   <div class="bg-fragua border border-neutral-855 p-2.5 rounded-xl text-center shadow-inner relative overflow-hidden group">
                     <div class="absolute inset-x-0 top-0 h-[2px] bg-amber-600"></div>
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block">CA (Armadura)</span>
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block">CA (Armadura)</span>
                     <span class="text-xl font-bold font-mono text-neutral-200 mt-1 block">
                       {{ 10 + getFinalModifierValue('DES') }}
                     </span>
-                    <span class="text-[8px] text-neutral-600">(10 + Des)</span>
+                    <span class="text-[13px] text-neutral-600">(10 + Des)</span>
                   </div>
                   <div class="bg-fragua border border-neutral-855 p-2.5 rounded-xl text-center shadow-inner relative overflow-hidden">
                     <div class="absolute inset-x-0 top-0 h-[2px] bg-red-800"></div>
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block">Iniciativa</span>
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block">Iniciativa</span>
                     <span class="text-xl font-bold font-mono text-neutral-200 mt-1 block">
                       {{ getFinalModifier('DES') }}
                     </span>
-                    <span class="text-[8px] text-neutral-600">(Mod Des)</span>
+                    <span class="text-[13px] text-neutral-600">(Mod Des)</span>
                   </div>
                   <div class="bg-fragua border border-neutral-855 p-2.5 rounded-xl text-center shadow-inner relative overflow-hidden flex flex-col justify-between">
                     <div class="absolute inset-x-0 top-0 h-[2px] bg-green-800"></div>
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block">Velocidad</span>
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block">Velocidad</span>
                     <span class="text-xs font-bold text-pergamino mt-2 block font-mono">
                       {{ activeOrigin.speed || '30 pies' }}
                     </span>
-                    <span class="text-[8px] text-neutral-600">(Racial)</span>
+                    <span class="text-[13px] text-neutral-600">(Racial)</span>
                   </div>
                 </div>
 
                 <!-- Puntos de Golpe -->
                 <div class="bg-neutral-900/30 border border-neutral-855 p-4 rounded-xl grid grid-cols-2 gap-4">
                   <div class="space-y-0.5 text-left">
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">PG Máximos</span>
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">PG Máximos</span>
                     <span class="text-lg font-bold text-neutral-200 font-mono block">
                       {{ calculateMaxHp() }} HP
                     </span>
-                    <span class="text-[8px] text-neutral-400 block font-sans">Nivel {{ characterLevel }} • Con: {{ getFinalModifier('CON') }}</span>
-                    <span class="text-[7.5px] text-neutral-550 block font-sans leading-normal mt-1">
+                    <span class="text-[13px] text-neutral-400 block font-sans">Nivel {{ characterLevel }} • Con: {{ getFinalModifier('CON') }}</span>
+                    <span class="text-xs text-neutral-550 block font-sans leading-normal mt-1">
                       Cálculo: {{ getHitDieValue() }} (Max Dado) {{ getFinalModifierValue('CON') >= 0 ? '+' : '' }}{{ getFinalModifierValue('CON') }} (Con)
                       <span *ngIf="characterLevel > 1">
                          + {{ (mathFloor(getHitDieValue() / 2) + 1 + getFinalModifierValue('CON')) * (characterLevel - 1) }} (Nivel Up)
@@ -3555,44 +3555,44 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     </span>
                   </div>
                   <div class="space-y-0.5 text-left">
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">Dados de Golpe</span>
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">Dados de Golpe</span>
                     <span class="text-sm font-bold text-pergamino font-mono mt-1 block">
                       {{ characterLevel }}d{{ getHitDieValue() }}
                     </span>
-                    <span class="text-[8px] text-neutral-600 block">Dado Clase</span>
+                    <span class="text-[13px] text-neutral-600 block">Dado Clase</span>
                   </div>
                 </div>
 
                 <!-- Capacidad de Carga y Tamaño -->
                 <div class="bg-neutral-900/30 border border-neutral-855 p-4 rounded-xl space-y-3 text-left">
                   <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5">
-                    <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Carga y Tamaño de Criatura</span>
+                    <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Carga y Tamaño de Criatura</span>
                     
                     <!-- Letra de tamaño con tooltip -->
                     <div class="relative group select-none">
                       <span 
-                        class="w-6 h-6 rounded-full border border-amber-600/70 text-amber-500 bg-hollin flex items-center justify-center font-serif font-bold text-[10px] cursor-help hover:bg-amber-600/20 transition shadow"
+                        class="w-6 h-6 rounded-full border border-amber-600/70 text-amber-500 bg-hollin flex items-center justify-center font-serif font-bold text-[15px] cursor-help hover:bg-amber-600/20 transition shadow"
                         [title]="'Tamaño de criatura: ' + (selectedSizeClass || 'Mediano')"
                       >
                         {{ getSizeLetter(selectedSizeClass || 'Mediano') }}
                       </span>
                       <!-- Tooltip visual del tamaño -->
-                      <div class="absolute bottom-8 right-0 bg-yunque border border-pergamino/45 text-neutral-355 text-[9px] rounded px-2.5 py-1 shadow-2xl opacity-0 pointer-events-none group-hover:opacity-100 transition duration-150 whitespace-nowrap z-50">
+                      <div class="absolute bottom-8 right-0 bg-yunque border border-pergamino/45 text-neutral-355 text-sm rounded px-2.5 py-1 shadow-2xl opacity-0 pointer-events-none group-hover:opacity-100 transition duration-150 whitespace-nowrap z-50">
                         Tamaño: <strong class="text-amber-400 font-semibold">{{ selectedSizeClass || 'Mediano' }}</strong>
                       </div>
                     </div>
                   </div>
 
-                  <div class="grid grid-cols-2 gap-3 text-[10px]">
+                  <div class="grid grid-cols-2 gap-3 text-[15px]">
                     <div class="bg-fragua border border-neutral-850 p-2 rounded relative">
-                      <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block mb-0.5">Carga Máxima</span>
+                      <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block mb-0.5">Carga Máxima</span>
                       <span class="font-mono font-bold text-neutral-200 block">
                         {{ carryingCapacity.maxKg }} kg / {{ carryingCapacity.maxLb }} lb
                       </span>
                     </div>
 
                     <div class="bg-fragua border border-neutral-850 p-2 rounded relative">
-                      <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider block mb-0.5">Arrastrar/Levantar/Empujar</span>
+                      <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider block mb-0.5">Arrastrar/Levantar/Empujar</span>
                       <span class="font-mono font-bold text-neutral-200 block">
                         {{ carryingCapacity.dragKg }} kg / {{ carryingCapacity.dragLb }} lb
                       </span>
@@ -3603,10 +3603,10 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <!-- Rasgos de Clase -->
                 <div class="bg-neutral-900/40 border border-pergamino/10 p-4 rounded-xl space-y-2">
                   <div class="flex items-center justify-between border-b border-neutral-900 pb-1">
-                    <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider">Rasgos de {{ activeClass.name }}</span>
-                    <span class="text-[9px] text-neutral-600">Dado: d{{ activeClass.hitDie || 8 }}</span>
+                    <span class="text-sm text-pergamino uppercase font-bold tracking-wider">Rasgos de {{ activeClass.name }}</span>
+                    <span class="text-sm text-neutral-600">Dado: d{{ activeClass.hitDie || 8 }}</span>
                   </div>
-                  <div class="text-[11px] text-neutral-350 leading-relaxed font-light space-y-1">
+                  <div class="text-base text-neutral-350 leading-relaxed font-light space-y-1">
                     <p class="font-serif italic text-amber-500/80">"{{ activeClass.description || 'Tu clase determina tus destrezas iniciales y poderes.' }}"</p>
                     <p><strong>Aptitud Primaria:</strong> {{ activeClass.primaryStat }}</p>
                   </div>
@@ -3614,12 +3614,12 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                 <!-- ENTRENAMIENTO Y COMPETENCIAS CON EQUIPO -->
                 <div class="bg-neutral-900/30 border border-neutral-855 p-4 rounded-xl space-y-3 text-left">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Entrenamiento y Competencias con Equipo</span>
+                  <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Entrenamiento y Competencias con Equipo</span>
                   
                   <!-- Armaduras -->
                   <div class="space-y-1">
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider">Entrenamiento con Armaduras</span>
-                    <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-1 text-[10px] text-neutral-300">
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider">Entrenamiento con Armaduras</span>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-1 text-[15px] text-neutral-300">
                       <div class="flex items-center gap-1.5">
                         <span class="text-xs" [class.text-pergamino]="hasClassArmorProficiency('ligeras')">
                           {{ hasClassArmorProficiency('ligeras') ? '✦' : '◇' }}
@@ -3649,16 +3649,16 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                   <!-- Armas -->
                   <div class="space-y-0.5 border-t border-neutral-900/50 pt-2">
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider">Armas</span>
-                    <p class="text-[10px] text-neutral-350 leading-relaxed font-light">
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider">Armas</span>
+                    <p class="text-[15px] text-neutral-350 leading-relaxed font-light">
                       {{ getClassWeaponsProficiency() }}
                     </p>
                   </div>
 
                   <!-- Herramientas -->
                   <div class="space-y-0.5 border-t border-neutral-900/50 pt-2">
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider">Herramientas</span>
-                    <p class="text-[10px] text-neutral-350 leading-relaxed font-light">
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider">Herramientas</span>
+                    <p class="text-[15px] text-neutral-350 leading-relaxed font-light">
                       {{ activeBackground.tools || 'Herramientas básicas de oficio' }}
                       <span *ngIf="hasSkilledFeat() && getSkilledToolsOnly().length > 0" class="text-amber-500 font-semibold">
                         , {{ getSkilledToolsOnly().join(', ') }} (Dote)
@@ -3668,8 +3668,8 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                   <!-- Idiomas -->
                   <div class="space-y-0.5 border-t border-neutral-900/50 pt-2">
-                    <span class="text-[8px] text-neutral-500 uppercase font-bold tracking-wider">Idiomas Conocidos</span>
-                    <p class="text-[10px] text-neutral-350 leading-relaxed font-light">
+                    <span class="text-[13px] text-neutral-500 uppercase font-bold tracking-wider">Idiomas Conocidos</span>
+                    <p class="text-[15px] text-neutral-350 leading-relaxed font-light">
                       {{ activeOrigin.language || 'Común e idioma extra' }}
                     </p>
                   </div>
@@ -3683,7 +3683,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               
               <!-- COLUMNA 1: APARATO MÁGICO (md:col-span-4) -->
               <div class="md:col-span-4 space-y-4">
-                <h3 class="text-[10px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Grimorio & Aptitud Mágica</h3>
+                <h3 class="text-[15px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Grimorio & Aptitud Mágica</h3>
                 
                 <div *ngIf="!isSpellcaster()" class="bg-neutral-900/20 border border-neutral-900 p-6 rounded-xl text-center text-xs text-neutral-500 italic">
                   Tu clase activa no posee entrenamiento formal en lanzamiento de conjuros al Nivel 1.
@@ -3692,18 +3692,18 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <div *ngIf="isSpellcaster()" class="space-y-3">
                   <div class="bg-neutral-900/40 border border-neutral-855 p-4 rounded-xl space-y-3">
                     <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5">
-                      <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider">Aptitud Mágica</span>
-                      <span class="text-[10px] font-bold text-neutral-200">{{ getSpellcastingAbilityName() }}</span>
+                      <span class="text-sm text-pergamino uppercase font-bold tracking-wider">Aptitud Mágica</span>
+                      <span class="text-[15px] font-bold text-neutral-200">{{ getSpellcastingAbilityName() }}</span>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <div class="bg-fragua border border-neutral-800 p-2.5 rounded text-center">
-                        <span class="text-[8px] text-neutral-500 uppercase block">CD Salvación</span>
+                        <span class="text-[13px] text-neutral-500 uppercase block">CD Salvación</span>
                         <span class="text-xl font-bold font-mono text-amber-400 mt-1 block">
                           {{ getSpellSaveDC() }}
                         </span>
                       </div>
                       <div class="bg-fragua border border-neutral-800 p-2.5 rounded text-center">
-                        <span class="text-[8px] text-neutral-500 block">Ataque Conjuro</span>
+                        <span class="text-[13px] text-neutral-500 block">Ataque Conjuro</span>
                         <span class="text-xl font-bold font-mono text-amber-400 mt-1 block">
                           {{ getSpellAttackBonus() }}
                         </span>
@@ -3713,27 +3713,27 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                   <!-- Ranuras de Conjuro Nivel 1 -->
                   <div class="bg-neutral-900/45 border border-neutral-855 p-4 rounded-xl space-y-2">
-                    <span class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider block">Ranuras de Conjuro (Nivel 1)</span>
+                    <span class="text-sm text-neutral-450 uppercase font-bold tracking-wider block">Ranuras de Conjuro (Nivel 1)</span>
                     <div class="flex items-center gap-3 pt-1">
-                      <span class="text-[10px] text-neutral-350 font-mono">Espacios:</span>
+                      <span class="text-[15px] text-neutral-350 font-mono">Espacios:</span>
                       <div class="flex gap-2">
-                        <div class="w-4 h-4 border border-amber-600/60 rounded flex items-center justify-center text-[8px] text-amber-500 select-none">◇</div>
-                        <div class="w-4 h-4 border border-amber-600/60 rounded flex items-center justify-center text-[8px] text-amber-500 select-none">◇</div>
+                        <div class="w-4 h-4 border border-amber-600/60 rounded flex items-center justify-center text-[13px] text-amber-500 select-none">◇</div>
+                        <div class="w-4 h-4 border border-amber-600/60 rounded flex items-center justify-center text-[13px] text-amber-500 select-none">◇</div>
                       </div>
-                      <span class="text-[9px] text-neutral-500 font-light ml-2">(2 Ranuras totales al Nivel 1)</span>
+                      <span class="text-sm text-neutral-500 font-light ml-2">(2 Ranuras totales al Nivel 1)</span>
                     </div>
                   </div>
                 </div>
 
                 <!-- Dote de Origen en la Ficha -->
                 <div class="bg-neutral-900/40 border border-pergamino/10 p-4 rounded-xl space-y-3">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Dote de Trasfondo</span>
+                  <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Dote de Trasfondo</span>
                   <div>
                     <h4 class="text-xs text-neutral-200 font-bold mb-1">{{ getFeatInfo(activeBackground.keyFeat).title }}</h4>
                     <ul class="space-y-1.5 list-none pl-0 mt-2">
                       <li 
                         *ngFor="let benefit of getFeatInfo(activeBackground.keyFeat).benefits" 
-                        class="flex items-start gap-1.5 text-[10px] text-neutral-300 leading-normal"
+                        class="flex items-start gap-1.5 text-[15px] text-neutral-300 leading-normal"
                       >
                         <span class="text-amber-555 select-none shrink-0">•</span>
                         <span [innerHTML]="benefit"></span>
@@ -3745,30 +3745,30 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- COLUMNA 2: CONJUROS PREPARADOS / EQUIPO (md:col-span-8) -->
               <div class="md:col-span-8 space-y-4">
-                <h3 class="text-[10px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Equipo Inicial & Monedas</h3>
+                <h3 class="text-[15px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Equipo Inicial & Monedas</h3>
                 
                 <!-- Monedas -->
                 <div class="bg-neutral-900/35 border border-neutral-855 p-4 rounded-xl space-y-2">
-                  <span class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider block">Monedas de Inicio</span>
+                  <span class="text-sm text-neutral-450 uppercase font-bold tracking-wider block">Monedas de Inicio</span>
                   <div class="grid grid-cols-5 gap-3 pt-1 text-center">
                     <div class="bg-fragua border border-neutral-855 p-2 rounded">
-                      <div class="text-[8px] text-neutral-500 font-bold">PC (Cobre)</div>
+                      <div class="text-[13px] text-neutral-500 font-bold">PC (Cobre)</div>
                       <div class="text-xs text-amber-700 font-bold mt-1">0</div>
                     </div>
                     <div class="bg-fragua border border-neutral-855 p-2 rounded">
-                      <div class="text-[8px] text-neutral-500 font-bold">PP (Plata)</div>
+                      <div class="text-[13px] text-neutral-500 font-bold">PP (Plata)</div>
                       <div class="text-xs text-neutral-350 font-bold mt-1">0</div>
                     </div>
                     <div class="bg-fragua border border-neutral-855 p-2 rounded">
-                      <div class="text-[8px] text-neutral-500 font-bold">PE (Electra)</div>
+                      <div class="text-[13px] text-neutral-500 font-bold">PE (Electra)</div>
                       <div class="text-xs text-cyan-600 font-bold mt-1">0</div>
                     </div>
                     <div class="bg-fragua border border-neutral-855 p-2 rounded">
-                      <div class="text-[8px] text-neutral-500 font-bold">PO (Oro)</div>
+                      <div class="text-[13px] text-neutral-500 font-bold">PO (Oro)</div>
                       <div class="text-xs text-pergamino font-bold mt-1">{{ getStartingGold() }}</div>
                     </div>
                     <div class="bg-fragua border border-neutral-855 p-2 rounded">
-                      <div class="text-[8px] text-neutral-500 font-bold">PPt (Platino)</div>
+                      <div class="text-[13px] text-neutral-500 font-bold">PPt (Platino)</div>
                       <div class="text-xs text-teal-400 font-bold mt-1">0</div>
                     </div>
                   </div>
@@ -3776,7 +3776,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                 <!-- Lista de Equipo -->
                 <div class="bg-neutral-900/30 border border-neutral-855 p-4 rounded-xl space-y-2 text-left">
-                  <span class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider block">Inventario Inicial</span>
+                  <span class="text-sm text-neutral-455 uppercase font-bold tracking-wider block">Inventario Inicial</span>
                   <div class="text-xs text-neutral-350 space-y-2 leading-relaxed font-light">
                     <p><strong>Equipo de Clase:</strong> {{ selectedEquipmentOption === 'A' ? getClassEquipmentOptions(activeClass.name).optionA : 'Oro Inicial de Clase (' + getClassEquipmentOptions(activeClass.name).optionB + ')' }}</p>
                     <p class="border-t border-neutral-900/60 pt-1.5"><strong>Equipo de Trasfondo:</strong> {{ selectedBgEquipmentOption === 'A' ? getBgEquipmentOptions(activeBackground.name).optionA : 'Oro Inicial de Trasfondo (' + getBgEquipmentOptions(activeBackground.name).optionB + ')' }}</p>
@@ -3787,11 +3787,11 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                 <div *ngIf="selectedEquipmentOption === 'A' || selectedBgEquipmentOption === 'A'" class="space-y-4">
                   <!-- Tabla de Armas -->
                   <div *ngIf="getEquippedWeaponsDetails().length > 0" class="bg-neutral-900/35 border border-neutral-855 p-4 rounded-xl space-y-3 text-left">
-                    <span class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider block border-b border-neutral-900 pb-1">Especificaciones de Armas</span>
+                    <span class="text-sm text-neutral-455 uppercase font-bold tracking-wider block border-b border-neutral-900 pb-1">Especificaciones de Armas</span>
                     <div class="overflow-x-auto">
-                      <table class="w-full text-left text-[11px] border-collapse">
+                      <table class="w-full text-left text-base border-collapse">
                         <thead>
-                          <tr class="border-b border-neutral-800 text-[8px] uppercase font-bold text-neutral-500 tracking-wider">
+                          <tr class="border-b border-neutral-800 text-[13px] uppercase font-bold text-neutral-500 tracking-wider">
                             <th class="py-1.5 pr-2">Nombre / Cant</th>
                             <th class="py-1.5 pr-2 text-center">Bono de Ataque</th>
                             <th class="py-1.5 pr-2 text-center">Daño / Tipo</th>
@@ -3804,33 +3804,33 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         <tbody>
                           <tr *ngFor="let weapon of getEquippedWeaponsDetails()" class="border-b border-neutral-900/60 hover:bg-neutral-900/10 transition duration-150">
                             <td class="py-2.5 pr-2 font-bold text-neutral-200 flex items-center gap-1.5">
-                              <span class="bg-fragua border border-neutral-800 text-neutral-400 font-mono text-[8px] px-1 py-0.5 rounded font-bold">
+                              <span class="bg-fragua border border-neutral-800 text-neutral-400 font-mono text-[13px] px-1 py-0.5 rounded font-bold">
                                 {{ weapon.quantity }}x
                               </span>
                               <span>{{ weapon.name }}</span>
                             </td>
-                            <td class="py-2.5 pr-2 text-center font-bold text-amber-500 font-mono text-[11px]">
+                            <td class="py-2.5 pr-2 text-center font-bold text-amber-500 font-mono text-base">
                               {{ weapon.attackBonus }}
-                              <span class="text-[8px] text-neutral-500 block font-sans font-light mt-0.5 whitespace-nowrap">
+                              <span class="text-[13px] text-neutral-500 block font-sans font-light mt-0.5 whitespace-nowrap">
                                 1d20 + {{ weapon.abilityModValue }} ({{ weapon.abilityModKey }}) + {{ weapon.profBonus }} (Comp)
                               </span>
                             </td>
                             <td class="py-2.5 pr-2 text-center">
-                              <span class="font-semibold text-red-400 font-mono text-[11px] block">
+                              <span class="font-semibold text-red-400 font-mono text-base block">
                                 {{ weapon.fullDamage }}
                               </span>
-                              <span class="text-[9px] text-neutral-450 block font-sans font-light mt-0.5">
+                              <span class="text-sm text-neutral-450 block font-sans font-light mt-0.5">
                                 {{ weapon.damageType }}
                               </span>
                             </td>
-                            <td class="py-2.5 pr-2 text-neutral-400 text-[10px] leading-tight font-light">{{ weapon.properties }}</td>
+                            <td class="py-2.5 pr-2 text-neutral-400 text-[15px] leading-tight font-light">{{ weapon.properties }}</td>
                             <td *ngIf="hasWeaponMastery()" class="py-2.5 pr-2 text-center">
-                              <span class="bg-amber-955/20 border border-amber-600/30 text-amber-500 px-1.5 py-0.5 rounded text-[9px] font-bold cursor-help" [title]="weapon.description">
+                              <span class="bg-amber-955/20 border border-amber-600/30 text-amber-500 px-1.5 py-0.5 rounded text-sm font-bold cursor-help" [title]="weapon.description">
                                 {{ weapon.mastery }}
                               </span>
                             </td>
-                            <td class="py-2.5 pr-2 text-center font-mono text-[10px] text-neutral-400">{{ weapon.weight }}</td>
-                            <td class="py-2 text-right font-mono text-[10px] text-amber-450">{{ weapon.price }}</td>
+                            <td class="py-2.5 pr-2 text-center font-mono text-[15px] text-neutral-400">{{ weapon.weight }}</td>
+                            <td class="py-2 text-right font-mono text-[15px] text-amber-450">{{ weapon.price }}</td>
                           </tr>
                         </tbody>
                       </table>
@@ -3838,14 +3838,14 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                     
                     <!-- Glosario de Maestría con Armas (Solo si tiene Maestría) -->
                     <div *ngIf="hasWeaponMastery()" class="mt-2 bg-fragua border border-amber-600/15 p-3 rounded-lg space-y-1.5">
-                      <span class="text-[8px] text-pergamino uppercase font-bold tracking-wider block">Propiedades de Maestría con Armas</span>
+                      <span class="text-[13px] text-pergamino uppercase font-bold tracking-wider block">Propiedades de Maestría con Armas</span>
                       <div class="space-y-1.5">
-                        <div *ngFor="let weapon of getEquippedWeaponsDetails()" class="text-[10px] bg-yunque p-2 rounded border border-neutral-900/50">
-                          <div class="flex justify-between items-center text-[9px]">
+                        <div *ngFor="let weapon of getEquippedWeaponsDetails()" class="text-[15px] bg-yunque p-2 rounded border border-neutral-900/50">
+                          <div class="flex justify-between items-center text-sm">
                             <span class="font-bold text-neutral-355">{{ weapon.name }}</span>
                             <span class="text-amber-500 font-bold uppercase">{{ weapon.mastery }}</span>
                           </div>
-                          <p class="text-neutral-450 font-light leading-snug mt-1 text-[9px]">{{ weapon.description }}</p>
+                          <p class="text-neutral-450 font-light leading-snug mt-1 text-sm">{{ weapon.description }}</p>
                         </div>
                       </div>
                     </div>
@@ -3853,11 +3853,11 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                   <!-- Tabla de Armaduras y Escudo -->
                   <div *ngIf="getEquippedArmorsDetails().length > 0" class="bg-neutral-900/35 border border-neutral-855 p-4 rounded-xl space-y-3 text-left">
-                    <span class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider block border-b border-neutral-900 pb-1">Especificaciones de Armaduras & Escudos</span>
+                    <span class="text-sm text-neutral-455 uppercase font-bold tracking-wider block border-b border-neutral-900 pb-1">Especificaciones de Armaduras & Escudos</span>
                     <div class="overflow-x-auto">
-                      <table class="w-full text-left text-[11px] border-collapse">
+                      <table class="w-full text-left text-base border-collapse">
                         <thead>
-                          <tr class="border-b border-neutral-800 text-[8px] uppercase font-bold text-neutral-500 tracking-wider">
+                          <tr class="border-b border-neutral-800 text-[13px] uppercase font-bold text-neutral-500 tracking-wider">
                             <th class="py-1.5 pr-2">Armadura</th>
                             <th class="py-1.5 pr-2">Tipo</th>
                             <th class="py-1.5 pr-2 text-center">CA</th>
@@ -3870,17 +3870,17 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
                         <tbody>
                           <tr *ngFor="let armor of getEquippedArmorsDetails()" class="border-b border-neutral-900/60">
                             <td class="py-2 pr-2 font-bold text-neutral-200">{{ armor.name }}</td>
-                            <td class="py-2 pr-2 text-neutral-400 text-[10px] leading-tight font-light">{{ armor.type }}</td>
-                            <td class="py-2 pr-2 text-center font-bold text-amber-400 font-mono text-[12px]">{{ armor.ca }}</td>
-                            <td class="py-2 pr-2 text-center font-mono text-[10px] text-neutral-400">{{ armor.strength }}</td>
+                            <td class="py-2 pr-2 text-neutral-400 text-[15px] leading-tight font-light">{{ armor.type }}</td>
+                            <td class="py-2 pr-2 text-center font-bold text-amber-400 font-mono text-base">{{ armor.ca }}</td>
+                            <td class="py-2 pr-2 text-center font-mono text-[15px] text-neutral-400">{{ armor.strength }}</td>
                             <td class="py-2 pr-2 text-center">
-                              <span *ngIf="armor.stealth === 'Desventaja'" class="bg-red-955/20 border border-red-800/40 text-red-500 px-1.5 py-0.5 rounded text-[9px] font-bold">
+                              <span *ngIf="armor.stealth === 'Desventaja'" class="bg-red-955/20 border border-red-800/40 text-red-500 px-1.5 py-0.5 rounded text-sm font-bold">
                                 Desventaja
                               </span>
                               <span *ngIf="armor.stealth !== 'Desventaja'" class="text-neutral-500">—</span>
                             </td>
-                            <td class="py-2 pr-2 text-center font-mono text-[10px] text-neutral-400">{{ armor.weight }}</td>
-                            <td class="py-2 text-right font-mono text-[10px] text-amber-450">{{ armor.price }}</td>
+                            <td class="py-2 pr-2 text-center font-mono text-[15px] text-neutral-400">{{ armor.weight }}</td>
+                            <td class="py-2 text-right font-mono text-[15px] text-amber-450">{{ armor.price }}</td>
                           </tr>
                         </tbody>
                       </table>
@@ -3890,7 +3890,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                 <!-- Resumen Conceptual Narrativo -->
                 <div class="bg-neutral-900/40 border border-pergamino/10 p-4 rounded-xl space-y-2">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Concepto Narrativo (Vida Pasada)</span>
+                  <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Concepto Narrativo (Vida Pasada)</span>
                   <p class="text-xs text-neutral-300 leading-relaxed font-light">
                     {{ activeBackground.concept || 'Tu historia previa moldea tus competencias básicas y tu actitud hacia el peligro.' }}
                   </p>
@@ -3905,12 +3905,12 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
               
               <!-- COLUMNA 1: DETALLES DE APARIENCIA (md:col-span-4) -->
               <div class="md:col-span-4 space-y-4">
-                <h3 class="text-[10px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Aspecto Físico</h3>
+                <h3 class="text-[15px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Aspecto Físico</h3>
                 
                 <div class="bg-fragua border border-neutral-850 p-5 rounded-xl space-y-4">
                   <!-- Altura -->
                   <div class="space-y-1">
-                    <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Altura</span>
+                    <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Altura</span>
                     <div class="text-sm font-bold text-neutral-200 bg-yunque border border-neutral-800 px-3 py-2 rounded font-mono">
                       {{ characterHeight ? characterHeight + ' m' : 'No seleccionada' }}
                     </div>
@@ -3918,7 +3918,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                   <!-- Categoría de Tamaño -->
                   <div class="space-y-1">
-                    <span class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider block">Categoría de Tamaño</span>
+                    <span class="text-sm text-neutral-455 uppercase font-bold tracking-wider block">Categoría de Tamaño</span>
                     <div class="text-xs font-bold text-neutral-200 bg-yunque border border-neutral-800 px-3 py-2 rounded uppercase tracking-wider">
                       {{ selectedSizeClass || 'Ninguno' }}
                     </div>
@@ -3926,7 +3926,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                   <!-- Raza/Origen -->
                   <div class="space-y-1">
-                    <span class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider block">Especie / Raza</span>
+                    <span class="text-sm text-neutral-455 uppercase font-bold tracking-wider block">Especie / Raza</span>
                     <div class="text-xs font-bold text-neutral-250 bg-yunque border border-neutral-800 px-3 py-2 rounded">
                       {{ activeOrigin.name }}
                     </div>
@@ -3935,7 +3935,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
                 <!-- Resumen de Rasgos Físicos -->
                 <div class="bg-neutral-900/30 border border-neutral-855 p-4 rounded-xl space-y-2 text-left">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Detalles de Apariencia</span>
+                  <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Detalles de Apariencia</span>
                   <div class="text-xs text-neutral-300 leading-relaxed font-light whitespace-pre-wrap max-h-[220px] overflow-y-auto custom-scrollbar">
                     {{ characterPhysicalDesc.trim() || 'Sin descripción física escrita aún.' }}
                   </div>
@@ -3944,20 +3944,20 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
               <!-- COLUMNA 2: NARRATIVA E HISTORIA (md:col-span-8) -->
               <div class="md:col-span-8 space-y-4">
-                <h3 class="text-[10px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Historia de Origen</h3>
+                <h3 class="text-[15px] font-bold text-neutral-455 uppercase tracking-widest border-b border-neutral-900 pb-1.5 mb-2">Historia de Origen</h3>
                 
                 <div class="bg-fragua border border-neutral-850 p-6 rounded-xl relative overflow-hidden min-h-[300px] flex flex-col justify-between">
                   <!-- Decoración de pergamino/libro -->
                   <div class="absolute top-4 right-4 text-4xl opacity-10 select-none">📜</div>
                   
                   <div class="space-y-4">
-                    <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider block">Crónica del Aventurero</span>
+                    <span class="text-sm text-pergamino uppercase font-bold tracking-wider block">Crónica del Aventurero</span>
                     <p class="text-xs text-neutral-300 leading-relaxed font-serif italic whitespace-pre-wrap pl-4 border-l-2 border-pergamino/35 max-h-[380px] overflow-y-auto custom-scrollbar">
                       "{{ characterHistory.trim() || 'Esta historia aún no ha sido escrita en los anales del reino...' }}"
                     </p>
                   </div>
 
-                  <div class="pt-4 border-t border-neutral-900/60 mt-4 text-[9px] text-neutral-500 font-serif italic text-right">
+                  <div class="pt-4 border-t border-neutral-900/60 mt-4 text-sm text-neutral-500 font-serif italic text-right">
                     — Forjado como {{ activeClass.name }} con trasfondo de {{ activeBackground.name }}
                   </div>
                 </div>
@@ -3969,7 +3969,7 @@ const DND_PACKAGES: { [key: string]: { title: string, items: string[] } } = {
 
           <!-- PIE DE LA VISTA PREVIA -->
           <div class="bg-neutral-950 border-t border-neutral-900 p-4 flex justify-between items-center shrink-0">
-            <p class="text-[10px] text-neutral-550 font-serif italic">"Una hoja forjada para el combate y la leyenda."</p>
+            <p class="text-[15px] text-neutral-550 font-serif italic">"Una hoja forjada para el combate y la leyenda."</p>
             <button 
               (click)="showPreview = false"
               class="bg-amber-600 hover:bg-amber-500 text-white font-serif uppercase tracking-widest px-6 py-2 rounded-lg text-xs cursor-pointer transition select-none"

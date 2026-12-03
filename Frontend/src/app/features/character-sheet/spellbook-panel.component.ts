@@ -50,6 +50,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
               <button type="button" class="conjuro" (click)="toggleOpen(spell.name)" [attr.aria-expanded]="isOpen(spell.name)">
                 <span class="conjuro-nombre">{{ spell.name }}</span>
                 <span class="etiquetas">
+                  <span *ngIf="group.label !== 'Otros'" class="nivel">{{ spell.level === 0 ? 'Truco' : 'Nivel ' + spell.level }}</span>
                   <span *ngIf="spell.school">{{ school(spell.school) }}</span>
                   <span *ngIf="spell.concentration" title="Requiere concentración">Concentración</span>
                   <span *ngIf="spell.ritual">Ritual</span>
@@ -100,7 +101,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
                 (change)="toggle(spell)"
               />
               <span class="catalogo-texto">
-                <span class="conjuro-nombre">{{ spell.name }}</span>
+                <span class="conjuro-nombre">{{ spell.name }} <span class="nivel">{{ spell.level === 0 ? 'Truco' : 'Nivel ' + spell.level }}</span></span>
                 <span class="breve">{{ spell.shortDescription }}</span>
               </span>
             </label>
@@ -142,7 +143,9 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
     .conjuro:hover { border-color: color-mix(in srgb, var(--color-arcano) 55%, transparent); }
     .conjuro-nombre { font-weight: 700; }
     .etiquetas { display: flex; gap: 0.35rem; color: var(--color-ceniza); font-size: 0.85rem; }
-    .etiquetas span + span::before { content: '·'; margin-right: 0.35rem; }
+    .etiquetas > span + span::before { content: '·'; margin-right: 0.35rem; }
+    .nivel { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--color-hollin); background: var(--color-arcano); border-radius: 999px; padding: 0 0.5rem; margin-left: 0.15rem; }
+    .etiquetas > .nivel + span::before { content: none; }
     .descripcion { margin: 0.3rem 0 0.4rem; padding: 0 0.7rem; color: var(--color-neutral-300); line-height: 1.5; white-space: pre-line; }
     .vacio { color: var(--color-ceniza); margin: 0; }
     .cambiar { justify-self: start; }
