@@ -943,36 +943,37 @@ import {
               </div>
 
               <!-- Ranuras de Conjuro Dinámicas e Interactivas -->
-              <div *ngIf="getSpellSlotsList().length > 0" class="bg-neutral-900/45 border border-neutral-855 p-3.5 rounded-xl space-y-2.5 card-print text-left">
+              <div *ngIf="getSpellSlotsList().length > 0" class="bg-neutral-900/45 border border-arcano/30 p-3.5 rounded-xl space-y-2.5 card-print text-left">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy">Ranuras de Conjuro</span>
+                  <span class="text-base text-arcano font-bold font-fantasy">Espacios de conjuro</span>
                   
                   <button 
                     (click)="resetAllSpellSlots()"
-                    class="text-[6.5px] text-neutral-450 hover:text-neutral-200 border border-neutral-800 hover:border-neutral-700 bg-neutral-950/40 px-2 py-0.5 rounded transition cursor-pointer select-none no-print uppercase font-mono"
+                    class="text-xs text-neutral-300 hover:text-neutral-100 border border-neutral-700 hover:border-arcano/70 bg-neutral-950/40 px-2 py-1 rounded transition cursor-pointer select-none no-print"
                   >
-                    Restablecer
+                    Recuperar todos
                   </button>
                 </div>
                 
                 <div class="space-y-2">
                   <div *ngFor="let slotGroup of getSpellSlotsList()" class="flex justify-between items-center py-1 border-b border-neutral-900/40 last:border-0">
-                    <span class="text-[9.5px] font-fantasy text-neutral-350 uppercase tracking-wide font-bold">Nivel {{ slotGroup.level }}</span>
+                    <span class="text-sm font-fantasy text-neutral-200 font-bold">Nivel {{ slotGroup.level }}</span>
                     
                     <div class="flex gap-1.5">
                       <!-- Diamantes interactivos en pantalla -->
                       <button 
                         *ngFor="let i of getRange(slotGroup.max)"
                         (click)="toggleSpellSlot(slotGroup.level, i)"
-                        class="w-4 h-4 rounded border transition duration-150 flex items-center justify-center text-[9px] select-none cursor-pointer focus:outline-none no-print font-mono"
-                        [class.border-amber-600/70]="i >= getUsedSlotsForLevel(slotGroup.level)"
-                        [class.text-amber-500]="i >= getUsedSlotsForLevel(slotGroup.level)"
-                        [class.bg-amber-955/20]="i < getUsedSlotsForLevel(slotGroup.level)"
-                        [class.border-pergamino/80]="i < getUsedSlotsForLevel(slotGroup.level)"
-                        [class.text-pergamino]="i < getUsedSlotsForLevel(slotGroup.level)"
+                        class="w-6 h-6 rounded border transition duration-150 flex items-center justify-center text-xs select-none cursor-pointer no-print font-mono"
+                        [attr.aria-label]="(i < getUsedSlotsForLevel(slotGroup.level) ? 'Espacio de nivel ' + slotGroup.level + ' gastado: pulsa para recuperarlo' : 'Espacio de nivel ' + slotGroup.level + ' disponible: pulsa para gastarlo')"
+                        [class.border-arcano/80]="i >= getUsedSlotsForLevel(slotGroup.level)"
+                        [class.text-arcano]="i >= getUsedSlotsForLevel(slotGroup.level)"
+                        [class.bg-neutral-950/60]="i < getUsedSlotsForLevel(slotGroup.level)"
+                        [class.border-neutral-700]="i < getUsedSlotsForLevel(slotGroup.level)"
+                        [class.text-neutral-500]="i < getUsedSlotsForLevel(slotGroup.level)"
                         [class.font-bold]="i < getUsedSlotsForLevel(slotGroup.level)"
                       >
-                        {{ i < getUsedSlotsForLevel(slotGroup.level) ? '◆' : '◇' }}
+                        {{ i < getUsedSlotsForLevel(slotGroup.level) ? '◇' : '◆' }}
                       </button>
                       
                       <!-- Diamantes estáticos en impresión -->
