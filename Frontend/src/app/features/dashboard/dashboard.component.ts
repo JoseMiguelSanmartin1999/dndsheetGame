@@ -60,7 +60,7 @@ const CLASS_IMAGES: Record<string, string> = {
           <div class="ficha-acciones">
             <button type="button" class="btn-hierro principal" (click)="observeCharacter(char)">Abrir hoja</button>
             <button type="button" class="btn-hierro" (click)="editCharacter(char)">Editar</button>
-            <button type="button" class="btn-hierro peligro" (click)="deleteCharacter(char)" [attr.aria-label]="'Eliminar a ' + char.name" title="Eliminar">
+            <button type="button" class="btn-hierro btn-peligro" (click)="deleteCharacter(char)" [attr.aria-label]="'Eliminar a ' + char.name" title="Eliminar">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
@@ -129,12 +129,11 @@ const CLASS_IMAGES: Record<string, string> = {
     .ficha-pg { display: flex; justify-content: space-between; margin: 0.9rem 0 0.35rem; font-size: 0.95rem; color: var(--color-ceniza); }
     .ficha-pg strong { color: var(--color-pergamino); font-variant-numeric: tabular-nums; }
     .ficha-barra { height: 6px; border-radius: 99px; background: var(--color-yunque); overflow: hidden; }
-    .ficha-barra span { display: block; height: 100%; background: linear-gradient(90deg, #9c2a1c, #d9483a); }
+    .ficha-barra span { display: block; height: 100%; background: linear-gradient(90deg, #8f2336, var(--color-peligro)); }
 
     .ficha-acciones { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.25rem 1.1rem 1.1rem; }
     .ficha-acciones > * { flex: 1 1 auto; }
     .ficha-acciones .principal { flex: 1 1 100%; border-color: color-mix(in srgb, var(--color-brasa) 45%, transparent); }
-    .ficha-acciones .peligro:hover { border-color: #d9534a; color: #f6c7c1; background: color-mix(in srgb, #b3261e 18%, var(--color-yunque)); }
 
     .hueco {
       min-height: 14rem;
