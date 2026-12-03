@@ -26,6 +26,12 @@
   --color-escoria: #7a1e10;    /* inicio de la rampa de calor */
   --color-brasa: #e2672b;      /* acento */
   --color-incandescente: #f5b84b; /* final de la rampa de calor */
+  /* Contrapunto frío: solo para la magia (conjuros, espacios de conjuro). */
+  --color-arcano: #9a93e0;
+  --color-arcano-profundo: #4b3f8f; /* versión para papel */
+  /* Peligro: carmesí frío, separado del naranja de las acciones. */
+  --color-peligro: #c0394b;
+  --color-peligro-texto: #f4a9b5;
 
   /* Grises cálidos (hollín → pergamino) */
   --color-neutral-50: #f7f0e4;
@@ -145,7 +151,7 @@
     transition: border-color 0.15s, box-shadow 0.15s;
   }
   .campo input::placeholder {
-    color: var(--color-neutral-600);
+    color: #9d9182; /* 4.7:1 sobre los campos */
   }
   .campo input:focus {
     outline: none;
@@ -153,11 +159,11 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brasa) 22%, transparent);
   }
   .campo input.ng-invalid.ng-touched {
-    border-color: #d9534a;
+    border-color: var(--color-peligro);
   }
   .campo-error {
     font-size: 0.875rem;
-    color: #f0a39b;
+    color: var(--color-peligro-texto);
   }
   .campo-ayuda {
     font-size: 0.875rem;
@@ -172,14 +178,14 @@
     gap: 0.5rem;
     padding: 0.8rem 1.4rem;
     border-radius: 6px;
-    border: 1px solid color-mix(in srgb, var(--color-incandescente) 45%, transparent);
-    background: linear-gradient(180deg, var(--color-brasa) 0%, #b8461a 100%);
-    color: #fff7ea;
+    border: 1px solid color-mix(in srgb, var(--color-incandescente) 55%, transparent);
+    background: linear-gradient(180deg, #f07a3a 0%, var(--color-brasa) 100%);
+    color: var(--color-hollin);
     font-family: var(--font-serif);
     font-weight: 700;
     font-size: 1.1rem;
     letter-spacing: 0.01em;
-    box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 25%, transparent), 0 6px 18px -8px var(--color-brasa);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent), 0 6px 18px -8px var(--color-brasa);
     cursor: pointer;
     transition: filter 0.15s, transform 0.15s;
     text-decoration: none;
@@ -225,9 +231,20 @@
     border: 1px solid;
   }
   .aviso-error {
-    background: color-mix(in srgb, #b3261e 16%, var(--color-fragua));
-    border-color: color-mix(in srgb, #e5534b 45%, transparent);
-    color: #f6c7c1;
+    background: color-mix(in srgb, var(--color-peligro) 16%, var(--color-fragua));
+    border-color: color-mix(in srgb, var(--color-peligro) 60%, transparent);
+    color: var(--color-peligro-texto);
+  }
+  .aviso-arcano {
+    background: color-mix(in srgb, var(--color-arcano) 10%, var(--color-fragua));
+    border-color: color-mix(in srgb, var(--color-arcano) 45%, transparent);
+    color: var(--color-pergamino);
+  }
+  /* Acción destructiva: siempre con texto o icono, nunca solo el color. */
+  .btn-peligro:hover {
+    border-color: var(--color-peligro) !important;
+    color: var(--color-peligro-texto) !important;
+    background: color-mix(in srgb, var(--color-peligro) 18%, var(--color-yunque)) !important;
   }
   .aviso-ok {
     background: color-mix(in srgb, #3f7d4f 18%, var(--color-fragua));

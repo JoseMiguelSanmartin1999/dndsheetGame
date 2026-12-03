@@ -51,11 +51,11 @@ import {
           <div class="text-center">
             <span class="text-3xl">🛡️</span>
             <h3 class="text-pergamino font-fantasy uppercase tracking-widest text-sm font-bold mt-2">¡NUEVO NIVEL DISPONIBLE!</h3>
-            <p class="text-[9.5px] text-neutral-450 mt-1 uppercase">Subiendo al Nivel {{ (character?.level || 0) + 1 }}</p>
+            <p class="text-sm text-neutral-450 mt-1 uppercase">Subiendo al Nivel {{ (character?.level || 0) + 1 }}</p>
           </div>
 
           <div class="border-t border-neutral-900 pt-3 space-y-4">
-            <p class="text-[9.5px] text-neutral-350 text-center leading-relaxed font-sans">
+            <p class="text-sm text-neutral-350 text-center leading-relaxed font-sans">
               Elige cómo deseas incrementar tus Puntos de Golpe Máximos para este nivel. Tu Dado de Golpe es un <strong>d{{ getClassHitDie() }}</strong>.
             </p>
 
@@ -66,12 +66,12 @@ import {
                 class="bg-neutral-900/60 border border-neutral-850 hover:border-amber-600/60 hover:bg-yunque/20 p-4 rounded-xl text-center transition cursor-pointer select-none focus:outline-none flex flex-col justify-between"
               >
                 <div>
-                  <span class="text-[7.5px] text-neutral-500 uppercase block font-bold tracking-wider mb-1">Usar Promedio</span>
+                  <span class="text-xs text-neutral-500 uppercase block font-bold tracking-wider mb-1">Usar Promedio</span>
                   <span class="text-base font-mono font-bold text-neutral-250 block">
                     +{{ Math.max(1, Math.floor(getClassHitDie() / 2) + 1 + getFinalModifierValue('constitution')) + getLevelUpHpBonus() }} HP
                   </span>
                 </div>
-                <span class="text-[6.5px] text-neutral-500 uppercase mt-2.5 block">Valor Fijo</span>
+                <span class="text-xs text-neutral-500 uppercase mt-2.5 block">Valor Fijo</span>
               </button>
 
               <!-- Opción Tirar Dado -->
@@ -80,22 +80,22 @@ import {
                 class="bg-neutral-900/60 border border-neutral-850 hover:border-amber-600/60 hover:bg-yunque/20 p-4 rounded-xl text-center transition cursor-pointer select-none focus:outline-none flex flex-col justify-between"
               >
                 <div>
-                  <span class="text-[7.5px] text-neutral-500 uppercase block font-bold tracking-wider mb-1">Tirar d{{ getClassHitDie() }}</span>
+                  <span class="text-xs text-neutral-500 uppercase block font-bold tracking-wider mb-1">Tirar d{{ getClassHitDie() }}</span>
                   <span class="text-base font-mono font-bold text-amber-500 block">
                     Tirar Dado
                   </span>
                 </div>
-                <span class="text-[6.5px] text-neutral-500 uppercase mt-2.5 block">Suerte / Azar</span>
+                <span class="text-xs text-neutral-500 uppercase mt-2.5 block">Suerte / Azar</span>
               </button>
             </div>
 
             <!-- Mostrar resultado de tirada -->
             <div *ngIf="rolledHp !== null" class="mt-4 p-3 bg-neutral-950/40 border border-neutral-900 rounded-lg text-center animate-fade-in space-y-2">
               <div class="flex items-center justify-center gap-1.5 border-b border-neutral-900 pb-1.5">
-                <span class="text-neutral-500 text-[8px] uppercase">Resultado d{{ getClassHitDie() }}:</span>
+                <span class="text-neutral-500 text-[13px] uppercase">Resultado d{{ getClassHitDie() }}:</span>
                 <span class="text-amber-500 font-bold font-mono text-sm">{{ rolledHp }}</span>
               </div>
-              <p class="text-[9.5px] text-neutral-350 font-sans">
+              <p class="text-sm text-neutral-350 font-sans">
                 HP Obtenido: <strong>{{ rolledHp }}</strong> (dado) + <strong>{{ getFinalModifierValue('constitution') }}</strong> (CON)
                 <span *ngIf="getLevelUpHpBonus() > 0"> + <strong>{{ getLevelUpHpBonus() }}</strong> (bonos)</span>
                 = <strong class="text-pergamino text-xs font-mono">+{{ Math.max(1, rolledHp + getFinalModifierValue('constitution')) + getLevelUpHpBonus() }} HP</strong>
@@ -103,7 +103,7 @@ import {
               
               <button 
                 (click)="confirmRolledHp()"
-                class="w-full bg-pergamino/10 hover:bg-pergamino/20 text-pergamino border border-pergamino/20 hover:border-pergamino/50 text-[8px] font-bold py-2 rounded uppercase tracking-wider transition cursor-pointer select-none mt-2"
+                class="w-full bg-pergamino/10 hover:bg-pergamino/20 text-pergamino border border-pergamino/20 hover:border-pergamino/50 text-[13px] font-bold py-2 rounded uppercase tracking-wider transition cursor-pointer select-none mt-2"
               >
                 Aceptar Resultado
               </button>
@@ -120,14 +120,14 @@ import {
           <div class="flex items-center gap-3">
             <a 
               routerLink="/dashboard" 
-              class="bg-fragua hover:bg-yunque border border-neutral-800 text-neutral-350 hover:text-neutral-200 py-1.5 px-3.5 rounded-lg text-[10px] uppercase tracking-widest transition flex items-center gap-2 cursor-pointer font-fantasy"
+              class="bg-fragua hover:bg-yunque border border-neutral-800 text-neutral-350 hover:text-neutral-200 py-1.5 px-3.5 rounded-lg text-[15px] uppercase tracking-widest transition flex items-center gap-2 cursor-pointer font-fantasy"
             >
               <span>🏰</span> Volver
             </a>
             <a 
               [routerLink]="['/character-creator']"
               [queryParams]="{ edit: character.id }"
-              class="bg-amber-600/20 hover:bg-amber-600/40 border border-amber-600/40 text-amber-300 hover:text-amber-200 py-1.5 px-3.5 rounded-lg text-[10px] uppercase tracking-widest transition flex items-center gap-2 cursor-pointer font-fantasy"
+              class="bg-amber-600/20 hover:bg-amber-600/40 border border-amber-600/40 text-amber-300 hover:text-amber-200 py-1.5 px-3.5 rounded-lg text-[15px] uppercase tracking-widest transition flex items-center gap-2 cursor-pointer font-fantasy"
             >
               <span>⚙️</span> Editar Personaje
             </a>
@@ -135,7 +135,7 @@ import {
               <h2 class="font-fantasy text-pergamino text-xs uppercase tracking-widest font-extrabold flex items-center gap-2">
                 FORJA & LEYENDA
               </h2>
-              <p class="text-[8px] text-neutral-455 uppercase tracking-wide">Ficha de Aventurero Oficial</p>
+              <p class="text-[13px] text-neutral-455 uppercase tracking-wide">Ficha de Aventurero Oficial</p>
             </div>
           </div>
           
@@ -143,7 +143,7 @@ import {
           <div class="flex bg-neutral-900/60 p-1 border border-neutral-800 rounded-lg shrink-0 gap-1 overflow-x-auto max-w-full">
              <button 
                (click)="activeTab = 1"
-               class="px-4 py-1.5 rounded text-[10px] font-fantasy uppercase tracking-wider cursor-pointer transition select-none whitespace-nowrap"
+               class="px-4 py-1.5 rounded text-[15px] font-fantasy uppercase tracking-wider cursor-pointer transition select-none whitespace-nowrap"
                [class.bg-amber-600]="activeTab === 1"
                [class.text-white]="activeTab === 1"
                [class.text-neutral-400]="activeTab !== 1"
@@ -152,7 +152,7 @@ import {
              </button>
              <button 
                (click)="activeTab = 2"
-               class="px-4 py-1.5 rounded text-[10px] font-fantasy uppercase tracking-wider cursor-pointer transition select-none whitespace-nowrap"
+               class="px-4 py-1.5 rounded text-[15px] font-fantasy uppercase tracking-wider cursor-pointer transition select-none whitespace-nowrap"
                [class.bg-amber-600]="activeTab === 2"
                [class.text-white]="activeTab === 2"
                [class.text-neutral-400]="activeTab !== 2"
@@ -161,7 +161,7 @@ import {
              </button>
              <button 
                (click)="activeTab = 3"
-               class="px-4 py-1.5 rounded text-[10px] font-fantasy uppercase tracking-wider cursor-pointer transition select-none whitespace-nowrap"
+               class="px-4 py-1.5 rounded text-[15px] font-fantasy uppercase tracking-wider cursor-pointer transition select-none whitespace-nowrap"
                [class.bg-amber-600]="activeTab === 3"
                [class.text-white]="activeTab === 3"
                [class.text-neutral-400]="activeTab !== 3"
@@ -170,7 +170,7 @@ import {
              </button>
              <button 
                (click)="activeTab = 4"
-               class="px-4 py-1.5 rounded text-[10px] font-fantasy uppercase tracking-wider cursor-pointer transition select-none whitespace-nowrap"
+               class="px-4 py-1.5 rounded text-[15px] font-fantasy uppercase tracking-wider cursor-pointer transition select-none whitespace-nowrap"
                [class.bg-amber-600]="activeTab === 4"
                [class.text-white]="activeTab === 4"
                [class.text-neutral-400]="activeTab !== 4"
@@ -182,7 +182,7 @@ import {
           <button 
             (click)="downloadPdf()"
             title="Abre la vista de impresión. Elige «Guardar como PDF» como destino."
-            class="bg-gradient-to-r from-red-800 via-amber-600 to-red-800 hover:from-red-750 hover:to-amber-550 border border-red-500/25 text-white py-1.5 px-4 rounded-lg text-[10px] uppercase tracking-widest transition shadow-lg hover:shadow-[0_0_12px_rgba(239,68,68,0.2)] flex items-center gap-2 cursor-pointer font-fantasy"
+            class="bg-gradient-to-r from-red-800 via-amber-600 to-red-800 hover:from-red-750 hover:to-amber-550 border border-red-500/25 text-white py-1.5 px-4 rounded-lg text-[15px] uppercase tracking-widest transition shadow-lg hover:shadow-[0_0_12px_rgba(239,68,68,0.2)] flex items-center gap-2 cursor-pointer font-fantasy"
           >
             <span>📜</span> Descargar PDF
           </button>
@@ -190,27 +190,27 @@ import {
 
         <!-- Cabecera de impresión exclusiva (Ficha Principal) -->
         <div class="col-span-12 hidden print:flex justify-between items-center border-b border-neutral-800 pb-1 mb-2">
-          <span class="text-[9px] font-fantasy font-bold uppercase tracking-wider text-neutral-500">Hoja de Aventurero: {{ character.name }}</span>
-          <span class="text-[8px] font-fantasy font-bold uppercase tracking-wider text-pergamino">Ficha Principal (Nvl {{ character.level }})</span>
+          <span class="text-sm font-fantasy font-bold uppercase tracking-wider text-neutral-500">Hoja de Aventurero: {{ character.name }}</span>
+          <span class="text-[13px] font-fantasy font-bold uppercase tracking-wider text-pergamino">Ficha Principal (Nvl {{ character.level }})</span>
         </div>
 
         <!-- FILA SUPERIOR: INFORMACIÓN GENERAL -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-fragua border border-neutral-850 p-4 rounded-xl card-print">
           <div class="space-y-1">
-            <label class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy">Nombre del Aventurero</label>
+            <label class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy">Nombre del Aventurero</label>
             <div class="text-xs text-neutral-200 font-bold bg-neutral-900/80 border border-neutral-855 px-3 py-1.5 rounded truncate min-h-[30px] flex items-center">
               {{ character.name }}
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div class="space-y-1">
-              <label class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider font-fantasy">Clase</label>
+              <label class="text-sm text-neutral-450 uppercase font-bold tracking-wider font-fantasy">Clase</label>
               <div class="text-xs text-neutral-200 font-bold bg-neutral-900/80 border border-neutral-855 px-3 py-1.5 rounded truncate min-h-[30px] flex items-center uppercase tracking-wider">
                 {{ character.class }}
               </div>
             </div>
             <div class="space-y-1">
-              <label class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider font-fantasy">Subclase</label>
+              <label class="text-sm text-neutral-450 uppercase font-bold tracking-wider font-fantasy">Subclase</label>
               
               <!-- Si no es elegible para subclase (nivel < 3) -->
               <div *ngIf="character.level < 3" class="text-xs text-neutral-500 font-bold bg-neutral-900/80 border border-neutral-855 px-3 py-1.5 rounded truncate min-h-[30px] flex items-center">
@@ -235,20 +235,20 @@ import {
                 </select>
                 <!-- Icono de flechita para el select -->
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-pergamino">
-                  <span class="text-[7px]">▼</span>
+                  <span class="text-xs">▼</span>
                 </div>
               </div>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div class="space-y-1">
-              <label class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider font-fantasy">Origen / Raza</label>
+              <label class="text-sm text-neutral-455 uppercase font-bold tracking-wider font-fantasy">Origen / Raza</label>
               <div class="text-xs text-neutral-200 font-bold bg-neutral-900/80 border border-neutral-855 px-3 py-1.5 rounded truncate min-h-[30px] flex items-center">
                 {{ character.race }} {{ character.originLineage ? '(' + character.originLineage + ')' : '' }}
               </div>
             </div>
             <div class="space-y-1">
-              <label class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider font-fantasy">Trasfondo</label>
+              <label class="text-sm text-neutral-455 uppercase font-bold tracking-wider font-fantasy">Trasfondo</label>
               <div class="text-xs text-neutral-200 font-bold bg-neutral-900/80 border border-neutral-855 px-3 py-1.5 rounded truncate min-h-[30px] flex items-center">
                 {{ character.background }}
               </div>
@@ -256,7 +256,7 @@ import {
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div class="space-y-1 text-center font-fantasy">
-              <label class="text-[8px] text-neutral-455 uppercase font-bold tracking-wider font-fantasy">Nivel</label>
+              <label class="text-[13px] text-neutral-455 uppercase font-bold tracking-wider font-fantasy">Nivel</label>
               <div class="text-xs text-amber-400 font-bold bg-neutral-900/80 border border-pergamino/15 py-1 rounded min-h-[30px] flex items-center justify-between px-2.5 font-mono select-none">
                 <button (click)="decreaseLevel()" class="text-neutral-500 hover:text-red-500 font-bold px-1.5 cursor-pointer no-print focus:outline-none transition">−</button>
                 <span>{{ character.level }}</span>
@@ -265,7 +265,7 @@ import {
             </div>
             
             <!-- Alerta de Subclase Obligatoria para avanzar de nivel -->
-            <div *ngIf="subclassChoiceRequired" class="col-span-3 mt-2.5 p-2.5 bg-red-950/40 border border-red-500/40 rounded-xl text-left text-[8.5px] text-red-400 font-sans flex items-start gap-2 animate-fade-in no-print">
+            <div *ngIf="subclassChoiceRequired" class="col-span-3 mt-2.5 p-2.5 bg-red-950/40 border border-red-500/40 rounded-xl text-left text-[13px] text-red-400 font-sans flex items-start gap-2 animate-fade-in no-print">
               <span class="text-xs leading-none">⚠️</span>
               <div>
                 <strong class="block text-red-300 font-bold mb-0.5">¡Subclase Requerida!</strong>
@@ -273,7 +273,7 @@ import {
               </div>
             </div>
             <div class="space-y-1 text-center col-span-2">
-              <label class="text-[8px] text-neutral-455 uppercase font-bold tracking-wider font-fantasy">Experiencia</label>
+              <label class="text-[13px] text-neutral-455 uppercase font-bold tracking-wider font-fantasy">Experiencia</label>
               <div class="text-xs text-neutral-350 font-mono bg-neutral-900/80 border border-neutral-855 py-1 rounded min-h-[30px] flex items-center justify-center">
                 0 / 300
               </div>
@@ -285,12 +285,12 @@ import {
         <div class="grid grid-cols-3 md:grid-cols-6 gap-3 card-print">
           <div *ngFor="let attr of getAttributesArray(character)" 
                class="bg-gradient-to-b from-fragua to-hollin border border-neutral-850 hover:border-pergamino/35 rounded-xl p-3 flex flex-col items-center justify-center text-center transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_12px_rgba(234,220,194,0.08)] card-print relative overflow-hidden group">
-            <span class="text-[9px] font-bold text-neutral-450 uppercase tracking-widest font-fantasy">{{ attr.name }}</span>
+            <span class="text-sm font-bold text-neutral-450 uppercase tracking-widest font-fantasy">{{ attr.name }}</span>
             <span class="text-2xl font-bold font-serif text-neutral-100 my-1 font-fantasy">{{ attr.value }}</span>
             <div class="bg-yunque border border-neutral-800 text-pergamino font-mono font-bold text-xs px-2.5 py-0.5 rounded shadow-inner select-none card-print">
               {{ getModifier(attr.value) }}
             </div>
-            <span class="text-[7.5px] text-neutral-550 mt-1 uppercase tracking-wider font-mono">
+            <span class="text-xs text-neutral-550 mt-1 uppercase tracking-wider font-mono">
               Base: {{ getBaseStatValue(attr.keyLow) }} | Alloc: +{{ getBgStatsAllocationValue(attr.keyLow) }}
             </span>
           </div>
@@ -306,19 +306,19 @@ import {
             
             <!-- Salvaciones -->
             <div class="bg-neutral-900/30 border border-neutral-850 p-4 rounded-xl space-y-2 card-print">
-              <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Tiradas de Salvación</span>
-              <div class="grid grid-cols-3 gap-3 pt-1 text-[11px]">
+              <span class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Tiradas de Salvación</span>
+              <div class="grid grid-cols-3 gap-3 pt-1 text-base">
                 <div 
                   *ngFor="let attr of getAttributesArray(character)" 
                   class="flex items-center justify-between p-1.5 bg-fragua/40 rounded border border-neutral-900/30"
                 >
                   <div class="flex items-center gap-1.5">
-                    <span class="text-[9px]" [class.text-pergamino]="hasClassSavingThrowProficiency(attr.key)">
+                    <span class="text-sm" [class.text-pergamino]="hasClassSavingThrowProficiency(attr.key)">
                       {{ hasClassSavingThrowProficiency(attr.key) ? '●' : '○' }}
                     </span>
-                    <span class="text-neutral-350 font-fantasy text-[9px] uppercase tracking-wider">{{ attr.key }}</span>
+                    <span class="text-neutral-350 font-fantasy text-sm uppercase tracking-wider">{{ attr.key }}</span>
                   </div>
-                  <span class="font-mono text-[10px] font-bold text-pergamino">
+                  <span class="font-mono text-[15px] font-bold text-pergamino">
                     {{ getSavingThrowModifier(attr.key) }}
                   </span>
                 </div>
@@ -327,16 +327,16 @@ import {
 
             <!-- Habilidades -->
             <div class="bg-neutral-900/30 border border-neutral-855 p-4 rounded-xl space-y-2 card-print">
-              <span class="text-[9px] text-neutral-400 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Competencias de Habilidad</span>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-1 text-[11px] scroll-print">
+              <span class="text-sm text-neutral-400 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Competencias de Habilidad</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-1 text-base scroll-print">
                 
                 <!-- Atletismo -->
                 <div class="flex justify-between items-center py-0.5 border-b border-neutral-900/20">
                   <div class="flex items-center gap-1.5">
                     <span [class.text-pergamino]="hasSkillProficiency('Atletismo')">{{ hasSkillProficiency('Atletismo') ? '●' : '○' }}</span>
-                    <span class="text-neutral-300">Atletismo <span class="text-[8px] text-neutral-500">(Fue)</span></span>
+                    <span class="text-neutral-300">Atletismo <span class="text-[13px] text-neutral-500">(Fue)</span></span>
                   </div>
-                  <span class="font-mono text-pergamino text-[10px]">{{ getSkillModifier('strength', 'Atletismo') }}</span>
+                  <span class="font-mono text-pergamino text-[15px]">{{ getSkillModifier('strength', 'Atletismo') }}</span>
                 </div>
 
                 <!-- DES -->
@@ -350,9 +350,9 @@ import {
                 >
                   <div class="flex items-center gap-1.5">
                     <span [class.text-pergamino]="hasSkillProficiency(skill.name)">{{ hasSkillProficiency(skill.name) ? '●' : '○' }}</span>
-                    <span class="text-neutral-300">{{ skill.name }} <span class="text-[8px] text-neutral-500">(Des)</span></span>
+                    <span class="text-neutral-300">{{ skill.name }} <span class="text-[13px] text-neutral-500">(Des)</span></span>
                   </div>
-                  <span class="font-mono text-pergamino text-[10px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
+                  <span class="font-mono text-pergamino text-[15px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
                 </div>
 
                 <!-- INT -->
@@ -368,9 +368,9 @@ import {
                 >
                   <div class="flex items-center gap-1.5">
                     <span [class.text-pergamino]="hasSkillProficiency(skill.name)">{{ hasSkillProficiency(skill.name) ? '●' : '○' }}</span>
-                    <span class="text-neutral-300">{{ skill.name }} <span class="text-[8px] text-neutral-500">(Int)</span></span>
+                    <span class="text-neutral-300">{{ skill.name }} <span class="text-[13px] text-neutral-500">(Int)</span></span>
                   </div>
-                  <span class="font-mono text-pergamino text-[10px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
+                  <span class="font-mono text-pergamino text-[15px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
                 </div>
 
                 <!-- SAB -->
@@ -386,9 +386,9 @@ import {
                 >
                   <div class="flex items-center gap-1.5">
                     <span [class.text-pergamino]="hasSkillProficiency(skill.name)">{{ hasSkillProficiency(skill.name) ? '●' : '○' }}</span>
-                    <span class="text-neutral-300">{{ skill.name }} <span class="text-[8px] text-neutral-500">(Sab)</span></span>
+                    <span class="text-neutral-300">{{ skill.name }} <span class="text-[13px] text-neutral-500">(Sab)</span></span>
                   </div>
-                  <span class="font-mono text-pergamino text-[10px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
+                  <span class="font-mono text-pergamino text-[15px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
                 </div>
 
                 <!-- CAR -->
@@ -403,9 +403,9 @@ import {
                 >
                   <div class="flex items-center gap-1.5">
                     <span [class.text-pergamino]="hasSkillProficiency(skill.name)">{{ hasSkillProficiency(skill.name) ? '●' : '○' }}</span>
-                    <span class="text-neutral-300">{{ skill.name }} <span class="text-[8px] text-neutral-500">(Car)</span></span>
+                    <span class="text-neutral-300">{{ skill.name }} <span class="text-[13px] text-neutral-500">(Car)</span></span>
                   </div>
-                  <span class="font-mono text-pergamino text-[10px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
+                  <span class="font-mono text-pergamino text-[15px]">{{ getSkillModifier(skill.attr, skill.name) }}</span>
                 </div>
 
               </div>
@@ -423,31 +423,31 @@ import {
                 
                 <!-- CA Armadura -->
                 <div class="bg-fragua border border-neutral-850 p-2 rounded-xl text-center relative overflow-hidden flex flex-col justify-between items-center card-print shadow-sm">
-                  <span class="text-[7.5px] text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">CA Armadura</span>
+                  <span class="text-xs text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">CA Armadura</span>
                   <span class="text-xl font-black font-mono text-pergamino my-1 block">
                     {{ getCalculatedArmorClass() }}
                   </span>
-                  <span class="text-[7px] text-neutral-550 font-mono block truncate">
+                  <span class="text-xs text-neutral-550 font-mono block truncate">
                     {{ getArmorClassFormula() }}
                   </span>
                 </div>
 
                 <!-- Iniciativa -->
                 <div class="bg-fragua border border-neutral-850 p-2 rounded-xl text-center relative overflow-hidden flex flex-col justify-between items-center card-print shadow-sm">
-                  <span class="text-[7.5px] text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">Iniciativa</span>
+                  <span class="text-xs text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">Iniciativa</span>
                   <span class="text-xl font-black font-mono text-pergamino my-1 block">
                     {{ getFinalModifier('dexterity') }}
                   </span>
-                  <span class="text-[7px] text-neutral-550 font-mono block">(Mod Des)</span>
+                  <span class="text-xs text-neutral-550 font-mono block">(Mod Des)</span>
                 </div>
 
                 <!-- Velocidad -->
                 <div class="bg-fragua border border-neutral-850 p-2 rounded-xl text-center relative overflow-hidden flex flex-col justify-between items-center card-print shadow-sm">
-                  <span class="text-[7.5px] text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">Velocidad</span>
+                  <span class="text-xs text-neutral-500 uppercase font-bold tracking-wider block font-fantasy">Velocidad</span>
                   <span class="text-base font-black text-amber-500 my-1 block font-mono">
                     {{ getOriginData(character.race).speed }}
                   </span>
-                  <span class="text-[7px] text-neutral-550 font-mono block">Pies</span>
+                  <span class="text-xs text-neutral-550 font-mono block">Pies</span>
                 </div>
 
                 <!-- Inspiración Heroica -->
@@ -458,7 +458,7 @@ import {
                   class="bg-fragua border p-2 rounded-xl text-center relative overflow-hidden flex flex-col justify-between items-center cursor-pointer transition-all duration-300 card-print group hover:scale-[1.02] shadow-sm select-none"
                   [ngClass]="hasHeroicInspiration() ? 'border-amber-500/80 shadow-[0_0_15px_rgba(234,220,194,0.3)] bg-gradient-to-b from-yunque to-fragua' : 'border-neutral-850 hover:border-neutral-750'"
                 >
-                  <span class="text-[7.5px] uppercase font-bold tracking-wider block font-fantasy" [ngClass]="hasHeroicInspiration() ? 'text-amber-400' : 'text-neutral-500'">
+                  <span class="text-xs uppercase font-bold tracking-wider block font-fantasy" [ngClass]="hasHeroicInspiration() ? 'text-amber-400' : 'text-neutral-500'">
                     Inspiración
                   </span>
                   
@@ -472,7 +472,7 @@ import {
                   </div>
 
                   <span 
-                    class="text-[7px] font-bold font-mono uppercase tracking-wider block px-1.5 py-0.5 rounded"
+                    class="text-xs font-bold font-mono uppercase tracking-wider block px-1.5 py-0.5 rounded"
                     [ngClass]="hasHeroicInspiration() ? 'bg-amber-500/25 text-amber-300 border border-amber-500/50 shadow-sm' : 'text-neutral-600 bg-neutral-900/60'"
                   >
                     {{ hasHeroicInspiration() ? 'Disponible' : 'Sin Usar' }}
@@ -488,9 +488,9 @@ import {
                 <div class="flex justify-between items-center border-b border-neutral-850/80 pb-1.5">
                   <div class="flex items-center gap-1.5">
                     <span class="text-xs select-none">❤️</span>
-                    <span class="text-[8.5px] text-pergamino font-bold uppercase tracking-wider font-fantasy">Puntos de Golpe (PG)</span>
+                    <span class="text-[13px] text-pergamino font-bold uppercase tracking-wider font-fantasy">Puntos de Golpe (PG)</span>
                   </div>
-                  <span class="text-[8px] text-neutral-400 font-mono">
+                  <span class="text-[13px] text-neutral-400 font-mono">
                     Nivel {{ character.level }} • Máx Cap: <strong class="text-amber-400 font-bold">{{ getMaxHp() }} HP</strong>
                   </span>
                 </div>
@@ -508,7 +508,7 @@ import {
                     <button 
                       (click)="restFullHeal()"
                       title="Descanso Largo: Restaurar Salud Completa al límite de tu nivel"
-                      class="no-print bg-emerald-955/40 hover:bg-emerald-900/50 border border-emerald-600/50 text-emerald-300 px-2 py-1 rounded text-[8px] font-bold uppercase tracking-wide transition cursor-pointer flex items-center gap-1 shadow-sm"
+                      class="no-print bg-emerald-955/40 hover:bg-emerald-900/50 border border-emerald-600/50 text-emerald-300 px-2 py-1 rounded text-[13px] font-bold uppercase tracking-wide transition cursor-pointer flex items-center gap-1 shadow-sm"
                     >
                       <span>💊</span> Rest. Total
                     </button>
@@ -526,7 +526,7 @@ import {
 
                 <!-- Controles Simplificados de HP (+ / - con Cantidad) -->
                 <div class="pt-2 border-t border-neutral-850/80 flex items-center justify-between gap-2 no-print">
-                  <span class="text-[8px] text-pergamino font-bold uppercase tracking-wider font-fantasy">Ajustar HP:</span>
+                  <span class="text-[13px] text-pergamino font-bold uppercase tracking-wider font-fantasy">Ajustar HP:</span>
                   
                   <div class="flex items-center gap-1.5 bg-hollin border border-neutral-800 p-1 rounded-lg">
                     <!-- Botón Restar / Daño (-) -->
@@ -559,7 +559,7 @@ import {
                 </div>
 
                 <!-- Info de Dados de Golpe y Constitución -->
-                <div class="pt-1.5 border-t border-neutral-850/80 flex justify-between items-center text-[7.5px] text-neutral-450 font-mono">
+                <div class="pt-1.5 border-t border-neutral-850/80 flex justify-between items-center text-xs text-neutral-450 font-mono">
                   <span>Dados Golpe: <strong class="text-amber-400 font-bold">{{ character.level }}d{{ getClassData(character.class).hitDie }}</strong></span>
                   <span>Mod Con: <strong class="text-neutral-300 font-bold">{{ getFinalModifier('constitution') }}</strong></span>
                 </div>
@@ -570,13 +570,13 @@ import {
             <!-- Capacidad de Carga y Tamaño -->
             <div class="bg-neutral-900/30 border border-neutral-855 p-3 rounded-xl space-y-2 text-left card-print">
               <div class="flex justify-between items-center border-b border-neutral-900 pb-1">
-                <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy">Carga y Tamaño de Criatura</span>
-                <span class="text-[8px] text-neutral-550 uppercase tracking-wider font-mono">Categoría: {{ character.sizeClass }} ({{ getSizeLetter(character.sizeClass) }})</span>
+                <span class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy">Carga y Tamaño de Criatura</span>
+                <span class="text-[13px] text-neutral-550 uppercase tracking-wider font-mono">Categoría: {{ character.sizeClass }} ({{ getSizeLetter(character.sizeClass) }})</span>
               </div>
 
-              <div class="grid grid-cols-2 gap-3 text-[10px]">
+              <div class="grid grid-cols-2 gap-3 text-[15px]">
                 <div class="bg-fragua border border-neutral-855 p-2 rounded card-print">
-                  <span class="text-[7.5px] text-neutral-500 uppercase font-bold tracking-wider block">Carga Máxima</span>
+                  <span class="text-xs text-neutral-500 uppercase font-bold tracking-wider block">Carga Máxima</span>
                   <span class="font-mono font-bold text-neutral-300 block">
                     {{ getCarryingCapacity(character.stats.strength, character.sizeClass, character.race).maxKg }} kg / 
                     {{ getCarryingCapacity(character.stats.strength, character.sizeClass, character.race).maxLb }} lb
@@ -584,7 +584,7 @@ import {
                 </div>
 
                 <div class="bg-fragua border border-neutral-855 p-2 rounded card-print">
-                  <span class="text-[7.5px] text-neutral-500 uppercase font-bold tracking-wider block">Arrastrar/Levantar/Empujar</span>
+                  <span class="text-xs text-neutral-500 uppercase font-bold tracking-wider block">Arrastrar/Levantar/Empujar</span>
                   <span class="font-mono font-bold text-neutral-300 block">
                     {{ getCarryingCapacity(character.stats.strength, character.sizeClass, character.race).dragKg }} kg / 
                     {{ getCarryingCapacity(character.stats.strength, character.sizeClass, character.race).dragLb }} lb
@@ -599,115 +599,115 @@ import {
               <div class="bg-neutral-900/40 border border-pergamino/15 p-3.5 rounded-xl space-y-2 card-print flex flex-col justify-between">
                 <div class="space-y-2 w-full">
                   <div class="flex items-center justify-between border-b border-neutral-900 pb-1 mb-1">
-                    <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy">Rasgos de {{ getClassData(character.class).name }}</span>
+                    <span class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy">Rasgos de {{ getClassData(character.class).name }}</span>
                   </div>
                   
                   <!-- Contenedor general para clases que tienen rasgos (Bárbaro, Hechicero, Guerrero, Monje, Paladín y Pícaro) -->
                   <div *ngIf="isBarbarian() || isSorcerer() || isFighter() || isMonk() || isPaladin() || isRogue()" class="space-y-2">
                     
                     <!-- Estadísticas Rápidas: Bárbaro -->
-                    <div *ngIf="isBarbarian()" class="bg-fragua border border-neutral-855 p-2 rounded text-[8.5px] grid grid-cols-3 gap-1.5 text-center font-mono">
+                    <div *ngIf="isBarbarian()" class="bg-fragua border border-neutral-855 p-2 rounded text-[13px] grid grid-cols-3 gap-1.5 text-center font-mono">
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Furias</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getBarbarianRagesCount(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Furias</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getBarbarianRagesCount(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Daño Furia</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getBarbarianRageDamage(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Daño Furia</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getBarbarianRageDamage(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Maestrías</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getBarbarianWeaponMasteries(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Maestrías</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getBarbarianWeaponMasteries(character.level) }}</span>
                       </div>
                     </div>
 
                     <!-- Estadísticas Rápidas: Hechicero -->
-                    <div *ngIf="isSorcerer()" class="bg-fragua border border-neutral-855 p-2 rounded text-[8.5px] grid grid-cols-2 gap-1.5 text-center font-mono">
+                    <div *ngIf="isSorcerer()" class="bg-fragua border border-neutral-855 p-2 rounded text-[13px] grid grid-cols-2 gap-1.5 text-center font-mono">
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Puntos Hechicería</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getSorcererPoints(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Puntos Hechicería</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getSorcererPoints(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Metamagias</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ character.sorcererMetamagic?.length || 0 }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Metamagias</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ character.sorcererMetamagic?.length || 0 }}</span>
                       </div>
                     </div>
 
                     <!-- Estadísticas Rápidas: Monje (D&D 2024) -->
-                    <div *ngIf="isMonk()" class="bg-fragua border border-neutral-855 p-2 rounded text-[8.5px] grid grid-cols-4 gap-1 gap-y-1.5 text-center font-mono">
+                    <div *ngIf="isMonk()" class="bg-fragua border border-neutral-855 p-2 rounded text-[13px] grid grid-cols-4 gap-1 gap-y-1.5 text-center font-mono">
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Concentración</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getMonkFocusPoints(character.level) - monkFocusSpent }} / {{ getMonkFocusPoints(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Concentración</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getMonkFocusPoints(character.level) - monkFocusSpent }} / {{ getMonkFocusPoints(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Artes M.</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getMonkMartialArtsDie(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Artes M.</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getMonkMartialArtsDie(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Mov. Extra</span>
-                        <span class="text-pergamino font-bold font-serif text-[8.5px]">{{ getMonkUnarmoredMovement(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Mov. Extra</span>
+                        <span class="text-pergamino font-bold font-serif text-[13px]">{{ getMonkUnarmoredMovement(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">CD Salva</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getMonkFocusSaveDC() }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">CD Salva</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getMonkFocusSaveDC() }}</span>
                       </div>
                     </div>
 
                     <!-- Estadísticas Rápidas: Paladín (D&D 2024) -->
-                    <div *ngIf="isPaladin()" class="bg-fragua border border-neutral-855 p-2 rounded text-[8.5px] grid grid-cols-4 gap-1 gap-y-1.5 text-center font-mono">
+                    <div *ngIf="isPaladin()" class="bg-fragua border border-neutral-855 p-2 rounded text-[13px] grid grid-cols-4 gap-1 gap-y-1.5 text-center font-mono">
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Reserva Cura</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getPaladinLayOnHandsMax(character.level) - paladinLayOnHandsSpent }} / {{ getPaladinLayOnHandsMax(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Reserva Cura</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getPaladinLayOnHandsMax(character.level) - paladinLayOnHandsSpent }} / {{ getPaladinLayOnHandsMax(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Canalizar D.</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getPaladinChannelDivinityMax(character.level) - paladinChannelDivinitySpent }} / {{ getPaladinChannelDivinityMax(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Canalizar D.</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getPaladinChannelDivinityMax(character.level) - paladinChannelDivinitySpent }} / {{ getPaladinChannelDivinityMax(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Bono Aura</span>
-                        <span class="text-pergamino font-bold font-serif text-[9px]">{{ getPaladinAuraSaveBonus() }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Bono Aura</span>
+                        <span class="text-pergamino font-bold font-serif text-sm">{{ getPaladinAuraSaveBonus() }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Conj. Prep.</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getPaladinPreparedSpellsCount(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Conj. Prep.</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getPaladinPreparedSpellsCount(character.level) }}</span>
                       </div>
                     </div>
 
                     <!-- Estadísticas Rápidas: Pícaro (D&D 2024) -->
-                    <div *ngIf="isRogue()" class="bg-fragua border border-neutral-855 p-2 rounded text-[8.5px] grid grid-cols-4 gap-1 gap-y-1.5 text-center font-mono">
+                    <div *ngIf="isRogue()" class="bg-fragua border border-neutral-855 p-2 rounded text-[13px] grid grid-cols-4 gap-1 gap-y-1.5 text-center font-mono">
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Atq Furtivo</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getRogueSneakAttackDice(character.level) }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Atq Furtivo</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getRogueSneakAttackDice(character.level) }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">CD Golp. Ast.</span>
-                        <span class="text-pergamino font-bold font-serif text-[10px]">{{ getRogueCunningStrikeDC() }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">CD Golp. Ast.</span>
+                        <span class="text-pergamino font-bold font-serif text-[15px]">{{ getRogueCunningStrikeDC() }}</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Acc. Astuta</span>
-                        <span class="text-pergamino font-bold font-serif text-[8.5px]">Nvl 2</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Acc. Astuta</span>
+                        <span class="text-pergamino font-bold font-serif text-[13px]">Nvl 2</span>
                       </div>
                       <div>
-                        <span class="text-neutral-500 block text-[6.5px] uppercase">Talentos F.</span>
-                        <span class="text-pergamino font-bold font-serif text-[8.5px]">{{ character.level >= 7 ? 'Mín. 10' : 'Nvl 7' }}</span>
+                        <span class="text-neutral-500 block text-xs uppercase">Talentos F.</span>
+                        <span class="text-pergamino font-bold font-serif text-[13px]">{{ character.level >= 7 ? 'Mín. 10' : 'Nvl 7' }}</span>
                       </div>
                     </div>
 
                     <!-- Panel Interactivo de Concentración y Acciones de Monje -->
-                    <div *ngIf="isMonk()" class="space-y-2 mt-2 p-2.5 border border-pergamino/20 rounded-xl bg-neutral-950/20 text-left text-[8.5px] no-print">
+                    <div *ngIf="isMonk()" class="space-y-2 mt-2 p-2.5 border border-pergamino/20 rounded-xl bg-neutral-950/20 text-left text-[13px] no-print">
                       <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5">
-                        <span class="text-[8px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🥊 Reserva de Concentración</span>
+                        <span class="text-[13px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🥊 Reserva de Concentración</span>
                         <div class="flex items-center gap-1 font-mono">
-                          <button (click)="spendMonkFocus(1)" class="px-1.5 py-0.5 bg-neutral-800 hover:bg-neutral-700 text-red-400 font-bold rounded cursor-pointer transition text-[7.5px]">-1 Pt</button>
-                          <button (click)="restMonkFocus()" class="px-2 py-0.5 bg-pergamino/20 hover:bg-pergamino/30 text-pergamino font-bold rounded cursor-pointer transition text-[7.5px]">Descansar</button>
+                          <button (click)="spendMonkFocus(1)" class="px-1.5 py-0.5 bg-neutral-800 hover:bg-neutral-700 text-red-400 font-bold rounded cursor-pointer transition text-xs">-1 Pt</button>
+                          <button (click)="restMonkFocus()" class="px-2 py-0.5 bg-pergamino/20 hover:bg-pergamino/30 text-pergamino font-bold rounded cursor-pointer transition text-xs">Descansar</button>
                         </div>
                       </div>
 
                       <div class="grid grid-cols-2 gap-1.5 pt-1">
-                        <button (click)="rollUncannyMetabolism()" class="bg-amber-900/30 hover:bg-amber-800/40 border border-amber-600/30 text-amber-300 p-1.5 rounded text-center transition cursor-pointer text-[7.5px] font-bold">
+                        <button (click)="rollUncannyMetabolism()" class="bg-amber-900/30 hover:bg-amber-800/40 border border-amber-600/30 text-amber-300 p-1.5 rounded text-center transition cursor-pointer text-xs font-bold">
                           ⚡ Metabolismo Asombroso
                         </button>
-                        <button (click)="rollDeflectAttacks()" class="bg-neutral-800 hover:bg-neutral-750 border border-neutral-700 text-neutral-200 p-1.5 rounded text-center transition cursor-pointer text-[7.5px] font-bold">
+                        <button (click)="rollDeflectAttacks()" class="bg-neutral-800 hover:bg-neutral-750 border border-neutral-700 text-neutral-200 p-1.5 rounded text-center transition cursor-pointer text-xs font-bold">
                           🛡️ Desviar Ataques
                         </button>
                       </div>
@@ -725,31 +725,31 @@ import {
                     </div>
 
                     <!-- Panel Interactivo de Imponer las Manos y Canalizar Divinidad de Paladín -->
-                    <div *ngIf="isPaladin()" class="space-y-2 mt-2 p-2.5 border border-pergamino/20 rounded-xl bg-neutral-950/20 text-left text-[8.5px] no-print">
+                    <div *ngIf="isPaladin()" class="space-y-2 mt-2 p-2.5 border border-pergamino/20 rounded-xl bg-neutral-950/20 text-left text-[13px] no-print">
                       <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5">
-                        <span class="text-[8px] text-pergamino uppercase font-bold tracking-wider font-fantasy">✨ Imponer las Manos</span>
+                        <span class="text-[13px] text-pergamino uppercase font-bold tracking-wider font-fantasy">✨ Imponer las Manos</span>
                         <div class="flex items-center gap-1 font-mono">
-                          <button (click)="spendLayOnHands(5)" class="px-1.5 py-0.5 bg-neutral-800 hover:bg-neutral-700 text-amber-400 font-bold rounded cursor-pointer transition text-[7.5px]">-5 HP</button>
-                          <button (click)="restLayOnHands()" class="px-2 py-0.5 bg-pergamino/20 hover:bg-pergamino/30 text-pergamino font-bold rounded cursor-pointer transition text-[7.5px]">Restablecer</button>
+                          <button (click)="spendLayOnHands(5)" class="px-1.5 py-0.5 bg-neutral-800 hover:bg-neutral-700 text-amber-400 font-bold rounded cursor-pointer transition text-xs">-5 HP</button>
+                          <button (click)="restLayOnHands()" class="px-2 py-0.5 bg-pergamino/20 hover:bg-pergamino/30 text-pergamino font-bold rounded cursor-pointer transition text-xs">Restablecer</button>
                         </div>
                       </div>
 
                       <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5 pt-1">
-                        <span class="text-[8px] text-pergamino uppercase font-bold tracking-wider font-fantasy">☀️ Canalizar Divinidad</span>
+                        <span class="text-[13px] text-pergamino uppercase font-bold tracking-wider font-fantasy">☀️ Canalizar Divinidad</span>
                         <div class="flex items-center gap-1 font-mono">
-                          <button (click)="spendChannelDivinity(1)" [disabled]="character.level < 3" class="px-1.5 py-0.5 bg-neutral-800 hover:bg-neutral-700 text-amber-400 font-bold rounded cursor-pointer transition text-[7.5px] disabled:opacity-50">-1 Uso</button>
-                          <button (click)="restChannelDivinity()" [disabled]="character.level < 3" class="px-2 py-0.5 bg-pergamino/20 hover:bg-pergamino/30 text-pergamino font-bold rounded cursor-pointer transition text-[7.5px] disabled:opacity-50">Restablecer</button>
+                          <button (click)="spendChannelDivinity(1)" [disabled]="character.level < 3" class="px-1.5 py-0.5 bg-neutral-800 hover:bg-neutral-700 text-amber-400 font-bold rounded cursor-pointer transition text-xs disabled:opacity-50">-1 Uso</button>
+                          <button (click)="restChannelDivinity()" [disabled]="character.level < 3" class="px-2 py-0.5 bg-pergamino/20 hover:bg-pergamino/30 text-pergamino font-bold rounded cursor-pointer transition text-xs disabled:opacity-50">Restablecer</button>
                         </div>
                       </div>
 
                       <div class="grid grid-cols-2 gap-1.5 pt-1 font-mono">
-                        <button (click)="toggleSmiteFreeUse()" class="p-1.5 rounded text-center transition cursor-pointer text-[7.5px] font-bold border"
+                        <button (click)="toggleSmiteFreeUse()" class="p-1.5 rounded text-center transition cursor-pointer text-xs font-bold border"
                           [class.bg-emerald-950/40]="!paladinSmiteFreeUsed" [class.border-emerald-600/40]="!paladinSmiteFreeUsed" [class.text-emerald-300]="!paladinSmiteFreeUsed"
                           [class.bg-neutral-900]="paladinSmiteFreeUsed" [class.border-neutral-800]="paladinSmiteFreeUsed" [class.text-neutral-500]="paladinSmiteFreeUsed">
                           ⚔️ Castigo Gratis: {{ paladinSmiteFreeUsed ? 'Usado' : 'Disponible' }}
                         </button>
 
-                        <button (click)="toggleSteedFreeUse()" [disabled]="character.level < 5" class="p-1.5 rounded text-center transition cursor-pointer text-[7.5px] font-bold border disabled:opacity-50"
+                        <button (click)="toggleSteedFreeUse()" [disabled]="character.level < 5" class="p-1.5 rounded text-center transition cursor-pointer text-xs font-bold border disabled:opacity-50"
                           [class.bg-amber-950/40]="!paladinSteedFreeUsed" [class.border-amber-600/40]="!paladinSteedFreeUsed" [class.text-amber-300]="!paladinSteedFreeUsed"
                           [class.bg-neutral-900]="paladinSteedFreeUsed" [class.border-neutral-800]="paladinSteedFreeUsed" [class.text-neutral-500]="paladinSteedFreeUsed">
                           🐴 Corcel Fiel Gratis: {{ paladinSteedFreeUsed ? 'Usado' : 'Disponible' }}
@@ -758,11 +758,11 @@ import {
                     </div>
 
                     <!-- Panel Interactivo de Maniobras de Pícaro (D&D 2024) -->
-                    <div *ngIf="isRogue()" class="space-y-2 mt-2 p-2.5 border border-pergamino/20 rounded-xl bg-neutral-950/20 text-left text-[8.5px] no-print">
+                    <div *ngIf="isRogue()" class="space-y-2 mt-2 p-2.5 border border-pergamino/20 rounded-xl bg-neutral-950/20 text-left text-[13px] no-print">
                       <div class="flex justify-between items-center border-b border-neutral-900 pb-1.5">
-                        <span class="text-[8px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🗡️ Puntería Certera (Nvl 3)</span>
+                        <span class="text-[13px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🗡️ Puntería Certera (Nvl 3)</span>
                         <button (click)="toggleSteadyAim()" [disabled]="character.level < 3"
-                          class="px-2 py-0.5 rounded font-mono text-[7.5px] font-bold transition cursor-pointer border disabled:opacity-50"
+                          class="px-2 py-0.5 rounded font-mono text-xs font-bold transition cursor-pointer border disabled:opacity-50"
                           [class.bg-amber-955/40]="rogueSteadyAimActive" [class.border-amber-600/40]="rogueSteadyAimActive" [class.text-amber-300]="rogueSteadyAimActive"
                           [class.bg-neutral-900]="!rogueSteadyAimActive" [class.border-neutral-800]="!rogueSteadyAimActive" [class.text-neutral-450]="!rogueSteadyAimActive">
                           {{ rogueSteadyAimActive ? '🎯 Ventaja Activa' : 'Activar Puntería' }}
@@ -770,8 +770,8 @@ import {
                       </div>
 
                       <div *ngIf="character.level >= 5" class="space-y-1 pt-1">
-                        <span class="text-[7.5px] text-neutral-400 font-bold block uppercase font-mono">Efectos de Golpe Astuto (Restan dados de Furtivo):</span>
-                        <div class="grid grid-cols-2 gap-1 text-[7px] text-neutral-300 font-mono">
+                        <span class="text-xs text-neutral-400 font-bold block uppercase font-mono">Efectos de Golpe Astuto (Restan dados de Furtivo):</span>
+                        <div class="grid grid-cols-2 gap-1 text-xs text-neutral-300 font-mono">
                           <span class="bg-neutral-900/60 border border-neutral-850 p-1 rounded">🏃 Retirada (-1d6)</span>
                           <span class="bg-neutral-900/60 border border-neutral-850 p-1 rounded">🦶 Tropiezo (-1d6, CD {{ getRogueCunningStrikeDC() }})</span>
                           <span class="bg-neutral-900/60 border border-neutral-850 p-1 rounded">🧪 Veneno (-1d6, CD {{ getRogueCunningStrikeDC() }})</span>
@@ -782,9 +782,9 @@ import {
                       </div>
 
                       <div *ngIf="character.level >= 20" class="pt-1 border-t border-neutral-900 flex justify-between items-center">
-                        <span class="text-[7.5px] text-amber-400 font-bold uppercase font-mono">🎲 Golpe de Suerte (Nvl 20)</span>
+                        <span class="text-xs text-amber-400 font-bold uppercase font-mono">🎲 Golpe de Suerte (Nvl 20)</span>
                         <button (click)="toggleStrokeOfLuck()"
-                          class="px-2 py-0.5 rounded font-mono text-[7.5px] font-bold transition cursor-pointer border"
+                          class="px-2 py-0.5 rounded font-mono text-xs font-bold transition cursor-pointer border"
                           [class.bg-emerald-955/40]="!rogueStrokeOfLuckUsed" [class.border-emerald-600/40]="!rogueStrokeOfLuckUsed" [class.text-emerald-300]="!rogueStrokeOfLuckUsed"
                           [class.bg-neutral-900]="rogueStrokeOfLuckUsed" [class.border-neutral-800]="rogueStrokeOfLuckUsed" [class.text-neutral-500]="rogueStrokeOfLuckUsed">
                           {{ rogueStrokeOfLuckUsed ? 'Usado' : 'd20 -> 20' }}
@@ -799,18 +799,18 @@ import {
                         (click)="viewFeatureInGlosary(feature)"
                         class="px-2.5 py-1.5 bg-fragua/50 border border-neutral-850 hover:border-amber-600/40 rounded flex justify-between items-center cursor-pointer hover:bg-hollin/40 transition group"
                       >
-                        <span class="font-fantasy text-neutral-200 group-hover:text-amber-500 uppercase text-[8px] font-bold tracking-wide">{{ feature }}</span>
-                        <span class="text-[7px] text-pergamino flex items-center gap-1 group-hover:text-amber-500">📖 Leer Rasgo</span>
+                        <span class="font-fantasy text-neutral-200 group-hover:text-amber-500 uppercase text-[13px] font-bold tracking-wide">{{ feature }}</span>
+                        <span class="text-xs text-pergamino flex items-center gap-1 group-hover:text-amber-500">📖 Leer Rasgo</span>
                       </div>
                     </div>
 
                     <!-- Metamagias elegidas (Solo Hechicero) -->
                     <div *ngIf="isSorcerer() && character.sorcererMetamagic && character.sorcererMetamagic.length > 0" class="space-y-1.5 mt-2">
-                      <span class="text-[7.5px] text-neutral-450 uppercase font-bold tracking-widest block border-t border-neutral-900 pt-1.5">Metamagias Seleccionadas</span>
+                      <span class="text-xs text-neutral-450 uppercase font-bold tracking-widest block border-t border-neutral-900 pt-1.5">Metamagias Seleccionadas</span>
                       <div class="grid grid-cols-1 gap-1">
                         <div *ngFor="let meta of character.sorcererMetamagic" class="border border-neutral-850 rounded bg-fragua/20 p-2 text-left">
-                          <span class="font-fantasy text-pergamino uppercase text-[8px] font-bold block">{{ meta }}</span>
-                          <span class="text-neutral-400 text-[7.5px] leading-normal font-sans block">{{ getMetamagicDescription(meta) }}</span>
+                          <span class="font-fantasy text-pergamino uppercase text-[13px] font-bold block">{{ meta }}</span>
+                          <span class="text-neutral-400 text-xs leading-normal font-sans block">{{ getMetamagicDescription(meta) }}</span>
                         </div>
                       </div>
                     </div>
@@ -818,17 +818,17 @@ import {
                     <!-- Simulador de Sobrecarga de Magia Salvaje (Solo Hechicero) -->
                     <div *ngIf="isSorcerer() && character.subclass && character.subclass.toLowerCase().includes('salvaje')" class="space-y-2 mt-3 p-3 border border-pergamino/20 rounded-xl bg-neutral-950/20 text-left">
                       <div class="flex justify-between items-center">
-                        <span class="text-[8px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🎲 Sobrecarga de Magia Salvaje (1d100)</span>
-                        <button (click)="rollWildMagic()" class="bg-pergamino/10 hover:bg-pergamino/20 text-pergamino border border-pergamino/20 hover:border-pergamino/50 text-[7.5px] font-bold px-2 py-1 rounded transition select-none cursor-pointer">
+                        <span class="text-[13px] text-pergamino uppercase font-bold tracking-wider font-fantasy">🎲 Sobrecarga de Magia Salvaje (1d100)</span>
+                        <button (click)="rollWildMagic()" class="bg-pergamino/10 hover:bg-pergamino/20 text-pergamino border border-pergamino/20 hover:border-pergamino/50 text-xs font-bold px-2 py-1 rounded transition select-none cursor-pointer">
                           TIRAR d100
                         </button>
                       </div>
-                      <div *ngIf="wildMagicRoll !== null" class="mt-2 p-2 bg-fragua/80 border border-neutral-850 rounded text-[9px] animate-fade-in space-y-1">
+                      <div *ngIf="wildMagicRoll !== null" class="mt-2 p-2 bg-fragua/80 border border-neutral-850 rounded text-sm animate-fade-in space-y-1">
                         <div class="flex items-center gap-1.5 border-b border-neutral-900 pb-1 mb-1">
-                          <span class="text-neutral-500 font-mono text-[7.5px] uppercase">Resultado:</span>
-                          <span class="text-pergamino font-bold font-mono text-[10px]">{{ wildMagicRoll }}</span>
+                          <span class="text-neutral-500 font-mono text-xs uppercase">Resultado:</span>
+                          <span class="text-pergamino font-bold font-mono text-[15px]">{{ wildMagicRoll }}</span>
                         </div>
-                        <p class="text-neutral-350 leading-relaxed font-sans text-[8.5px]">
+                        <p class="text-neutral-350 leading-relaxed font-sans text-[13px]">
                           {{ wildMagicEffect }}
                         </p>
                       </div>
@@ -837,17 +837,17 @@ import {
                     <!-- Simulador de Manifestaciones del Orden (Solo Hechicero) -->
                     <div *ngIf="isSorcerer() && character.subclass && character.subclass.toLowerCase().includes('mecánica')" class="space-y-2 mt-3 p-3 border border-pergamino/20 rounded-xl bg-neutral-950/20 text-left">
                       <div class="flex justify-between items-center">
-                        <span class="text-[8px] text-pergamino uppercase font-bold tracking-wider font-fantasy">⚙️ Manifestación del Orden (1d6)</span>
-                        <button (click)="rollOrderManifestation()" class="bg-pergamino/10 hover:bg-pergamino/20 text-pergamino border border-pergamino/20 hover:border-pergamino/50 text-[7.5px] font-bold px-2 py-1 rounded transition select-none cursor-pointer">
+                        <span class="text-[13px] text-pergamino uppercase font-bold tracking-wider font-fantasy">⚙️ Manifestación del Orden (1d6)</span>
+                        <button (click)="rollOrderManifestation()" class="bg-pergamino/10 hover:bg-pergamino/20 text-pergamino border border-pergamino/20 hover:border-pergamino/50 text-xs font-bold px-2 py-1 rounded transition select-none cursor-pointer">
                           TIRAR d6
                         </button>
                       </div>
-                      <div *ngIf="orderRoll !== null" class="mt-2 p-2 bg-fragua/80 border border-neutral-850 rounded text-[9px] animate-fade-in space-y-1">
+                      <div *ngIf="orderRoll !== null" class="mt-2 p-2 bg-fragua/80 border border-neutral-850 rounded text-sm animate-fade-in space-y-1">
                         <div class="flex items-center gap-1.5 border-b border-neutral-900 pb-1 mb-1">
-                          <span class="text-neutral-500 font-mono text-[7.5px] uppercase">Resultado:</span>
-                          <span class="text-pergamino font-bold font-mono text-[10px]">{{ orderRoll }}</span>
+                          <span class="text-neutral-500 font-mono text-xs uppercase">Resultado:</span>
+                          <span class="text-pergamino font-bold font-mono text-[15px]">{{ orderRoll }}</span>
                         </div>
-                        <p class="text-neutral-350 leading-relaxed font-sans text-[8.5px]">
+                        <p class="text-neutral-350 leading-relaxed font-sans text-[13px]">
                           {{ orderEffect }}
                         </p>
                       </div>
@@ -859,29 +859,29 @@ import {
                         *ngFor="let feature of getActiveFeatures()"
                         class="border border-neutral-800 p-1.5 rounded text-center bg-white flex items-center justify-center min-h-[30px] card-print"
                       >
-                        <span class="font-fantasy uppercase tracking-wider text-[7.5px] font-bold text-black">{{ feature }}</span>
+                        <span class="font-fantasy uppercase tracking-wider text-xs font-bold text-black">{{ feature }}</span>
                       </div>
                     </div>
                   </div>
 
                   <!-- Fallback: Descripción genérica para otras clases -->
-                  <p *ngIf="!isBarbarian() && !isSorcerer() && !isFighter() && !isMonk() && !isPaladin() && !isRogue()" class="text-[10px] text-neutral-400 leading-normal font-light italic font-fantasy">
+                  <p *ngIf="!isBarbarian() && !isSorcerer() && !isFighter() && !isMonk() && !isPaladin() && !isRogue()" class="text-[15px] text-neutral-400 leading-normal font-light italic font-fantasy">
                     "{{ getClassData(character.class).description }}"
                   </p>
                 </div>
                 
-                <div class="text-[9.5px] text-neutral-300 border-t border-neutral-900/60 pt-1.5 font-mono">
+                <div class="text-sm text-neutral-300 border-t border-neutral-900/60 pt-1.5 font-mono">
                   Aptitud Primaria: <span class="text-amber-500 font-bold">{{ getClassData(character.class).primaryStat }}</span>
                 </div>
               </div>
 
               <!-- Competencias del Gremio -->
               <div class="bg-neutral-900/30 border border-neutral-855 p-3.5 rounded-xl space-y-2 text-left card-print">
-                <span class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Entrenamientos del Héroe</span>
+                <span class="text-sm text-neutral-450 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Entrenamientos del Héroe</span>
                 
-                <div class="text-[9.5px] space-y-1">
+                <div class="text-sm space-y-1">
                   <div>
-                    <span class="text-neutral-500 block uppercase text-[7.5px] font-bold">Armaduras:</span>
+                    <span class="text-neutral-500 block uppercase text-xs font-bold">Armaduras:</span>
                     <span class="text-neutral-300">
                       {{ hasClassArmorProficiency('ligeras') ? 'Ligeras, ' : '' }}
                       {{ hasClassArmorProficiency('medias') ? 'Medias, ' : '' }}
@@ -890,11 +890,11 @@ import {
                     </span>
                   </div>
                   <div class="pt-1 border-t border-neutral-900/40">
-                    <span class="text-neutral-500 block uppercase text-[7.5px] font-bold">Armas:</span>
+                    <span class="text-neutral-500 block uppercase text-xs font-bold">Armas:</span>
                     <span class="text-neutral-300 line-clamp-1" [title]="getClassWeaponsProficiency()">{{ getClassWeaponsProficiency() }}</span>
                   </div>
                   <div class="pt-1 border-t border-neutral-900/40">
-                    <span class="text-neutral-500 block uppercase text-[7.5px] font-bold">Idiomas:</span>
+                    <span class="text-neutral-500 block uppercase text-xs font-bold">Idiomas:</span>
                     <span class="text-neutral-300">{{ getOriginData(character.race).language }}</span>
                   </div>
                 </div>
@@ -909,8 +909,8 @@ import {
           
           <!-- Cabecera de impresión exclusiva -->
           <div class="col-span-12 hidden print:flex justify-between items-center border-b border-neutral-800 pb-1 mb-2">
-            <span class="text-[9px] font-fantasy font-bold uppercase tracking-wider text-neutral-500">Hoja de Aventurero: {{ character.name }}</span>
-            <span class="text-[8px] font-fantasy font-bold uppercase tracking-wider text-pergamino">Grimorio y Equipo Inicial (Nvl {{ character.level }})</span>
+            <span class="text-sm font-fantasy font-bold uppercase tracking-wider text-neutral-500">Hoja de Aventurero: {{ character.name }}</span>
+            <span class="text-[13px] font-fantasy font-bold uppercase tracking-wider text-pergamino">Grimorio y Equipo Inicial (Nvl {{ character.level }})</span>
           </div>
           
           <!-- COLUMNA 1: APARATO MÁGICO (md:col-span-5) -->
@@ -923,18 +923,18 @@ import {
             <div *ngIf="isSpellcaster()" class="space-y-3">
               <div class="bg-neutral-900/40 border border-neutral-855 p-3.5 rounded-xl space-y-2 card-print">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy">Aptitud Mágica</span>
-                  <span class="text-[9px] font-bold text-neutral-250 font-fantasy uppercase">{{ getSpellcastingAbilityName() }}</span>
+                  <span class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy">Aptitud Mágica</span>
+                  <span class="text-sm font-bold text-neutral-250 font-fantasy uppercase">{{ getSpellcastingAbilityName() }}</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                   <div class="bg-fragua border border-neutral-850 p-2 rounded text-center card-print">
-                    <span class="text-[7.5px] text-neutral-500 uppercase block font-fantasy">CD Salvación</span>
+                    <span class="text-xs text-neutral-500 uppercase block font-fantasy">CD Salvación</span>
                     <span class="text-lg font-bold font-mono text-pergamino mt-0.5 block">
                       {{ getSpellSaveDC() }}
                     </span>
                   </div>
                   <div class="bg-fragua border border-neutral-850 p-2 rounded text-center card-print">
-                    <span class="text-[7.5px] text-neutral-500 block font-fantasy">Ataque Conjuro</span>
+                    <span class="text-xs text-neutral-500 block font-fantasy">Ataque Conjuro</span>
                     <span class="text-lg font-bold font-mono text-pergamino mt-0.5 block">
                       {{ getSpellAttackBonus() }}
                     </span>
@@ -943,43 +943,44 @@ import {
               </div>
 
               <!-- Ranuras de Conjuro Dinámicas e Interactivas -->
-              <div *ngIf="getSpellSlotsList().length > 0" class="bg-neutral-900/45 border border-neutral-855 p-3.5 rounded-xl space-y-2.5 card-print text-left">
+              <div *ngIf="getSpellSlotsList().length > 0" class="bg-neutral-900/45 border border-arcano/30 p-3.5 rounded-xl space-y-2.5 card-print text-left">
                 <div class="flex justify-between items-center border-b border-neutral-900 pb-1">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy">Ranuras de Conjuro</span>
+                  <span class="text-base text-arcano font-bold font-fantasy">Espacios de conjuro</span>
                   
                   <button 
                     (click)="resetAllSpellSlots()"
-                    class="text-[6.5px] text-neutral-450 hover:text-neutral-200 border border-neutral-800 hover:border-neutral-700 bg-neutral-950/40 px-2 py-0.5 rounded transition cursor-pointer select-none no-print uppercase font-mono"
+                    class="text-xs text-neutral-300 hover:text-neutral-100 border border-neutral-700 hover:border-arcano/70 bg-neutral-950/40 px-2 py-1 rounded transition cursor-pointer select-none no-print"
                   >
-                    Restablecer
+                    Recuperar todos
                   </button>
                 </div>
                 
                 <div class="space-y-2">
                   <div *ngFor="let slotGroup of getSpellSlotsList()" class="flex justify-between items-center py-1 border-b border-neutral-900/40 last:border-0">
-                    <span class="text-[9.5px] font-fantasy text-neutral-350 uppercase tracking-wide font-bold">Nivel {{ slotGroup.level }}</span>
+                    <span class="text-sm font-fantasy text-neutral-200 font-bold">Nivel {{ slotGroup.level }}</span>
                     
                     <div class="flex gap-1.5">
                       <!-- Diamantes interactivos en pantalla -->
                       <button 
                         *ngFor="let i of getRange(slotGroup.max)"
                         (click)="toggleSpellSlot(slotGroup.level, i)"
-                        class="w-4 h-4 rounded border transition duration-150 flex items-center justify-center text-[9px] select-none cursor-pointer focus:outline-none no-print font-mono"
-                        [class.border-amber-600/70]="i >= getUsedSlotsForLevel(slotGroup.level)"
-                        [class.text-amber-500]="i >= getUsedSlotsForLevel(slotGroup.level)"
-                        [class.bg-amber-955/20]="i < getUsedSlotsForLevel(slotGroup.level)"
-                        [class.border-pergamino/80]="i < getUsedSlotsForLevel(slotGroup.level)"
-                        [class.text-pergamino]="i < getUsedSlotsForLevel(slotGroup.level)"
+                        class="w-6 h-6 rounded border transition duration-150 flex items-center justify-center text-xs select-none cursor-pointer no-print font-mono"
+                        [attr.aria-label]="(i < getUsedSlotsForLevel(slotGroup.level) ? 'Espacio de nivel ' + slotGroup.level + ' gastado: pulsa para recuperarlo' : 'Espacio de nivel ' + slotGroup.level + ' disponible: pulsa para gastarlo')"
+                        [class.border-arcano/80]="i >= getUsedSlotsForLevel(slotGroup.level)"
+                        [class.text-arcano]="i >= getUsedSlotsForLevel(slotGroup.level)"
+                        [class.bg-neutral-950/60]="i < getUsedSlotsForLevel(slotGroup.level)"
+                        [class.border-neutral-700]="i < getUsedSlotsForLevel(slotGroup.level)"
+                        [class.text-neutral-500]="i < getUsedSlotsForLevel(slotGroup.level)"
                         [class.font-bold]="i < getUsedSlotsForLevel(slotGroup.level)"
                       >
-                        {{ i < getUsedSlotsForLevel(slotGroup.level) ? '◆' : '◇' }}
+                        {{ i < getUsedSlotsForLevel(slotGroup.level) ? '◇' : '◆' }}
                       </button>
                       
                       <!-- Diamantes estáticos en impresión -->
                       <div class="hidden print:flex gap-1">
                         <span 
                           *ngFor="let i of getRange(slotGroup.max)"
-                          class="w-3.5 h-3.5 border border-amber-600/60 rounded flex items-center justify-center text-[7.5px] text-amber-500 font-mono"
+                          class="w-3.5 h-3.5 border border-amber-600/60 rounded flex items-center justify-center text-xs text-amber-500 font-mono"
                         >
                           ◇
                         </span>
@@ -993,35 +994,29 @@ import {
               <app-spellbook-panel [character]="character" (spellsChange)="onSpellsSaved($event)"></app-spellbook-panel>
             </div>
 
-            <!-- Dote de Origen/Trasfondo -->
-            <div class="bg-neutral-900/40 border border-pergamino/15 p-4 rounded-xl space-y-2 card-print">
-              <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Dote de Trasfondo</span>
+            <!-- Dote de origen (viene del trasfondo) -->
+            <section class="dote" aria-labelledby="dote-titulo">
+              <p class="dote-etiqueta">Dote de origen · por tu trasfondo {{ character.background }}</p>
+              <h3 id="dote-titulo">{{ getOriginFeat().title || 'Sin dote' }}</h3>
+              <ul *ngIf="getOriginFeat().benefits.length; else sinDote">
+                <li *ngFor="let benefit of getOriginFeat().benefits" [innerHTML]="benefit"></li>
+              </ul>
+              <ng-template #sinDote><p class="dote-vacio">Este trasfondo no tiene una dote registrada.</p></ng-template>
               <div>
-                <h4 class="text-xs text-neutral-255 font-bold mb-1 font-fantasy">{{ getFeatInfo(getBackgroundData(character.background).keyFeat).title }}</h4>
-                <ul class="space-y-1 list-none pl-0 mt-1.5">
-                  <li 
-                    *ngFor="let benefit of getFeatInfo(getBackgroundData(character.background).keyFeat).benefits" 
-                    class="flex items-start gap-1.5 text-[10px] text-neutral-350 leading-normal"
-                  >
-                    <span class="text-amber-500 select-none shrink-0">•</span>
-                    <span [innerHTML]="benefit"></span>
-                  </li>
-                </ul>
-
-                <div *ngIf="character.magicInitiateSpell || (character.magicInitiateCantrips && character.magicInitiateCantrips.length > 0)" class="mt-2.5 pt-2 border-t border-neutral-900 text-[10px] space-y-1 text-left bg-amber-955/15 p-2 rounded border border-amber-600/20">
-                  <div class="text-amber-400 font-bold font-serif text-[9px] uppercase tracking-wider">✨ Iniciado en la Magia ({{ character.magicInitiateClass || 'Mago' }})</div>
-                  <div class="text-neutral-300 text-[9px]">
+                <div *ngIf="character.magicInitiateSpell || (character.magicInitiateCantrips && character.magicInitiateCantrips.length > 0)" class="mt-2.5 pt-2 border-t border-neutral-900 text-[15px] space-y-1 text-left bg-amber-955/15 p-2 rounded border border-amber-600/20">
+                  <div class="text-amber-400 font-bold font-serif text-sm uppercase tracking-wider">✨ Iniciado en la Magia ({{ character.magicInitiateClass || 'Mago' }})</div>
+                  <div class="text-neutral-300 text-sm">
                     <strong class="text-amber-300">Aptitud:</strong> {{ character.magicInitiateAbility || 'No especificada' }}
                   </div>
-                  <div *ngIf="character.magicInitiateCantrips && character.magicInitiateCantrips.length > 0" class="text-neutral-300 text-[9px]">
+                  <div *ngIf="character.magicInitiateCantrips && character.magicInitiateCantrips.length > 0" class="text-neutral-300 text-sm">
                     <strong class="text-amber-300">Trucos:</strong> {{ character.magicInitiateCantrips.join(', ') }}
                   </div>
-                  <div *ngIf="character.magicInitiateSpell" class="text-neutral-300 text-[9px]">
+                  <div *ngIf="character.magicInitiateSpell" class="text-neutral-300 text-sm">
                     <strong class="text-amber-300">Conjuro Nivel 1 (1/Descanso largo gratis):</strong> {{ character.magicInitiateSpell }}
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
           </div>
 
           <!-- COLUMNA 2: EQUIPO E INVENTARIO (md:col-span-7) -->
@@ -1031,26 +1026,26 @@ import {
             <div>
               <!-- Monedas -->
               <div class="bg-neutral-900/35 border border-neutral-850 p-3.5 rounded-xl space-y-1.5 card-print">
-                <span class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider font-fantasy block">Monedas de Inicio</span>
+                <span class="text-sm text-neutral-450 uppercase font-bold tracking-wider font-fantasy block">Monedas de Inicio</span>
                 <div class="grid grid-cols-5 gap-1.5 pt-0.5 text-center">
                   <div class="bg-fragua border border-neutral-855 p-1 rounded card-print">
-                    <div class="text-[6.5px] text-neutral-500 font-bold">PC</div>
+                    <div class="text-xs text-neutral-500 font-bold">PC</div>
                     <div class="text-xs text-amber-800 font-bold font-mono">0</div>
                   </div>
                   <div class="bg-fragua border border-neutral-855 p-1 rounded card-print">
-                    <div class="text-[6.5px] text-neutral-500 font-bold">PP</div>
+                    <div class="text-xs text-neutral-500 font-bold">PP</div>
                     <div class="text-xs text-neutral-400 font-bold font-mono">0</div>
                   </div>
                   <div class="bg-fragua border border-neutral-855 p-1 rounded card-print">
-                    <div class="text-[6.5px] text-neutral-500 font-bold">PE</div>
+                    <div class="text-xs text-neutral-500 font-bold">PE</div>
                     <div class="text-xs text-cyan-600 font-bold font-mono">0</div>
                   </div>
                   <div class="bg-fragua border border-neutral-855 p-1 rounded card-print">
-                    <div class="text-[6.5px] text-pergamino font-bold">PO</div>
+                    <div class="text-xs text-pergamino font-bold">PO</div>
                     <div class="text-xs text-pergamino font-bold font-mono">{{ getStartingGold() }}</div>
                   </div>
                   <div class="bg-fragua border border-neutral-855 p-1 rounded card-print">
-                    <div class="text-[6.5px] text-neutral-500 font-bold">PPT</div>
+                    <div class="text-xs text-neutral-500 font-bold">PPT</div>
                     <div class="text-xs text-teal-400 font-bold font-mono">0</div>
                   </div>
                 </div>
@@ -1091,14 +1086,16 @@ import {
                 </li>
                 <li *ngIf="getMergedIndividualItems().length === 0" class="inv-vacio">Tu inventario está vacío. Añade tu primer objeto abajo.</li>
               </ul>
-              <form class="inv-anadir" (ngSubmit)="addFromForm(nuevoObjeto, nuevaCantidad)">
+              <div class="inv-anadir" role="group" aria-label="Añadir objeto">
                 <label class="sr" for="inv-nuevo">Objeto a añadir</label>
-                <input id="inv-nuevo" #nuevoObjeto name="nuevoObjeto" list="inv-catalogo" placeholder="Añadir objeto: espada larga, cuerda, antorcha…" autocomplete="off" />
+                <input id="inv-nuevo" #nuevoObjeto list="inv-catalogo" placeholder="Añadir objeto: espada larga, cuerda, antorcha…" autocomplete="off"
+                       (keydown.enter)="$event.preventDefault(); addFromForm(nuevoObjeto, nuevaCantidad)" />
                 <datalist id="inv-catalogo"><option *ngFor="let n of equipmentCatalog" [value]="n"></option></datalist>
                 <label class="sr" for="inv-cantidad">Cantidad</label>
-                <input id="inv-cantidad" #nuevaCantidad name="nuevaCantidad" type="number" min="1" max="999" value="1" />
-                <button type="submit" class="btn-hierro">Añadir</button>
-              </form>
+                <input id="inv-cantidad" #nuevaCantidad type="number" min="1" max="999" value="1"
+                       (keydown.enter)="$event.preventDefault(); addFromForm(nuevoObjeto, nuevaCantidad)" />
+                <button type="button" class="btn-hierro" (click)="addFromForm(nuevoObjeto, nuevaCantidad)">Añadir</button>
+              </div>
               <p class="inv-ayuda">Solo las armas, armaduras y escudos equipados cuentan para la CA y los ataques. Al ponerte otra armadura se quita la anterior.</p>
             </section>
 
@@ -1106,11 +1103,11 @@ import {
             <div class="space-y-3">
               <!-- Armas -->
               <div *ngIf="getEquippedWeaponsDetails().length > 0" class="bg-neutral-900/35 border border-neutral-855 p-3.5 rounded-xl space-y-2 text-left card-print">
-                <span class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Especificaciones de Armas</span>
+                <span class="text-sm text-neutral-450 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Especificaciones de Armas</span>
                 <div class="overflow-x-auto">
-                  <table class="w-full text-left text-[10px] border-collapse">
+                  <table class="w-full text-left text-[15px] border-collapse">
                     <thead>
-                      <tr class="border-b border-neutral-800 text-[7px] uppercase font-bold text-neutral-500 tracking-wider">
+                      <tr class="border-b border-neutral-800 text-xs uppercase font-bold text-neutral-500 tracking-wider">
                         <th class="py-1 pr-1 font-fantasy">Nombre</th>
                         <th class="py-1 pr-1 text-center font-fantasy">Bono Ataque</th>
                         <th class="py-1 pr-1 text-center font-fantasy">Daño / Tipo</th>
@@ -1122,32 +1119,32 @@ import {
                     <tbody>
                       <tr *ngFor="let weapon of getEquippedWeaponsDetails()" class="border-b border-neutral-900/60 last:border-0">
                         <td class="py-2 pr-1 font-bold text-neutral-250 flex items-center gap-1">
-                          <span class="bg-fragua border border-neutral-800 text-neutral-400 font-mono text-[8px] px-1 py-0.5 rounded font-bold card-print">
+                          <span class="bg-fragua border border-neutral-800 text-neutral-400 font-mono text-[13px] px-1 py-0.5 rounded font-bold card-print">
                             {{ weapon.quantity }}x
                           </span>
                           <span class="truncate max-w-[85px]" [title]="weapon.name">{{ weapon.name }}</span>
                         </td>
-                        <td class="py-2 pr-1 text-center font-bold text-pergamino font-mono text-[10.5px]">
+                        <td class="py-2 pr-1 text-center font-bold text-pergamino font-mono text-[15px]">
                           {{ weapon.attackBonus }}
-                          <span class="text-[7px] text-neutral-500 block font-light font-mono mt-0.5">
+                          <span class="text-xs text-neutral-500 block font-light font-mono mt-0.5">
                             +{{ weapon.abilityModValue }} ({{ weapon.abilityModKey }})
                           </span>
                         </td>
                         <td class="py-2 pr-1 text-center font-mono">
-                          <span class="font-semibold text-red-400 text-[10.5px] block">
+                          <span class="font-semibold text-red-400 text-[15px] block">
                             {{ weapon.fullDamage }}
                           </span>
-                          <span class="text-[8px] text-neutral-500 block mt-0.5">
+                          <span class="text-[13px] text-neutral-500 block mt-0.5">
                             {{ weapon.damageType }}
                           </span>
                         </td>
-                        <td class="py-2 pr-1 text-neutral-400 text-[9px] leading-tight font-light truncate max-w-[120px]" [title]="weapon.properties">{{ weapon.properties }}</td>
+                        <td class="py-2 pr-1 text-neutral-400 text-sm leading-tight font-light truncate max-w-[120px]" [title]="weapon.properties">{{ weapon.properties }}</td>
                         <td *ngIf="hasWeaponMastery()" class="py-2 pr-1 text-center">
-                          <span class="bg-amber-955/20 border border-amber-600/30 text-amber-500 px-1 py-0.5 rounded text-[8.5px] font-bold card-print">
+                          <span class="bg-amber-955/20 border border-amber-600/30 text-amber-500 px-1 py-0.5 rounded text-[13px] font-bold card-print">
                             {{ weapon.mastery }}
                           </span>
                         </td>
-                        <td class="py-2 text-right font-mono text-neutral-400 text-[9px] whitespace-nowrap">{{ weapon.weight }}</td>
+                        <td class="py-2 text-right font-mono text-neutral-400 text-sm whitespace-nowrap">{{ weapon.weight }}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1156,11 +1153,11 @@ import {
 
               <!-- Armaduras -->
               <div *ngIf="getEquippedArmorsDetails().length > 0" class="bg-neutral-900/35 border border-neutral-855 p-3.5 rounded-xl space-y-2.5 text-left card-print">
-                <span class="text-[9px] text-neutral-455 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Especificaciones de Armaduras & Escudos</span>
+                <span class="text-sm text-neutral-455 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Especificaciones de Armaduras & Escudos</span>
                 <div class="overflow-x-auto">
-                  <table class="w-full text-left text-[10px] border-collapse">
+                  <table class="w-full text-left text-[15px] border-collapse">
                     <thead>
-                      <tr class="border-b border-neutral-800 text-[7px] uppercase font-bold text-neutral-555 tracking-wider">
+                      <tr class="border-b border-neutral-800 text-xs uppercase font-bold text-neutral-555 tracking-wider">
                         <th class="py-1 pr-1 font-fantasy">Armadura</th>
                         <th class="py-1 pr-1 font-fantasy">Tipo</th>
                         <th class="py-1 pr-1 text-center font-fantasy">CA</th>
@@ -1171,17 +1168,17 @@ import {
                     </thead>
                     <tbody>
                       <tr *ngFor="let armor of getEquippedArmorsDetails()" class="border-b border-neutral-900/60 last:border-0">
-                        <td class="py-2 pr-1 font-bold text-neutral-250 font-fantasy text-[9.5px]">{{ armor.name }}</td>
-                        <td class="py-2 pr-1 text-neutral-450 text-[9px] leading-tight font-light truncate max-w-[100px]" [title]="armor.type">{{ armor.type }}</td>
+                        <td class="py-2 pr-1 font-bold text-neutral-250 font-fantasy text-sm">{{ armor.name }}</td>
+                        <td class="py-2 pr-1 text-neutral-450 text-sm leading-tight font-light truncate max-w-[100px]" [title]="armor.type">{{ armor.type }}</td>
                         <td class="py-2 pr-1 text-center font-bold text-pergamino font-mono">{{ armor.ca }}</td>
                         <td class="py-2 pr-1 text-center font-mono text-neutral-400">{{ armor.strength }}</td>
                         <td class="py-2 pr-1 text-center">
-                          <span *ngIf="armor.stealth === 'Desventaja'" class="bg-red-955/20 border border-red-800/40 text-red-500 px-1 py-0.5 rounded text-[8px] font-bold card-print">
+                          <span *ngIf="armor.stealth === 'Desventaja'" class="bg-red-955/20 border border-red-800/40 text-red-500 px-1 py-0.5 rounded text-[13px] font-bold card-print">
                             Desv
                           </span>
                           <span *ngIf="armor.stealth !== 'Desventaja'" class="text-neutral-600">—</span>
                         </td>
-                        <td class="py-2 text-right font-mono text-neutral-455 text-[9px] whitespace-nowrap">{{ armor.weight }}</td>
+                        <td class="py-2 text-right font-mono text-neutral-455 text-sm whitespace-nowrap">{{ armor.weight }}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1191,8 +1188,8 @@ import {
             
             <!-- Resumen Conceptual Narrativo -->
             <div class="bg-neutral-900/40 border border-pergamino/10 p-3 rounded-xl space-y-1 card-print">
-              <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-0.5">Vida Pasada</span>
-              <p class="text-[10px] text-neutral-355 leading-relaxed font-light">
+              <span class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-0.5">Vida Pasada</span>
+              <p class="text-[15px] text-neutral-355 leading-relaxed font-light">
                 {{ getBackgroundData(character.background).concept }}
               </p>
             </div>
@@ -1204,26 +1201,26 @@ import {
           
           <!-- Cabecera de impresión exclusiva -->
           <div class="col-span-12 hidden print:flex justify-between items-center border-b border-neutral-800 pb-1 mb-2">
-            <span class="text-[9px] font-fantasy font-bold uppercase tracking-wider text-neutral-500">Hoja de Aventurero: {{ character.name }}</span>
-            <span class="text-[8px] font-fantasy font-bold uppercase tracking-wider text-pergamino">Crónicas & Apariencia (Nvl {{ character.level }})</span>
+            <span class="text-sm font-fantasy font-bold uppercase tracking-wider text-neutral-500">Hoja de Aventurero: {{ character.name }}</span>
+            <span class="text-[13px] font-fantasy font-bold uppercase tracking-wider text-pergamino">Crónicas & Apariencia (Nvl {{ character.level }})</span>
           </div>
           
           <!-- COLUMNA 1: DETALLES DE APARIENCIA (md:col-span-4) -->
           <div class="md:col-span-4 space-y-4">
             
             <div class="bg-fragua border border-neutral-850 p-4 rounded-xl space-y-3.5 card-print">
-              <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-0.5">Atributos Físicos</span>
+              <span class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-0.5">Atributos Físicos</span>
               <div class="grid grid-cols-3 gap-2 text-center">
                 <div class="bg-yunque border border-neutral-800 p-1.5 rounded card-print">
-                  <span class="text-[7px] text-neutral-500 uppercase block font-fantasy">Altura</span>
+                  <span class="text-xs text-neutral-500 uppercase block font-fantasy">Altura</span>
                   <span class="text-xs font-bold text-neutral-200 font-mono">{{ character.height }} m</span>
                 </div>
                 <div class="bg-yunque border border-neutral-800 p-1.5 rounded card-print">
-                  <span class="text-[7px] text-neutral-500 uppercase block font-fantasy">Tamaño</span>
+                  <span class="text-xs text-neutral-500 uppercase block font-fantasy">Tamaño</span>
                   <span class="text-xs font-bold text-neutral-200 uppercase truncate" [title]="character.sizeClass">{{ character.sizeClass }}</span>
                 </div>
                 <div class="bg-yunque border border-neutral-800 p-1.5 rounded card-print">
-                  <span class="text-[7px] text-neutral-500 uppercase block font-fantasy">Especie</span>
+                  <span class="text-xs text-neutral-500 uppercase block font-fantasy">Especie</span>
                   <span class="text-xs font-bold text-neutral-200 truncate" [title]="character.race">{{ character.race }}</span>
                 </div>
               </div>
@@ -1231,8 +1228,8 @@ import {
 
             <!-- Resumen de Rasgos Físicos -->
             <div class="bg-neutral-900/30 border border-neutral-855 p-4 rounded-xl space-y-1.5 text-left card-print">
-              <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-0.5">Descripción Física</span>
-              <div class="text-[10.5px] text-neutral-355 leading-relaxed font-light whitespace-pre-wrap">
+              <span class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-0.5">Descripción Física</span>
+              <div class="text-[15px] text-neutral-355 leading-relaxed font-light whitespace-pre-wrap">
                 {{ character.physicalDesc || 'Sin descripción física documentada.' }}
               </div>
             </div>
@@ -1245,13 +1242,13 @@ import {
               <div class="absolute top-4 right-4 text-4xl opacity-10 select-none no-print">📜</div>
               
               <div class="space-y-3">
-                <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Crónica de Héroe</span>
-                <p class="text-[11px] text-neutral-300 leading-relaxed font-fantasy italic whitespace-pre-wrap pl-4 border-l border-pergamino/35 max-h-[300px] overflow-y-auto custom-scrollbar scroll-print">
+                <span class="text-sm text-pergamino uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-1">Crónica de Héroe</span>
+                <p class="text-base text-neutral-300 leading-relaxed font-fantasy italic whitespace-pre-wrap pl-4 border-l border-pergamino/35 max-h-[300px] overflow-y-auto custom-scrollbar scroll-print">
                   "{{ character.history || 'Esta historia aún no ha sido escrita en los pergaminos del reino...' }}"
                 </p>
               </div>
 
-              <div class="pt-3 border-t border-neutral-900/60 mt-3 text-[8.5px] text-neutral-500 font-fantasy italic text-right uppercase tracking-wider">
+              <div class="pt-3 border-t border-neutral-900/60 mt-3 text-[13px] text-neutral-500 font-fantasy italic text-right uppercase tracking-wider">
                 — Forjado como {{ character.class }} • Origen: {{ character.background }}
               </div>
             </div>
@@ -1268,7 +1265,7 @@ import {
                 <h3 class="font-fantasy text-pergamino text-xs uppercase tracking-widest font-extrabold flex items-center gap-2">
                   📖 Rasgos de Clase y Subclase
                 </h3>
-                <span class="text-[7.5px] text-neutral-500 uppercase font-mono">Total Activos: {{ getActiveFeatures().length }}</span>
+                <span class="text-xs text-neutral-500 uppercase font-mono">Total Activos: {{ getActiveFeatures().length }}</span>
               </div>
 
               <div class="space-y-3 max-h-[500px] overflow-y-auto custom-scrollbar pr-1.5">
@@ -1279,15 +1276,15 @@ import {
                   [class.border-pergamino/50]="selectedGlosaryTerm === feature"
                   [class.bg-pergamino/5]="selectedGlosaryTerm === feature"
                 >
-                  <span class="font-fantasy text-pergamino uppercase text-[9px] font-bold block mb-1 tracking-wider">
+                  <span class="font-fantasy text-pergamino uppercase text-sm font-bold block mb-1 tracking-wider">
                     {{ feature }}
                   </span>
-                  <p class="text-neutral-350 text-[9px] leading-relaxed font-sans whitespace-pre-line">
+                  <p class="text-neutral-350 text-sm leading-relaxed font-sans whitespace-pre-line">
                     {{ getFeatureDescription(feature) }}
                   </p>
                 </div>
                 
-                <div *ngIf="getActiveFeatures().length === 0" class="text-center py-8 text-neutral-500 italic text-[9.5px]">
+                <div *ngIf="getActiveFeatures().length === 0" class="text-center py-8 text-neutral-500 italic text-sm">
                   No posees ningún rasgo activo a este nivel.
                 </div>
               </div>
@@ -1301,7 +1298,7 @@ import {
                 <h3 class="font-fantasy text-pergamino text-xs uppercase tracking-widest font-extrabold flex items-center gap-2">
                   ✨ Grimorio y Descripciones de Hechizos
                 </h3>
-                <span class="text-[7.5px] text-neutral-500 uppercase font-mono">Preparados: {{ character.preparedSpells?.length || 0 }}</span>
+                <span class="text-xs text-neutral-500 uppercase font-mono">Preparados: {{ character.preparedSpells?.length || 0 }}</span>
               </div>
 
               <div class="space-y-3 max-h-[500px] overflow-y-auto custom-scrollbar pr-1.5">
@@ -1312,15 +1309,15 @@ import {
                   [class.border-pergamino/50]="selectedGlosaryTerm === spell"
                   [class.bg-pergamino/5]="selectedGlosaryTerm === spell"
                 >
-                  <span class="font-fantasy text-pergamino uppercase text-[9px] font-bold block mb-1 tracking-wider">
+                  <span class="font-fantasy text-pergamino uppercase text-sm font-bold block mb-1 tracking-wider">
                     {{ spell }}
                   </span>
-                  <p class="text-neutral-350 text-[9px] leading-relaxed font-sans whitespace-pre-line">
+                  <p class="text-neutral-350 text-sm leading-relaxed font-sans whitespace-pre-line">
                     {{ getSpellDescription(spell) }}
                   </p>
                 </div>
                 
-                <div *ngIf="!character.preparedSpells || character.preparedSpells.length === 0" class="text-center py-8 text-neutral-500 italic text-[9.5px]">
+                <div *ngIf="!character.preparedSpells || character.preparedSpells.length === 0" class="text-center py-8 text-neutral-500 italic text-sm">
                   No posees ningún conjuro preparado en tu grimorio.
                 </div>
               </div>
@@ -1337,6 +1334,14 @@ import {
     <app-sheet-print class="solo-impresion" [data]="printData"></app-sheet-print>
   `,
   styles: [`
+    /* ── Dote de origen ── */
+    .dote { background: var(--color-fragua); border: 1px solid color-mix(in srgb, var(--color-pergamino) 12%, transparent); border-radius: 10px; padding: 1.1rem 1.2rem; display: grid; gap: 0.5rem; text-align: left; font-size: 0.95rem; }
+    .dote-etiqueta { margin: 0; color: var(--color-ceniza); font-size: 0.875rem; }
+    .dote h3 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: 1.5rem; color: var(--color-pergamino); }
+    .dote ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; color: var(--color-neutral-200); line-height: 1.5; }
+    .dote li::marker { color: var(--color-brasa); }
+    .dote-vacio { margin: 0; color: var(--color-ceniza); }
+
     /* ── Inventario (tamaños legibles; el resto de la hoja se irá migrando) ── */
     .inventario { background: var(--color-fragua); border: 1px solid color-mix(in srgb, var(--color-pergamino) 12%, transparent); border-radius: 10px; padding: 1.1rem 1.2rem 1.25rem; display: grid; gap: 0.85rem; font-size: 0.95rem; text-align: left; }
     .inv-cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; }
@@ -1630,6 +1635,31 @@ export class CharacterSheetComponent implements OnInit {
     });
   }
 
+  /** Dote del trasfondo según la base de datos (con respaldo en las listas antiguas). */
+  private originFeatFromDb: { title: string; benefits: string[] } | null = null;
+
+  getOriginFeat(): { title: string; benefits: string[] } {
+    if (this.originFeatFromDb) return this.originFeatFromDb;
+    return this.getFeatInfo(this.getBackgroundData(this.character?.background ?? '').keyFeat);
+  }
+
+  private loadOriginFeat(): void {
+    if (!this.character) return;
+    const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const target = norm(this.character.background ?? '');
+    this.contentService.backgrounds().subscribe({
+      next: (list) => {
+        const bg = list.find(b => norm(b.name) === target || b.legacyNames.some(n => norm(n) === target));
+        if (bg?.feat) {
+          const option = bg.featOption ? ` (${bg.featOption === 'cleric' ? 'clérigo' : bg.featOption === 'druid' ? 'druida' : bg.featOption === 'wizard' ? 'mago' : bg.featOption})` : '';
+          this.originFeatFromDb = { title: bg.feat.name + option, benefits: bg.feat.benefits };
+          this.cdr.detectChanges();
+        }
+      },
+      error: () => {},
+    });
+  }
+
   onSpellsSaved(spells: string[]): void {
     if (!this.character) return;
     this.character = { ...this.character, preparedSpells: spells };
@@ -1657,7 +1687,7 @@ export class CharacterSheetComponent implements OnInit {
     const strip = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     const perception = Number(this.getSkillModifier('wisdom', 'Percepción'));
     const profile = getSpellcastingProfile(c.class, c.subclass, c.level);
-    const feat = this.getFeatInfo(this.getBackgroundData(c.background).keyFeat);
+    const feat = this.getOriginFeat();
     const equipped = this.getEquippedNames();
 
     let spellcasting: PrintSheet['spellcasting'] = null;
@@ -3130,6 +3160,7 @@ export class CharacterSheetComponent implements OnInit {
         }
         this.loading = false;
         this.loadSpellCatalog();
+        this.loadOriginFeat();
         this.cdr.detectChanges();
       },
       error: (err) => {

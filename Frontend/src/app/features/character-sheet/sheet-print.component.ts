@@ -221,7 +221,7 @@ export interface PrintSheet {
       </section>
 
       <!-- PÁGINA 3: conjuros -->
-      <section *ngIf="d.spellcasting as s" class="pagina">
+      <section *ngIf="d.spellcasting as s" class="pagina pagina-magia">
         <header class="cabecera-corta"><h1>{{ d.name }}</h1><span>Conjuros</span></header>
         <div class="magia">
           <div class="dato"><strong>{{ s.ability }}</strong><span>Aptitud mágica</span></div>
@@ -258,7 +258,10 @@ export interface PrintSheet {
   `,
   styles: [`
     :host { display: block; color: #1f1a17; font-family: 'Alegreya Sans', 'Segoe UI', sans-serif; font-size: 9.5pt; line-height: 1.35; }
-    .hoja { --tinta: #1f1a17; --suave: #6b5f55; --linea: #b9ab97; --acento: #8a2a12; --fondo: #f6f0e4; }
+    .hoja { --tinta: #1f1a17; --suave: #6b5f55; --linea: #b9ab97; --acento: #8a2a12; --fondo: #f6f0e4; --arcano: #4b3f8f; }
+    .pagina-magia h2, .pagina-magia .cabecera-corta span { color: var(--arcano); }
+    .pagina-magia .cabecera-corta { border-bottom-color: var(--arcano); }
+    .pagina-magia .circulos i, .pagina-magia .punto { border-color: var(--arcano); }
     .pagina { position: relative; min-height: 271mm; padding-bottom: 8mm; break-after: page; page-break-after: always; box-sizing: border-box; }
     .pagina:last-child { break-after: auto; page-break-after: auto; }
     h1, h2, h3 { font-family: 'Grenze', Georgia, serif; margin: 0; color: var(--tinta); }

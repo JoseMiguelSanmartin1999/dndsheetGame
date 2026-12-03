@@ -33,7 +33,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
       <p *ngIf="loadError" class="aviso aviso-error" role="alert">{{ loadError }}</p>
 
       <!-- Aviso de lo que se puede añadir al subir de nivel -->
-      <div *ngIf="!editing && (counts.cantripsLeft > 0 || counts.preparedLeft > 0)" class="aviso aviso-info pendiente">
+      <div *ngIf="!editing && (counts.cantripsLeft > 0 || counts.preparedLeft > 0)" class="aviso aviso-arcano pendiente">
         <span>Con tu nivel {{ character.level }} puedes {{ pendingText() }}.</span>
         <button type="button" class="btn-hierro" (click)="startEditing()">Elegir conjuros</button>
       </div>
@@ -50,6 +50,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
               <button type="button" class="conjuro" (click)="toggleOpen(spell.name)" [attr.aria-expanded]="isOpen(spell.name)">
                 <span class="conjuro-nombre">{{ spell.name }}</span>
                 <span class="etiquetas">
+                  <span *ngIf="group.label !== 'Otros'" class="nivel">{{ spell.level === 0 ? 'Truco' : 'Nivel ' + spell.level }}</span>
                   <span *ngIf="spell.school">{{ school(spell.school) }}</span>
                   <span *ngIf="spell.concentration" title="Requiere concentración">Concentración</span>
                   <span *ngIf="spell.ritual">Ritual</span>
@@ -100,7 +101,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
                 (change)="toggle(spell)"
               />
               <span class="catalogo-texto">
-                <span class="conjuro-nombre">{{ spell.name }}</span>
+                <span class="conjuro-nombre">{{ spell.name }} <span class="nivel">{{ spell.level === 0 ? 'Truco' : 'Nivel ' + spell.level }}</span></span>
                 <span class="breve">{{ spell.shortDescription }}</span>
               </span>
             </label>
@@ -128,10 +129,10 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
     </section>
   `,
   styles: [`
-    .grimorio { background: var(--color-fragua); border: 1px solid color-mix(in srgb, var(--color-pergamino) 12%, transparent); border-radius: 10px; padding: 1.1rem 1.2rem 1.25rem; display: grid; gap: 0.9rem; font-size: 0.95rem; }
+    .grimorio { background: var(--color-fragua); border: 1px solid color-mix(in srgb, var(--color-arcano) 28%, transparent); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--color-arcano) 55%, transparent); border-radius: 10px; padding: 1.1rem 1.2rem 1.25rem; display: grid; gap: 0.9rem; font-size: 0.95rem; }
     .grimorio-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
     h3 { font-family: var(--font-serif); font-weight: 700; font-size: 1.5rem; margin: 0; color: var(--color-pergamino); }
-    h4 { font-family: var(--font-serif); font-weight: 600; font-size: 1.1rem; margin: 0 0 0.4rem; color: var(--color-amber-300); }
+    h4 { font-family: var(--font-serif); font-weight: 600; font-size: 1.1rem; margin: 0 0 0.4rem; color: var(--color-arcano); }
     .contadores { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }
     .contadores li { background: var(--color-yunque); border-radius: 999px; padding: 0.2rem 0.7rem; color: var(--color-ceniza); }
     .contadores strong { color: var(--color-pergamino); font-variant-numeric: tabular-nums; }
@@ -139,25 +140,27 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
     .pendiente { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
     .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
     .conjuro { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 0.75rem; text-align: left; background: var(--color-yunque); border: 1px solid transparent; border-radius: 6px; padding: 0.5rem 0.7rem; color: var(--color-pergamino); font: inherit; cursor: pointer; }
-    .conjuro:hover { border-color: color-mix(in srgb, var(--color-brasa) 45%, transparent); }
+    .conjuro:hover { border-color: color-mix(in srgb, var(--color-arcano) 55%, transparent); }
     .conjuro-nombre { font-weight: 700; }
     .etiquetas { display: flex; gap: 0.35rem; color: var(--color-ceniza); font-size: 0.85rem; }
-    .etiquetas span + span::before { content: '·'; margin-right: 0.35rem; }
+    .etiquetas > span + span::before { content: '·'; margin-right: 0.35rem; }
+    .nivel { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--color-hollin); background: var(--color-arcano); border-radius: 999px; padding: 0 0.5rem; margin-left: 0.15rem; }
+    .etiquetas > .nivel + span::before { content: none; }
     .descripcion { margin: 0.3rem 0 0.4rem; padding: 0 0.7rem; color: var(--color-neutral-300); line-height: 1.5; white-space: pre-line; }
     .vacio { color: var(--color-ceniza); margin: 0; }
     .cambiar { justify-self: start; }
     .editor { display: grid; gap: 0.75rem; }
     .pestanas { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .pestanas button { background: var(--color-yunque); border: 1px solid color-mix(in srgb, var(--color-pergamino) 12%, transparent); color: var(--color-ceniza); border-radius: 6px; padding: 0.35rem 0.7rem; font: inherit; cursor: pointer; }
-    .pestanas button.activa { color: var(--color-pergamino); border-color: var(--color-brasa); background: color-mix(in srgb, var(--color-brasa) 14%, var(--color-yunque)); }
-    .pestanas small { margin-left: 0.3rem; color: var(--color-amber-300); }
+    .pestanas button.activa { color: var(--color-pergamino); border-color: var(--color-arcano); background: color-mix(in srgb, var(--color-arcano) 16%, var(--color-yunque)); }
+    .pestanas small { margin-left: 0.3rem; color: var(--color-arcano); }
     .buscar input { width: 100%; background: var(--color-yunque); color: var(--color-pergamino); border: 1px solid color-mix(in srgb, var(--color-pergamino) 14%, transparent); border-radius: 6px; padding: 0.55rem 0.75rem; font: inherit; }
     .regla { margin: 0; color: var(--color-ceniza); }
     .catalogo { list-style: none; margin: 0; padding: 0.25rem; display: grid; gap: 0.25rem; max-height: 26rem; overflow-y: auto; border: 1px solid color-mix(in srgb, var(--color-pergamino) 10%, transparent); border-radius: 8px; }
     .catalogo label { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.5rem 0.6rem; border-radius: 6px; cursor: pointer; }
     .catalogo label:hover { background: var(--color-yunque); }
-    .catalogo li.elegido label { background: color-mix(in srgb, var(--color-brasa) 10%, var(--color-yunque)); }
-    .catalogo input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--color-brasa); flex: none; }
+    .catalogo li.elegido label { background: color-mix(in srgb, var(--color-arcano) 13%, var(--color-yunque)); }
+    .catalogo input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--color-arcano); flex: none; }
     .catalogo input:disabled + .catalogo-texto { opacity: 0.5; }
     .catalogo-texto { display: grid; gap: 0.1rem; }
     .breve { color: var(--color-ceniza); font-size: 0.9rem; line-height: 1.4; }
