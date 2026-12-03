@@ -267,14 +267,28 @@
   }
 }
 
+/* Hoja impresa: oculta en pantalla, la única visible al imprimir o guardar como PDF. */
+.solo-impresion {
+  display: none;
+}
+
 @media print {
-  /* Hides web-specific layouts like navigation bars and footers */
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
   app-navbar,
   app-footer,
   .no-print,
-  header,
-  footer {
+  .solo-pantalla {
     display: none !important;
+  }
+  .solo-impresion {
+    display: block !important;
+  }
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   /* Reset layout borders and backgrounds for standard paper style */

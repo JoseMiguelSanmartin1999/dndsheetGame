@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -56,6 +56,7 @@ export class LoginComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private cdr = inject(ChangeDetectorRef);
 
   loginForm: FormGroup;
   isSubmitting = false;
@@ -91,6 +92,7 @@ export class LoginComponent {
       error: (err) => {
         this.isSubmitting = false;
         this.errorMessage = apiErrorMessage(err, 'No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.');
+        this.cdr.markForCheck();
       },
     });
   }

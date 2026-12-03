@@ -1,14 +1,25 @@
-import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CharacterService, Character } from '../../data/services/character.service';
+import { AuthService } from '../../data/services/auth.service';
+import { ContentService, ContentSpell, schoolName } from '../../data/services/content.service';
+import { SpellbookPanelComponent } from './spellbook-panel.component';
+import { SheetPrintComponent, PrintSheet } from './sheet-print.component';
+import { getSpellcastingProfile } from '../../core/rules/spellcasting';
+import { apiErrorMessage } from '../../core/api-error';
+import {
+  ARMORS, WEAPONS, armorAcLabel, computeArmorClass, defaultEquipped, findArmor, findWeapon,
+  isEquippable, toggleEquipped,
+} from '../../core/rules/equipment';
 
 @Component({
   selector: 'app-character-sheet',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, SpellbookPanelComponent, SheetPrintComponent],
   template: `
+    <div class="solo-pantalla">
     <div class="min-h-screen bg-hollin bg-radial from-[#151010] via-hollin to-hollin text-neutral-200 p-4 md:p-8 print-layout font-sans-clean">
       
       <!-- CONTENEDOR DE CARGA / ERROR -->
@@ -170,6 +181,7 @@ import { CharacterService, Character } from '../../data/services/character.servi
 
           <button 
             (click)="downloadPdf()"
+            title="Abre la vista de impresión. Elige «Guardar como PDF» como destino."
             class="bg-gradient-to-r from-red-800 via-amber-600 to-red-800 hover:from-red-750 hover:to-amber-550 border border-red-500/25 text-white py-1.5 px-4 rounded-lg text-[10px] uppercase tracking-widest transition shadow-lg hover:shadow-[0_0_12px_rgba(239,68,68,0.2)] flex items-center gap-2 cursor-pointer font-fantasy"
           >
             <span>📜</span> Descargar PDF
@@ -416,7 +428,7 @@ import { CharacterService, Character } from '../../data/services/character.servi
                     {{ getCalculatedArmorClass() }}
                   </span>
                   <span class="text-[7px] text-neutral-550 font-mono block truncate">
-                    {{ isMonk() ? '(10+Des+Sab)' : (isBarbarian() ? '(10+Des+Con)' : '(10+Des)') }}
+                    {{ getArmorClassFormula() }}
                   </span>
                 </div>
 
@@ -977,167 +989,8 @@ import { CharacterService, Character } from '../../data/services/character.servi
                 </div>
               </div>
 
-              <!-- Conjuros Preparados -->
-              <div class="bg-neutral-900/40 border border-pergamino/15 p-3.5 rounded-xl space-y-3 card-print">
-                <div class="border-b border-neutral-900 pb-1.5 flex justify-between items-center">
-                  <span class="text-[9px] text-pergamino uppercase font-bold tracking-wider font-fantasy">Conjuros Preparados</span>
-                  
-                  <button 
-                    *ngIf="!editSpellsMode"
-                    (click)="startEditingSpells()"
-                    class="text-[7px] text-amber-500 hover:text-amber-400 bg-amber-955/20 border border-amber-900/50 hover:border-amber-500 px-2 py-0.5 rounded font-bold uppercase transition cursor-pointer select-none no-print"
-                  >
-                    ✏️ Gestionar
-                  </button>
-                </div>
-
-                <!-- Modo Vista Normal -->
-                <div *ngIf="!editSpellsMode">
-                  <div *ngIf="character.preparedSpells && character.preparedSpells.length > 0; else noSpells" class="space-y-1 max-h-[220px] overflow-y-auto custom-scrollbar text-left text-[9.5px]">
-                    <div class="grid grid-cols-1 gap-1">
-                      <div 
-                        *ngFor="let spell of character.preparedSpells" 
-                        (click)="viewSpellInGlosary(spell)"
-                        class="px-2.5 py-1.5 bg-fragua/60 border border-neutral-855 hover:border-amber-600/40 rounded flex justify-between items-center cursor-pointer hover:bg-hollin/40 transition group"
-                      >
-                        <span class="font-fantasy text-neutral-200 group-hover:text-amber-500 uppercase text-[8px] font-bold tracking-wide">{{ spell }}</span>
-                        <span class="text-[7px] text-pergamino flex items-center gap-1 group-hover:text-amber-500">📖 Leer Hechizo</span>
-                      </div>
-                    </div>
-                  </div>
-                  <ng-template #noSpells>
-                    <div class="text-center py-4 text-neutral-500 italic text-[9.5px]">
-                      No tienes conjuros preparados. Pulsa "Gestionar" para agregar.
-                    </div>
-                  </ng-template>
-                </div>
-
-                <!-- Modo Edición Directa -->
-                <div *ngIf="editSpellsMode" class="space-y-3 text-left">
-                  <!-- Info del Límite de Hechizos -->
-                  <div class="flex justify-between items-center text-[7.5px] uppercase text-neutral-400 font-mono tracking-wider">
-                    <span>Límite Estimado: {{ getCharacterSpellLimit() }} conjuros</span>
-                    <span class="font-bold text-amber-500">{{ tempPreparedSpells.length }} preparados</span>
-                  </div>
-
-                  <!-- Lista Temporal de Conjuros -->
-                  <div class="space-y-1 max-h-[140px] overflow-y-auto custom-scrollbar border border-neutral-900 p-1.5 rounded bg-neutral-950/20">
-                    <div 
-                      *ngFor="let spell of tempPreparedSpells"
-                      class="px-2 py-1 bg-fragua/80 border border-neutral-850 rounded flex justify-between items-center text-[8px]"
-                    >
-                      <span class="font-fantasy text-neutral-300 uppercase font-bold">{{ spell }}</span>
-                      <button 
-                        (click)="removeSpellFromTemp(spell)"
-                        class="text-[9px] text-red-500 hover:text-red-400 font-bold px-1.5 focus:outline-none transition cursor-pointer"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                    <div *ngIf="tempPreparedSpells.length === 0" class="text-center py-4 text-neutral-500 italic text-[8.5px]">
-                      Ningún conjuro seleccionado.
-                    </div>
-                  </div>
-
-                  <!-- Controles para agregar hechizos -->
-                  <div class="space-y-2 border-t border-neutral-900 pt-2.5 no-print">
-                    <span class="text-[7.5px] uppercase font-bold text-neutral-400 tracking-wider">Catálogo de Conjuros por Nivel:</span>
-                    
-                    <div class="flex flex-col gap-2">
-                      <!-- Buscador y nivel activo -->
-                      <div class="space-y-1.5">
-                        <input 
-                          type="text" 
-                          placeholder="Buscar en este nivel..." 
-                          (input)="spellSearchQuery = $any($event.target).value"
-                          class="bg-neutral-950/80 border border-neutral-800 text-[8px] text-neutral-300 rounded px-2 py-1 w-full focus:outline-none focus:border-amber-600/50"
-                        />
-                        
-                        <!-- Pestañas de niveles -->
-                        <div class="flex flex-wrap gap-1">
-                          <button 
-                            *ngFor="let lvl of getAvailableSpellLevelTabs()"
-                            (click)="activeSpellFilterLevel = lvl"
-                            type="button"
-                            [class.bg-amber-600]="activeSpellFilterLevel === lvl"
-                            [class.text-white]="activeSpellFilterLevel === lvl"
-                            [class.border-amber-500/50]="activeSpellFilterLevel === lvl"
-                            class="text-[6.5px] font-bold uppercase px-1.5 py-0.5 rounded border border-neutral-800 bg-neutral-950/40 text-neutral-400 hover:text-amber-500 hover:border-amber-500/30 transition cursor-pointer select-none"
-                          >
-                            {{ lvl }}
-                          </button>
-                        </div>
-                      </div>
-
-                      <!-- Lista scrollable de hechizos del nivel seleccionado -->
-                      <div class="max-h-[140px] overflow-y-auto custom-scrollbar border border-neutral-900 rounded bg-[#101012]/40 divide-y divide-neutral-950 p-1">
-                        <div 
-                          *ngFor="let spellName of getFilteredSpellsForCurrentLevel()" 
-                          class="flex items-center justify-between py-1 px-1.5 hover:bg-hollin/30 transition group rounded"
-                        >
-                          <span class="text-[7.5px] text-neutral-300 font-medium tracking-wide truncate max-w-[160px] group-hover:text-amber-500" [title]="spellName">
-                            {{ spellName }}
-                          </span>
-                          
-                          <button 
-                            (click)="toggleSpellInTemp(spellName)"
-                            type="button"
-                            [class.bg-emerald-950/20]="isSpellPreparedInTemp(spellName)"
-                            [class.text-emerald-500]="isSpellPreparedInTemp(spellName)"
-                            [class.border-emerald-600/30]="isSpellPreparedInTemp(spellName)"
-                            [class.bg-amber-950/20]="!isSpellPreparedInTemp(spellName)"
-                            [class.text-amber-500]="!isSpellPreparedInTemp(spellName)"
-                            [class.border-amber-900/30]="!isSpellPreparedInTemp(spellName)"
-                            class="text-[6.5px] font-bold uppercase px-1.5 py-0.5 rounded border transition cursor-pointer select-none hover:brightness-125 font-mono"
-                          >
-                            {{ isSpellPreparedInTemp(spellName) ? '✓' : '+' }}
-                          </button>
-                        </div>
-                        
-                        <div *ngIf="getFilteredSpellsForCurrentLevel().length === 0" class="text-center py-4 text-neutral-500 italic text-[7.5px]">
-                          Sin resultados.
-                        </div>
-                      </div>
-
-                      <!-- Campo manual alternativo -->
-                      <div class="space-y-1 pt-1 border-t border-neutral-950">
-                        <span class="text-[6.5px] uppercase font-bold text-neutral-500 tracking-wider">¿No está en el glosario? Escríbelo:</span>
-                        <div class="flex gap-1.5">
-                          <input 
-                            #manualInput
-                            type="text" 
-                            placeholder="Escribe otro hechizo..." 
-                            class="bg-neutral-900 border border-neutral-800 text-[8px] text-neutral-300 rounded px-2 py-1 w-full focus:outline-none focus:border-amber-600/40"
-                          />
-                          <button 
-                            (click)="addSpellToTemp(manualInput.value); manualInput.value = '';"
-                            type="button"
-                            class="bg-amber-600 hover:bg-amber-500 text-white font-bold text-[7.5px] px-2.5 py-1 rounded transition cursor-pointer shrink-0"
-                          >
-                            + Añadir
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Botones de Acción final -->
-                  <div class="flex gap-2 border-t border-neutral-900 pt-2 justify-end no-print">
-                    <button 
-                      (click)="editSpellsMode = false"
-                      class="px-2.5 py-1 text-[8px] font-bold text-neutral-450 hover:text-neutral-250 uppercase transition cursor-pointer"
-                    >
-                      Cancelar
-                    </button>
-                    <button 
-                      (click)="saveSpellsChanges()"
-                      class="px-3.5 py-1 bg-amber-600 hover:bg-amber-500 text-white font-bold text-[8px] rounded uppercase transition cursor-pointer"
-                    >
-                      Guardar Cambios
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <!-- Grimorio: trucos y conjuros preparados según el nivel -->
+              <app-spellbook-panel [character]="character" (spellsChange)="onSpellsSaved($event)"></app-spellbook-panel>
             </div>
 
             <!-- Dote de Origen/Trasfondo -->
@@ -1174,8 +1027,8 @@ import { CharacterService, Character } from '../../data/services/character.servi
           <!-- COLUMNA 2: EQUIPO E INVENTARIO (md:col-span-7) -->
           <div class="md:col-span-7 space-y-4">
             
-            <!-- Monedas y Equipo Inicial -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Monedas -->
+            <div>
               <!-- Monedas -->
               <div class="bg-neutral-900/35 border border-neutral-850 p-3.5 rounded-xl space-y-1.5 card-print">
                 <span class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider font-fantasy block">Monedas de Inicio</span>
@@ -1203,14 +1056,51 @@ import { CharacterService, Character } from '../../data/services/character.servi
                 </div>
               </div>
 
-              <!-- Inventario Inicial -->
-              <div class="bg-neutral-900/30 border border-neutral-855 p-3.5 rounded-xl space-y-1 text-left card-print">
-                <span class="text-[9px] text-neutral-450 uppercase font-bold tracking-wider font-fantasy block border-b border-neutral-900 pb-0.5">Inventario</span>
-                <p class="text-[9.5px] text-neutral-355 leading-relaxed font-light line-clamp-2" [title]="getClassEquipmentOptions(character.class).optionA">
-                  <strong>Clase:</strong> {{ getClassEquipmentOptions(character.class).optionA }}
-                </p>
-              </div>
             </div>
+
+            <!-- Inventario: equipar, desequipar y cantidades -->
+            <section class="inventario" aria-labelledby="inv-titulo">
+              <header class="inv-cabecera">
+                <h3 id="inv-titulo">Inventario</h3>
+                <p>CA actual <strong>{{ getCalculatedArmorClass() }}</strong> <span>{{ getArmorClassFormula() }}</span></p>
+              </header>
+              <p *ngIf="inventoryError" class="aviso aviso-error" role="alert">{{ inventoryError }}</p>
+              <ul class="inv-lista">
+                <li *ngFor="let item of getMergedIndividualItems()" [class.equipado]="isItemEquipped(item.name)">
+                  <div class="inv-objeto">
+                    <span class="inv-nombre">{{ item.name }}</span>
+                    <span class="inv-tipo">
+                      {{ itemKindLabel(item.name) }}
+                      <span *ngIf="isItemEquipped(item.name)" class="inv-marca">Equipado</span>
+                      <em *ngIf="itemWarning(item.name) as aviso">{{ aviso }}</em>
+                    </span>
+                  </div>
+                  <div class="inv-cantidad" role="group" [attr.aria-label]="'Cantidad de ' + item.name">
+                    <button type="button" (click)="changeItemQuantity(item.name, -1)" [attr.aria-label]="'Quitar una unidad de ' + item.name">−</button>
+                    <span>{{ item.quantity }}</span>
+                    <button type="button" (click)="changeItemQuantity(item.name, 1)" [attr.aria-label]="'Añadir una unidad de ' + item.name">+</button>
+                  </div>
+                  <button
+                    *ngIf="canEquip(item.name)"
+                    type="button"
+                    class="btn-hierro inv-equipar"
+                    [class.activo]="isItemEquipped(item.name)"
+                    [attr.aria-pressed]="isItemEquipped(item.name)"
+                    (click)="toggleItemEquipped(item.name)"
+                  >{{ isItemEquipped(item.name) ? 'Desequipar' : 'Equipar' }}</button>
+                </li>
+                <li *ngIf="getMergedIndividualItems().length === 0" class="inv-vacio">Tu inventario está vacío. Añade tu primer objeto abajo.</li>
+              </ul>
+              <form class="inv-anadir" (ngSubmit)="addFromForm(nuevoObjeto, nuevaCantidad)">
+                <label class="sr" for="inv-nuevo">Objeto a añadir</label>
+                <input id="inv-nuevo" #nuevoObjeto name="nuevoObjeto" list="inv-catalogo" placeholder="Añadir objeto: espada larga, cuerda, antorcha…" autocomplete="off" />
+                <datalist id="inv-catalogo"><option *ngFor="let n of equipmentCatalog" [value]="n"></option></datalist>
+                <label class="sr" for="inv-cantidad">Cantidad</label>
+                <input id="inv-cantidad" #nuevaCantidad name="nuevaCantidad" type="number" min="1" max="999" value="1" />
+                <button type="submit" class="btn-hierro">Añadir</button>
+              </form>
+              <p class="inv-ayuda">Solo las armas, armaduras y escudos equipados cuentan para la CA y los ataques. Al ponerte otra armadura se quita la anterior.</p>
+            </section>
 
             <!-- Especificaciones del Equipo -->
             <div class="space-y-3">
@@ -1441,8 +1331,44 @@ import { CharacterService, Character } from '../../data/services/character.servi
 
       </div>
     </div>
+    </div>
+
+    <!-- Hoja para imprimir / guardar como PDF (solo visible al imprimir) -->
+    <app-sheet-print class="solo-impresion" [data]="printData"></app-sheet-print>
   `,
   styles: [`
+    /* ── Inventario (tamaños legibles; el resto de la hoja se irá migrando) ── */
+    .inventario { background: var(--color-fragua); border: 1px solid color-mix(in srgb, var(--color-pergamino) 12%, transparent); border-radius: 10px; padding: 1.1rem 1.2rem 1.25rem; display: grid; gap: 0.85rem; font-size: 0.95rem; text-align: left; }
+    .inv-cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; }
+    .inv-cabecera h3 { font-family: var(--font-serif); font-weight: 700; font-size: 1.5rem; margin: 0; color: var(--color-pergamino); }
+    .inv-cabecera p { margin: 0; color: var(--color-ceniza); }
+    .inv-cabecera strong { color: var(--color-pergamino); font-size: 1.25rem; margin: 0 0.2rem; }
+    .inv-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+    .inv-lista > li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.75rem; background: var(--color-yunque); border: 1px solid transparent; border-radius: 8px; padding: 0.55rem 0.7rem; }
+    .inv-lista > li.equipado { border-color: color-mix(in srgb, var(--color-brasa) 50%, transparent); background: color-mix(in srgb, var(--color-brasa) 8%, var(--color-yunque)); }
+    .inv-objeto { display: grid; gap: 0.1rem; min-width: 0; }
+    .inv-nombre { font-weight: 700; color: var(--color-pergamino); }
+    .inv-tipo { color: var(--color-ceniza); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: center; }
+    .inv-tipo em { color: #f0b37e; font-style: normal; }
+    .inv-marca { color: #fff3e0; background: var(--color-brasa); border-radius: 999px; padding: 0 0.5rem; font-size: 0.78rem; font-weight: 700; }
+    .inv-cantidad { display: inline-flex; align-items: center; border: 1px solid color-mix(in srgb, var(--color-pergamino) 16%, transparent); border-radius: 6px; overflow: hidden; }
+    .inv-cantidad button { width: 2rem; height: 2rem; background: var(--color-fragua); color: var(--color-pergamino); border: 0; font-size: 1.1rem; cursor: pointer; }
+    .inv-cantidad button:hover { background: color-mix(in srgb, var(--color-brasa) 18%, var(--color-fragua)); }
+    .inv-cantidad span { min-width: 2.2rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .inv-equipar { min-width: 7.5rem; }
+    .inv-equipar.activo { border-color: var(--color-brasa); }
+    .inv-vacio { display: block !important; color: var(--color-ceniza); }
+    .inv-anadir { display: grid; grid-template-columns: 1fr 5rem auto; gap: 0.5rem; }
+    .inv-anadir input { background: var(--color-yunque); color: var(--color-pergamino); border: 1px solid color-mix(in srgb, var(--color-pergamino) 14%, transparent); border-radius: 6px; padding: 0.55rem 0.7rem; font: inherit; min-width: 0; }
+    .inv-ayuda { margin: 0; color: var(--color-ceniza); font-size: 0.875rem; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    @media (max-width: 560px) {
+      .inv-lista > li { grid-template-columns: 1fr auto; }
+      .inv-equipar { grid-column: 1 / -1; }
+      .inv-anadir { grid-template-columns: 1fr 4.5rem; }
+      .inv-anadir button { grid-column: 1 / -1; }
+    }
+
     .font-fantasy {
       font-family: var(--font-serif);
     }
@@ -1597,113 +1523,225 @@ export class CharacterSheetComponent implements OnInit {
   activeSpellFilterLevel = 'Trucos';
   spellSearchQuery = '';
   
+  // ── Inventario y equipo ──────────────────────────────────────────────
+  private authService = inject(AuthService);
+  private contentService = inject(ContentService);
+  inventoryError = '';
+  printData: PrintSheet | null = null;
+  private spellCatalog: ContentSpell[] = [];
+  readonly equipmentCatalog = [...WEAPONS.map(w => w.name), ...ARMORS.map(a => a.name)].sort((a, b) => a.localeCompare(b, 'es'));
+
+  /** Inventario guardado; si el personaje aún no tiene, el equipo inicial de su clase. */
+  getInventory(): Record<string, number> {
+    const inv = this.character?.inventory;
+    if (inv && Object.keys(inv).length) return inv;
+    return Object.fromEntries(this.getStartingItems().map(i => [i.name, i.quantity]));
+  }
+
+  getMergedIndividualItems(): { name: string, quantity: number }[] {
+    return Object.entries(this.getInventory())
+      .filter(([, q]) => Number(q) > 0)
+      .map(([name, quantity]) => ({ name, quantity: Number(quantity) }));
+  }
+
+  getEquippedNames(): string[] {
+    const names = Object.keys(this.getInventory());
+    const saved = this.character?.equipped;
+    return (saved ?? defaultEquipped(names)).filter(e => names.includes(e));
+  }
+
+  getEquippedItems(): { name: string, quantity: number }[] {
+    const equipped = this.getEquippedNames();
+    return this.getMergedIndividualItems().filter(i => equipped.includes(i.name));
+  }
+
+  isItemEquipped(name: string): boolean {
+    return this.getEquippedNames().includes(name);
+  }
+
+  canEquip(name: string): boolean {
+    return isEquippable(name);
+  }
+
+  itemKindLabel(name: string): string {
+    const weapon = findWeapon(name);
+    if (weapon) return `Arma ${weapon.category} · ${weapon.damageDie} ${weapon.damageType.toLowerCase()}`;
+    const armor = findArmor(name);
+    if (armor) return armor.kind === 'escudo' ? 'Escudo · +2 CA' : `Armadura ${armor.kind} · CA ${armorAcLabel(armor)}`;
+    return 'Objeto';
+  }
+
+  /** Avisos de reglas: competencia y Fuerza mínima. */
+  itemWarning(name: string): string | null {
+    if (!this.character) return null;
+    const weapon = findWeapon(name);
+    if (weapon && !this.isProficientWithWeapon(weapon.name, weapon.category)) return 'Sin competencia: no sumas tu bonificador';
+    const armor = findArmor(name);
+    if (armor) {
+      const prof = { ligera: 'ligeras', media: 'medias', pesada: 'pesadas', escudo: 'escudos' } as const;
+      if (!this.hasClassArmorProficiency(prof[armor.kind])) return 'Sin competencia: desventaja y no puedes lanzar conjuros';
+      if (armor.strength && (this.character.stats?.strength ?? 10) < armor.strength) return `Requiere Fue ${armor.strength}: −3 m de velocidad`;
+    }
+    return null;
+  }
+
+  toggleItemEquipped(name: string): void {
+    this.saveInventory(this.getInventory(), toggleEquipped(this.getEquippedNames(), name));
+  }
+
+  changeItemQuantity(name: string, delta: number): void {
+    const inventory = { ...this.getInventory() };
+    const next = (Number(inventory[name]) || 0) + delta;
+    if (next <= 0) {
+      if (!confirm(`¿Quitar ${name} del inventario?`)) return;
+      delete inventory[name];
+    } else {
+      inventory[name] = Math.min(next, 999);
+    }
+    this.saveInventory(inventory, this.getEquippedNames().filter(e => e in inventory));
+  }
+
+  addFromForm(nameInput: HTMLInputElement, quantityInput: HTMLInputElement): void {
+    const raw = nameInput.value.trim();
+    if (!raw) return;
+    const quantity = Math.min(Math.max(Math.floor(Number(quantityInput.value) || 1), 1), 999);
+    // Usa el nombre del catálogo si coincide (así se reconoce como arma o armadura).
+    const name = findWeapon(raw)?.name ?? findArmor(raw)?.name ?? raw.slice(0, 60);
+    const inventory = { ...this.getInventory() };
+    inventory[name] = Math.min((Number(inventory[name]) || 0) + quantity, 999);
+    this.saveInventory(inventory, this.getEquippedNames());
+    nameInput.value = '';
+    quantityInput.value = '1';
+  }
+
+  private saveInventory(inventory: Record<string, number>, equipped: string[]): void {
+    if (!this.character?.id) return;
+    const previous = { inventory: this.character.inventory, equipped: this.character.equipped };
+    // Se muestra el cambio al momento y se deshace si el servidor falla.
+    this.character = { ...this.character, inventory, equipped };
+    this.inventoryError = '';
+    this.cdr.detectChanges();
+    this.characterService.updateCharacter(this.character.id!, { inventory, equipped }).subscribe({
+      error: (err) => {
+        this.character = { ...this.character!, ...previous };
+        this.inventoryError = apiErrorMessage(err, 'No se pudo guardar el inventario. Inténtalo de nuevo.');
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  onSpellsSaved(spells: string[]): void {
+    if (!this.character) return;
+    this.character = { ...this.character, preparedSpells: spells };
+    this.cdr.detectChanges();
+  }
+
+  /** Carga la lista de conjuros de la clase para la hoja impresa. */
+  private loadSpellCatalog(): void {
+    if (!this.character) return;
+    const profile = getSpellcastingProfile(this.character.class, this.character.subclass, this.character.level);
+    if (!profile) return;
+    this.contentService.spellsForClass(profile.listClass).subscribe({ next: (list) => (this.spellCatalog = list), error: () => {} });
+  }
+
+  private buildPrintData(): PrintSheet {
+    const c = this.character!;
+    const skills: [string, string, string][] = [
+      ['Acrobacias', 'dexterity', 'Des'], ['Atletismo', 'strength', 'Fue'], ['Conocimiento arcano', 'intelligence', 'Int'],
+      ['Engaño', 'charisma', 'Car'], ['Historia', 'intelligence', 'Int'], ['Interpretación', 'charisma', 'Car'],
+      ['Intimidación', 'charisma', 'Car'], ['Investigación', 'intelligence', 'Int'], ['Juego de manos', 'dexterity', 'Des'],
+      ['Medicina', 'wisdom', 'Sab'], ['Naturaleza', 'intelligence', 'Int'], ['Percepción', 'wisdom', 'Sab'],
+      ['Perspicacia', 'wisdom', 'Sab'], ['Persuasión', 'charisma', 'Car'], ['Religión', 'intelligence', 'Int'],
+      ['Sigilo', 'dexterity', 'Des'], ['Supervivencia', 'wisdom', 'Sab'], ['Trato con animales', 'wisdom', 'Sab'],
+    ];
+    const strip = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const perception = Number(this.getSkillModifier('wisdom', 'Percepción'));
+    const profile = getSpellcastingProfile(c.class, c.subclass, c.level);
+    const feat = this.getFeatInfo(this.getBackgroundData(c.background).keyFeat);
+    const equipped = this.getEquippedNames();
+
+    let spellcasting: PrintSheet['spellcasting'] = null;
+    if (profile && this.isSpellcaster()) {
+      const norm = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+      const chosen = (c.preparedSpells ?? []).map(name => {
+        const data = this.spellCatalog.find(sp => norm(sp.name) === norm(name));
+        const tags = data ? [schoolName(data.school), data.concentration ? 'Concentración' : '', data.ritual ? 'Ritual' : ''].filter(Boolean).join(' · ') : '';
+        return { level: data?.level ?? 1, name, tags, summary: data?.shortDescription ?? this.getSpellDescription(name) ?? '' };
+      });
+      const levels = [...new Set(chosen.map(x => x.level))].sort((a, b) => a - b);
+      spellcasting = {
+        ability: this.getSpellcastingAbilityName(),
+        saveDc: this.getSpellSaveDC(),
+        attack: this.getSpellAttackBonus(),
+        slots: Object.entries(profile.slots).map(([level, count]) => ({ level: Number(level), count })),
+        groups: levels.map(lvl => ({
+          label: lvl === 0 ? 'Trucos' : `Nivel ${lvl}`,
+          spells: chosen.filter(x => x.level === lvl).sort((a, b) => a.name.localeCompare(b.name, 'es')),
+        })),
+      };
+    }
+
+    return {
+      name: c.name,
+      player: this.authService.currentUser()?.username ?? '',
+      classLine: `${c.class} ${c.level}${c.subclass ? ` (${c.subclass})` : ''}`,
+      speciesLine: `${c.race}${c.originLineage ? ` (${c.originLineage})` : ''}`,
+      background: c.background,
+      level: c.level,
+      xp: c.levelingMode === 'xp' ? (c.xp ?? 0) : null,
+      proficiencyBonus: `+${this.getProficiencyBonus()}`,
+      abilities: this.getAttributesArray(c).map(a => ({
+        name: a.name, abbr: a.key, score: a.value, mod: this.getFinalModifier(a.keyLow),
+        save: this.getSavingThrowModifier(a.key), saveProficient: this.hasClassSavingThrowProficiency(a.key),
+      })),
+      skills: skills.map(([name, attr, abbr]) => ({ name, abbr, mod: this.getSkillModifier(attr, name), proficient: this.hasSkillProficiency(name) })),
+      passivePerception: 10 + (Number.isFinite(perception) ? perception : 0),
+      armorClass: this.getCalculatedArmorClass(),
+      armorFormula: this.getArmorClassFormula(),
+      initiative: this.getFinalModifier('dexterity'),
+      speed: this.getOriginData(c.race).speed,
+      size: c.sizeClass || 'Mediano',
+      hpMax: this.getMaxHp(),
+      hpCurrent: this.getCurrentHp(),
+      hitDice: `${c.level}d${this.getClassHitDie()}`,
+      heroicInspiration: this.hasHeroicInspiration(),
+      attacks: this.getEquippedWeaponsDetails().map((w: any) => ({
+        name: w.quantity > 1 ? `${w.name} (${w.quantity})` : w.name,
+        bonus: w.attackBonus,
+        damage: w.fullDamage,
+        type: String(w.damageType).toLowerCase(),
+        notes: [w.properties !== '—' ? w.properties : '', this.hasWeaponMastery() ? w.mastery : ''].filter(Boolean).join(' · '),
+      })),
+      proficiencies: [
+        { label: 'Armaduras', value: (['ligeras', 'medias', 'pesadas', 'escudos'] as const).filter(t => this.hasClassArmorProficiency(t)).join(', ') || 'Ninguna' },
+        { label: 'Armas', value: this.getClassWeaponsProficiency() },
+        { label: 'Herramientas', value: this.getBackgroundData(c.background).tools || '—' },
+        { label: 'Idiomas', value: this.getOriginData(c.race).language },
+      ],
+      features: this.getActiveFeatures().map(name => ({ name, description: strip(this.getFeatureDescription(name) || '') })),
+      feat: feat?.title ? { title: feat.title, benefits: feat.benefits.map(strip) } : null,
+      inventory: this.getMergedIndividualItems().map(i => ({ ...i, equipped: equipped.includes(i.name) })),
+      gold: this.getStartingGold(),
+      spellcasting,
+      appearance: [
+        { label: 'Altura', value: c.height ? `${String(c.height).replace('.', ',')} m` : '—' },
+        { label: 'Tamaño', value: c.sizeClass || '—' },
+      ],
+      physicalDesc: c.physicalDesc || '',
+      history: c.history || '',
+      notes: c.personalNotes || '',
+      generatedOn: new Date().toLocaleDateString('es'),
+    };
+  }
+
   // Control interactivo de ranuras de conjuro usadas
   usedSpellSlots: { [key: number]: number } = {};
 
   getSpellSlotsList(): { level: number, max: number }[] {
     if (!this.character) return [];
-    const lvl = this.character.level || 1;
-    const className = this.character.class.toLowerCase();
-    
-    const isFullCaster = className.includes('hechicero') || className.includes('bardo') || 
-                          className.includes('clérigo') || className.includes('clerigo') || 
-                          className.includes('druida') || className.includes('mago');
-    
-    if (isFullCaster) {
-      const progression: { [key: number]: { [lvl: number]: number } } = {
-        1: { 1: 2 },
-        2: { 1: 3 },
-        3: { 1: 4, 2: 2 },
-        4: { 1: 4, 2: 3 },
-        5: { 1: 4, 2: 3, 3: 2 },
-        6: { 1: 4, 2: 3, 3: 3 },
-        7: { 1: 4, 2: 3, 3: 3, 4: 1 },
-        8: { 1: 4, 2: 3, 3: 3, 4: 2 },
-        9: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 1 },
-        10: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2 },
-        11: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1 },
-        12: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1 },
-        13: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1, 7: 1 },
-        14: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1, 7: 1 },
-        15: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1 },
-        16: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1 },
-        17: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1, 9: 1 },
-        18: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1, 9: 1 },
-        19: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 3, 6: 1, 7: 1, 8: 1, 9: 1 },
-        20: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 3, 6: 2, 7: 2, 8: 1, 9: 1 }
-      };
-      
-      const slots = progression[lvl] || {};
-      return Object.keys(slots).map(k => ({ level: Number(k), max: slots[Number(k)] }));
-    }
-
-    if (className.includes('brujo')) {
-      let slotLevel = 1;
-      let count = 1;
-      if (lvl >= 2) count = 2;
-      if (lvl >= 3) slotLevel = 2;
-      if (lvl >= 5) slotLevel = 3;
-      if (lvl >= 7) slotLevel = 4;
-      if (lvl >= 9) slotLevel = 5;
-      if (lvl >= 11) count = 3;
-      if (lvl >= 17) count = 4;
-      return [{ level: slotLevel, max: count }];
-    }
-
-    if (className.includes('explorador')) {
-      const progression: { [key: number]: { [lvl: number]: number } } = {
-        1: {},
-        2: { 1: 2 },
-        3: { 1: 3 },
-        4: { 1: 3 },
-        5: { 1: 4, 2: 2 },
-        6: { 1: 4, 2: 2 },
-        7: { 1: 4, 2: 3 },
-        8: { 1: 4, 2: 3 },
-        9: { 1: 4, 2: 3, 3: 2 },
-        10: { 1: 4, 2: 3, 3: 2 },
-        11: { 1: 4, 2: 3, 3: 3 },
-        12: { 1: 4, 2: 3, 3: 3 },
-        13: { 1: 4, 2: 3, 3: 3, 4: 1 },
-        14: { 1: 4, 2: 3, 3: 3, 4: 1 },
-        15: { 1: 4, 2: 3, 3: 3, 4: 2 },
-        16: { 1: 4, 2: 3, 3: 3, 4: 2 },
-        17: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 1 },
-        18: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 1 },
-        19: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2 },
-        20: { 1: 4, 2: 3, 3: 3, 4: 3, 5: 2 }
-      };
-      const slots = progression[lvl] || {};
-      return Object.keys(slots).map(k => ({ level: Number(k), max: slots[Number(k)] }));
-    }
-
-    if (className.includes('guerrero') && this.character.subclass && this.character.subclass.toLowerCase().includes('arcano')) {
-      const progression: { [key: number]: { [lvl: number]: number } } = {
-        1: {}, 2: {},
-        3: { 1: 2 },
-        4: { 1: 3 },
-        5: { 1: 3 },
-        6: { 1: 3 },
-        7: { 1: 4, 2: 2 },
-        8: { 1: 4, 2: 2 },
-        9: { 1: 4, 2: 2 },
-        10: { 1: 4, 2: 3 },
-        11: { 1: 4, 2: 3 },
-        12: { 1: 4, 2: 3 },
-        13: { 1: 4, 2: 3, 3: 2 },
-        14: { 1: 4, 2: 3, 3: 2 },
-        15: { 1: 4, 2: 3, 3: 2 },
-        16: { 1: 4, 2: 3, 3: 3 },
-        17: { 1: 4, 2: 3, 3: 3 },
-        18: { 1: 4, 2: 3, 3: 3 },
-        19: { 1: 4, 2: 3, 3: 3, 4: 1 },
-        20: { 1: 4, 2: 3, 3: 3, 4: 1 }
-      };
-      const slots = progression[lvl] || {};
-      return Object.keys(slots).map(k => ({ level: Number(k), max: slots[Number(k)] }));
-    }
-
-    return [];
+    const profile = getSpellcastingProfile(this.character.class, this.character.subclass, this.character.level);
+    if (!profile) return [];
+    return Object.entries(profile.slots).map(([level, max]) => ({ level: Number(level), max }));
   }
 
   getUsedSlotsForLevel(spellLevel: number): number {
@@ -2336,36 +2374,22 @@ export class CharacterSheetComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
+  private armorClass() {
+    return computeArmorClass(this.getEquippedNames(), {
+      dexMod: this.getFinalModifierValue('dexterity'),
+      conMod: this.getFinalModifierValue('constitution'),
+      wisMod: this.getFinalModifierValue('wisdom'),
+      isMonk: this.isMonk(),
+      isBarbarian: this.isBarbarian(),
+    });
+  }
+
   getCalculatedArmorClass(): number {
-    if (!this.character) return 10;
-    const dexMod = this.getFinalModifierValue('dexterity');
-    const wisMod = this.getFinalModifierValue('wisdom');
-    const conMod = this.getFinalModifierValue('constitution');
-    
-    const armors = this.getEquippedArmorsDetails();
-    const hasShield = armors.some(a => a.name.toLowerCase().includes('escudo'));
-    const bodyArmor = armors.find(a => !a.name.toLowerCase().includes('escudo'));
-    
-    if (this.isMonk() && !bodyArmor && !hasShield) {
-      return 10 + dexMod + wisMod;
-    }
-    
-    if (this.isBarbarian() && !bodyArmor) {
-      const shieldBonus = hasShield ? 2 : 0;
-      return 10 + dexMod + conMod + shieldBonus;
-    }
-    
-    if (bodyArmor) {
-      let baseAC = 10 + dexMod;
-      if (bodyArmor.ca.includes('16')) baseAC = 16;
-      else if (bodyArmor.ca.includes('14')) baseAC = 14 + Math.min(2, dexMod);
-      else if (bodyArmor.ca.includes('11')) baseAC = 11 + dexMod;
-      else if (bodyArmor.ca.includes('12')) baseAC = 12 + dexMod;
-      const shieldBonus = hasShield ? 2 : 0;
-      return baseAC + shieldBonus;
-    }
-    
-    return 10 + dexMod + (hasShield ? 2 : 0);
+    return this.character ? this.armorClass().value : 10;
+  }
+
+  getArmorClassFormula(): string {
+    return this.character ? this.armorClass().formula : '';
   }
 
   // Hacer Math disponible en la plantilla
@@ -3105,6 +3129,7 @@ export class CharacterSheetComponent implements OnInit {
           this.character.currentHp = this.calculateMaxHp();
         }
         this.loading = false;
+        this.loadSpellCatalog();
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -3117,8 +3142,27 @@ export class CharacterSheetComponent implements OnInit {
     });
   }
 
+  /** Abre el diálogo de impresión con la hoja en formato A4 (elige «Guardar como PDF»). */
   downloadPdf(): void {
-    window.print();
+    if (!this.character) return;
+    this.printData = this.buildPrintData();
+    this.cdr.detectChanges();
+    const previousTitle = document.title;
+    // El navegador usa el título como nombre del archivo PDF.
+    document.title = `${this.character.name} - Hoja de personaje`;
+    setTimeout(() => {
+      window.print();
+      document.title = previousTitle;
+    }, 60);
+  }
+
+  /** También al imprimir con Ctrl+P. */
+  @HostListener('window:beforeprint')
+  onBeforePrint(): void {
+    if (this.character) {
+      this.printData = this.buildPrintData();
+      this.cdr.detectChanges();
+    }
   }
 
   getModifier(score: number): string {
@@ -3645,7 +3689,8 @@ export class CharacterSheetComponent implements OnInit {
     return classGold + bgGold;
   }
 
-  getMergedIndividualItems(): { name: string, quantity: number }[] {
+  /** Armas y armaduras con las que empieza la clase (inventario inicial). */
+  getStartingItems(): { name: string, quantity: number }[] {
     if (!this.character) return [];
     const className = this.character.class.toLowerCase();
     const items: { name: string, quantity: number }[] = [];
@@ -3722,172 +3767,13 @@ export class CharacterSheetComponent implements OnInit {
   }
 
   getEquippedWeaponsDetails(): any[] {
-    const list = this.getMergedIndividualItems();
-    const weaponTable: { [key: string]: { name: string; damageDie: string; damageType: string; properties: string; mastery: string; weight: string; price: string; description: string; category: 'sencilla' | 'marcial'; type: 'cuerpo a cuerpo' | 'a distancia'; finesse: boolean } } = {
-      'espada larga': {
-        name: 'Espada larga',
-        damageDie: '1d8',
-        damageType: 'Cortante',
-        properties: 'Versátil (1d10)',
-        mastery: 'Debilitar',
-        weight: '1,5 kg',
-        price: '15 po',
-        description: 'Debilitar: Si aciertas a una criatura con esta arma, tendrá desventaja en su próxima tirada de ataque antes del principio de tu siguiente turno.',
-        category: 'marcial',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      },
-      'ballesta ligera': {
-        name: 'Ballesta ligera',
-        damageDie: '1d8',
-        damageType: 'Perforante',
-        properties: 'A dos manos, munición (alcance 24/96; virote), recarga',
-        mastery: 'Ralentizar',
-        weight: '2,5 kg',
-        price: '25 po',
-        description: 'Ralentizar: Si aciertas a una criatura con esta arma y le causas daño, puedes reducir su velocidad en 3 m hasta el principio de tu siguiente turno.',
-        category: 'sencilla',
-        type: 'a distancia',
-        finesse: false
-      },
-      'lanza': {
-        name: 'Lanza',
-        damageDie: '1d6',
-        damageType: 'Perforante',
-        properties: 'Arrojadiza (alcance 6/18), versátil (1d8)',
-        mastery: 'Debilitar',
-        weight: '1,5 kg',
-        price: '1 po',
-        description: 'Debilitar: Si aciertas a una criatura con esta arma, tendrá desventaja en su próxima tirada de ataque antes del principio de tu siguiente turno.',
-        category: 'sencilla',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      },
-      'daga': {
-        name: 'Daga',
-        damageDie: '1d4',
-        damageType: 'Perforante',
-        properties: 'Arrojadiza (alcance 6/18), ligera, sutil',
-        mastery: 'Mellar',
-        weight: '0,5 kg',
-        price: '2 po',
-        description: 'Mellar: Cuando hagas el ataque extra de la propiedad "ligera", puedes hacerlo como parte de la acción de atacar en vez de como acción adicional. Solo puedes hacer este ataque extra una vez por turno.',
-        category: 'sencilla',
-        type: 'cuerpo a cuerpo',
-        finesse: true
-      },
-      'arco corto': {
-        name: 'Arco corto',
-        damageDie: '1d6',
-        damageType: 'Perforante',
-        properties: 'A dos manos, munición (alcance 24/96; flecha)',
-        mastery: 'Molestar',
-        weight: '1 kg',
-        price: '25 po',
-        description: 'Molestar: Si aciertas a una criatura con esta arma y le causas daño, tendrás ventaja en tu siguiente tirada de ataque contra esa criatura antes del final de tu siguiente turno.',
-        category: 'sencilla',
-        type: 'a distancia',
-        finesse: false
-      },
-      'bastón': {
-        name: 'Bastón',
-        damageDie: '1d6',
-        damageType: 'Contundente',
-        properties: 'Versátil (1d8)',
-        mastery: 'Derribar',
-        weight: '2 kg',
-        price: '2 pp',
-        description: 'Derribar: Si aciertas a una criatura con esta arma, puedes obligarla a hacer una tirada de salvación de Constitución (CD 8 + mod. Característica + BC). Si la falla, quedará derribada.',
-        category: 'sencilla',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      },
-      'hacha de mano': {
-        name: 'Hacha de mano',
-        damageDie: '1d6',
-        damageType: 'Cortante',
-        properties: 'Arrojadiza (alcance 6/18), ligera',
-        mastery: 'Molestar',
-        weight: '1 kg',
-        price: '5 po',
-        description: 'Molestar: Si aciertas a una criatura con esta arma y le causas daño, tendrás ventaja en tu siguiente tirada de ataque contra esa criatura antes del final de tu siguiente turno.',
-        category: 'sencilla',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      },
-      'hoz': {
-        name: 'Hoz',
-        damageDie: '1d4',
-        damageType: 'Cortante',
-        properties: 'Ligera',
-        mastery: 'Mellar',
-        weight: '1 kg',
-        price: '1 po',
-        description: 'Mellar: Cuando hagas el ataque extra de la propiedad "ligera", puedes hacerlo como parte de la acción de atacar en vez de como acción adicional.',
-        category: 'sencilla',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      },
-      'jabalina': {
-        name: 'Jabalina',
-        damageDie: '1d6',
-        damageType: 'Perforante',
-        properties: 'Arrojadiza (alcance 9/36)',
-        mastery: 'Ralentizar',
-        weight: '1 kg',
-        price: '5 pp',
-        description: 'Ralentizar: Si aciertas a una criatura con esta arma y le causas daño, puedes reducir su velocidad en 3 m hasta el principio de tu siguiente turno.',
-        category: 'sencilla',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      },
-      'garrote': {
-        name: 'Garrote',
-        damageDie: '1d4',
-        damageType: 'Contundente',
-        properties: 'Ligero',
-        mastery: 'Ralentizar',
-        weight: '1 kg',
-        price: '1 pp',
-        description: 'Ralentizar: Si aciertas a una criatura con esta arma y le causas daño, puedes reducir su velocidad en 3 m hasta el principio de tu siguiente turno.',
-        category: 'sencilla',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      },
-      'maza': {
-        name: 'Maza',
-        damageDie: '1d6',
-        damageType: 'Contundente',
-        properties: '—',
-        mastery: 'Debilitar',
-        weight: '2 kg',
-        price: '5 po',
-        description: 'Debilitar: Si aciertas a una criatura con esta arma, tendrá desventaja en su próxima tirada de ataque antes del principio de tu siguiente turno.',
-        category: 'sencilla',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      },
-      'hacha a dos manos': {
-        name: 'Hacha a dos manos',
-        damageDie: '1d12',
-        damageType: 'Cortante',
-        properties: 'A dos manos, pesada',
-        mastery: 'Cortar',
-        weight: '3,5 kg',
-        price: '30 po',
-        description: 'Cortar: Si aciertas un ataque con esta arma, el daño sobrante se propaga a una criatura adyacente si superas su CA (máximo tu mod. característica).',
-        category: 'marcial',
-        type: 'cuerpo a cuerpo',
-        finesse: false
-      }
-    };
+    const list = this.getEquippedItems();
 
     const details: any[] = [];
     list.forEach(item => {
-      const nameLower = item.name.toLowerCase().trim();
-      const matchKey = Object.keys(weaponTable).find(k => nameLower.includes(k) || k.includes(nameLower));
-      if (matchKey) {
-        const weaponData = { ...weaponTable[matchKey] };
+      const found = findWeapon(item.name);
+      if (found) {
+        const weaponData = { ...found };
         const quantity = item.quantity || 1;
         const isProficient = this.isProficientWithWeapon(weaponData.name, weaponData.category);
         const profBonus = isProficient ? this.getProficiencyBonus() : 0;
@@ -3930,73 +3816,19 @@ export class CharacterSheetComponent implements OnInit {
   }
 
   getEquippedArmorsDetails(): any[] {
-    const list = this.getMergedIndividualItems();
-    const armorTable: { [key: string]: { name: string; type: string; ca: string; strength: string; stealth: string; weight: string; price: string } } = {
-      'cota de malla': {
-        name: 'Cota de malla',
-        type: 'Pesada (10 min de poner, 5 min de quitar)',
-        ca: '16',
-        strength: 'Fue 13',
-        stealth: 'Desventaja',
-        weight: '27,5 kg',
-        price: '75 po'
-      },
-      'cota de escamas': {
-        name: 'Cota de escamas',
-        type: 'Media (5 min de poner, 1 min de quitar)',
-        ca: '14 + mod. Des (máx. 2)',
-        strength: '—',
-        stealth: 'Desventaja',
-        weight: '22,5 kg',
-        price: '50 po'
-      },
-      'armadura de cuero': {
-        name: 'Armadura de cuero',
-        type: 'Ligera (1 min de poner/quitar)',
-        ca: '11 + mod. Des',
-        strength: '—',
-        stealth: '—',
-        weight: '5 kg',
-        price: '10 po'
-      },
-      'armadura acolchada': {
-        name: 'Armadura acolchada',
-        type: 'Ligera (1 min de poner/quitar)',
-        ca: '11 + mod. Des',
-        strength: '—',
-        stealth: 'Desventaja',
-        weight: '4 kg',
-        price: '5 po'
-      },
-      'cuero tachonado': {
-        name: 'Armadura de cuero tachonado',
-        type: 'Ligera (1 min de poner/quitar)',
-        ca: '12 + mod. Des',
-        strength: '—',
-        stealth: '—',
-        weight: '6,5 kg',
-        price: '45 po'
-      },
-      'escudo': {
-        name: 'Escudo',
-        type: 'Escudo (acción de equipar/desequipar)',
-        ca: '+2',
-        strength: '—',
-        stealth: '—',
-        weight: '3 kg',
-        price: '10 po'
-      }
-    };
-
-    const details: any[] = [];
-    list.forEach(item => {
-      const nameLower = item.name.toLowerCase().trim();
-      const matchKey = Object.keys(armorTable).find(k => nameLower.includes(k) || k.includes(nameLower));
-      if (matchKey) {
-        details.push(armorTable[matchKey]);
-      }
-    });
-    return details;
+    const kinds: Record<string, string> = { ligera: 'Ligera', media: 'Media', pesada: 'Pesada', escudo: 'Escudo' };
+    return this.getEquippedItems()
+      .map(item => findArmor(item.name))
+      .filter((a): a is NonNullable<ReturnType<typeof findArmor>> => !!a)
+      .map(a => ({
+        name: a.name,
+        type: kinds[a.kind],
+        ca: armorAcLabel(a),
+        strength: a.strength ? `Fue ${a.strength}` : '—',
+        stealth: a.stealthDisadvantage ? 'Desventaja' : '—',
+        weight: a.weight,
+        price: a.price,
+      }));
   }
 
   hasClassArmorProficiency(type: 'ligeras' | 'medias' | 'pesadas' | 'escudos'): boolean {
@@ -4068,6 +3900,8 @@ export class CharacterSheetComponent implements OnInit {
     if (name.includes('mago')) return 'INT';
     if (name.includes('clérigo') || name.includes('clerigo') || name.includes('druida') || name.includes('explorador')) return 'SAB';
     if (name.includes('bardo') || name.includes('hechicero') || name.includes('brujo') || name.includes('paladín') || name.includes('paladin')) return 'CAR';
+    // Caballero arcano y embaucador arcano usan Inteligencia
+    if (this.character.subclass && this.character.subclass.toLowerCase().includes('arcano')) return 'INT';
     return 'Ninguna';
   }
 

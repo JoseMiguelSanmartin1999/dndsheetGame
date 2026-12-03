@@ -59,6 +59,13 @@ export interface Character {
   height: number;
   sizeClass: string;
   personalNotes?: string;
+  /** { nombreObjeto: cantidad } */
+  inventory?: Record<string, number>;
+  /** Objetos equipados (armas, armadura y escudo). */
+  equipped?: string[];
+  levelingMode?: 'xp' | 'hito';
+  xp?: number;
+  weapons?: string[];
   createdAt?: string;
 }
 

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -122,6 +122,7 @@ export function passwordMatchValidator(control: AbstractControl): ValidationErro
   `],
 })
 export class RegisterComponent {
+  private cdr = inject(ChangeDetectorRef);
   registerForm: FormGroup;
   isSubmitting = false;
   errorMessage = '';
@@ -176,11 +177,13 @@ export class RegisterComponent {
         this.isSubmitting = false;
         this.successMessage = 'Cuenta creada. Te llevamos a la pantalla de entrada…';
         this.registerForm.reset({ hasPlayedBefore: 'false', acceptTerms: false });
+        this.cdr.markForCheck();
         setTimeout(() => this.router.navigate(['/login']), 1500);
       },
       error: (err) => {
         this.isSubmitting = false;
         this.errorMessage = apiErrorMessage(err, 'No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.');
+        this.cdr.markForCheck();
       }
     });
   }

@@ -29,7 +29,7 @@ const CLASS_IMAGES: Record<string, string> = {
         <a *ngIf="characters().length < maxCharacters()" routerLink="/character-creator" class="btn-forja">Crear personaje</a>
       </header>
 
-      <p *ngIf="loadError" class="aviso aviso-error" role="alert">{{ loadError }}</p>
+      <p *ngIf="loadError()" class="aviso aviso-error" role="alert">{{ loadError() }}</p>
 
       <ul class="estante" aria-label="Personajes">
         <li *ngFor="let char of characters()" class="ficha">
@@ -162,7 +162,7 @@ export class DashboardComponent implements OnInit {
   router = inject(Router);
 
   characters = signal<Character[]>([]);
-  loadError = '';
+  loadError = signal('');
   maxCharacters = computed(() => this.authService.currentUser()?.maxCharacters ?? 5);
   emptySlots = computed(() => Array.from({ length: Math.max(0, this.maxCharacters() - this.characters().length) }));
 
@@ -184,11 +184,11 @@ export class DashboardComponent implements OnInit {
     if (this.authService.isAuthenticated()) {
       this.characterService.getCharacters().subscribe({
         next: (chars) => {
-          this.loadError = '';
+          this.loadError.set('');
           this.characters.set(chars);
         },
         error: (err) => {
-          this.loadError = apiErrorMessage(err, 'No se pudieron cargar tus personajes. Comprueba que el servidor está en marcha y recarga la página.');
+          this.loadError.set(apiErrorMessage(err, 'No se pudieron cargar tus personajes. Comprueba que el servidor está en marcha y recarga la página.'));
         }
       });
     }
@@ -204,7 +204,7 @@ export class DashboardComponent implements OnInit {
     this.characterService.deleteCharacter(char.id).subscribe({
       next: () => this.loadCharacters(),
       error: (err) => {
-        this.loadError = apiErrorMessage(err, `No se pudo eliminar a ${char.name}. Inténtalo de nuevo.`);
+        this.loadError.set(apiErrorMessage(err, `No se pudo eliminar a ${char.name}. Inténtalo de nuevo.`));
       }
     });
   }
